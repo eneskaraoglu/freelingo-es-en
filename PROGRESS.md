@@ -56,9 +56,10 @@ Phase 2 – Language-pair architecture
 - [x] `langpair.json` + `app.config.ts` (replaces `app.json`; versionCode 1,
       version 1.0.0; Android only) + `src/config/langPair.ts`; signing
       prefix, DB name, privacy URL and smoke-test appId from langpair
-- [ ] Language profiles `src/core/lang/profiles/{en,es}.ts`; generic
+- [x] Language profiles `src/core/lang/profiles/{en,es}.ts`; generic
       `normalize`, `typeAnswer` (accent fold with notice, ñ/n as typo,
-      optional subject pronouns, `¿ ¡`), `hints`
+      optional subject pronouns, `¿ ¡`, English -ed and his/her/their strict),
+      `hints` (Spanish stems)
 - [ ] Neutral schema: `direction: toSource|toTarget`, `pairs{target,source}`,
       `example{target,source}`, `fromLang/toLang` checked against langpair;
       optional `commonMistakes`
@@ -106,3 +107,7 @@ Phase 2 – Language-pair architecture
 - 2026-12-13: langpair.json + app.config.ts (com.freelingo.es.en, 1.0.0 / 1,
   Android only); signing plugin takes the pair's prefix. Known red until the
   content tasks: tsc (content/en-tr imports) and 4 content-backed test suites.
+- 2026-12-13: Language profiles (en, es) drive normalization, typo rules and
+  hints; legacy 'en-tr'/'tr-en' directions are read through answerSide()
+  until the neutral schema task. English strict targets live in the en
+  profile (shared by every pair) instead of a per-pair grading.json.

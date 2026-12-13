@@ -1,4 +1,6 @@
-import { normalizeAnswer, wordsOf, type Lang } from '../grading/normalize';
+import { normalizeAnswer, wordsOf } from '../grading/normalize';
+import { answerSide, profileOf, sourceLang, targetLang, type Direction } from '../lang/pair';
+import type { LangProfile } from '../lang/types';
 import { canDrill } from '../sheets/sheetDrills';
 import {
   CourseFileSchema,
@@ -39,7 +41,7 @@ export type ContentRule =
 export type ContentIssue = { rule: ContentRule; file: string; id?: string; message: string };
 export type ValidationResult = { errors: ContentIssue[]; warnings: ContentIssue[] };
 
-const answerLang = (direction: 'en-tr' | 'tr-en'): Lang => (direction === 'tr-en' ? 'en' : 'tr');
+const answerLang = (direction: Direction): LangProfile => profileOf(answerSide(direction));
 
 export function validateCourse(raw: RawCourseFiles, options: { knownDatasets?: string[] } = {}): ValidationResult {
   const errors: ContentIssue[] = [];
@@ -288,7 +290,7 @@ function checkExercise(
 ) {
   switch (ex.type) {
     case 'selectMeaning': {
-      const lang: Lang = ex.direction === 'en-tr' ? 'tr' : 'en';
+      const lang = answerLang(ex.direction);
       const unique = new Set(ex.choices.map((c) => normalizeAnswer(c, lang)));
       if (ex.choices.length < 3 || ex.choices.length > 4) error('choices', file, 'needs 3–4 choices', ex.id);
       else if (unique.size !== ex.choices.length) error('choices', file, 'choices must be different', ex.id);
@@ -300,7 +302,7 @@ function checkExercise(
       return;
     case 'wordBank':
     case 'listenTap': {
-      const lang: Lang = ex.type === 'listenTap' ? 'en' : answerLang(ex.direction);
+      const lang = ex.type === 'listenTap' ? targetLang : answerLang(ex.direction);
       const answerWords = new Set(wordsOf(ex.answer, lang));
       if (ex.distractors.length < 2 || ex.distractors.length > 4) error('distractors', file, 'needs 2–4 distractors', ex.id);
       else if (ex.distractors.some((d) => answerWords.has(normalizeAnswer(d, lang)))) {
@@ -312,7 +314,7 @@ function checkExercise(
       if (ex.paragraphs.length === 0) error('reading', file, 'needs at least one paragraph', ex.id);
       if (ex.questions.length < 1 || ex.questions.length > 4) error('reading', file, 'needs 1–4 questions', ex.id);
       ex.questions.forEach((q, i) => {
-        const unique = new Set(q.choices.map((c) => normalizeAnswer(c, 'tr')));
+        const unique = new Set(q.choices.map((c) => normalizeAnswer(c, sourceLang)));
         if (q.choices.length < 3 || q.choices.length > 4) error('choices', file, `question ${i + 1} needs 3–4 choices`, ex.id);
         else if (unique.size !== q.choices.length) error('choices', file, `question ${i + 1}: choices must be different`, ex.id);
         else if (q.answerIndex >= q.choices.length) error('choices', file, `question ${i + 1}: answerIndex is out of range`, ex.id);
@@ -320,7 +322,7 @@ function checkExercise(
       return;
     }
     case 'dialogue': {
-      const unique = new Set(ex.choices.map((c) => normalizeAnswer(c, 'en')));
+      const unique = new Set(ex.choices.map((c) => normalizeAnswer(c, targetLang)));
       if (ex.lines.length === 0) error('dialogue', file, 'needs at least one line', ex.id);
       if (ex.choices.length < 3 || ex.choices.length > 4) error('choices', file, 'needs 3–4 choices', ex.id);
       else if (unique.size !== ex.choices.length) error('choices', file, 'choices must be different', ex.id);
@@ -331,10 +333,10 @@ function checkExercise(
       if (ex.sentence.split('___').length !== 2) error('blank', file, 'the sentence needs exactly one "___"', ex.id);
       if (ex.answers.length === 0) error('answers', file, 'needs at least one accepted answer', ex.id);
       if (ex.choices) {
-        const unique = new Set(ex.choices.map((c) => normalizeAnswer(c, 'en')));
+        const unique = new Set(ex.choices.map((c) => normalizeAnswer(c, targetLang)));
         if (ex.choices.length < 3 || ex.choices.length > 4) error('choices', file, 'needs 3–4 choices', ex.id);
         else if (unique.size !== ex.choices.length) error('choices', file, 'choices must be different', ex.id);
-        else if (!ex.answers[0] || !unique.has(normalizeAnswer(ex.answers[0], 'en'))) {
+        else if (!ex.answers[0] || !unique.has(normalizeAnswer(ex.answers[0], targetLang))) {
           error('choices', file, 'the choices must include the answer', ex.id);
         }
       }

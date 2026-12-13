@@ -81,7 +81,7 @@ export const fillBlank: ExerciseDefinition<FillBlank, Answer> = {
   Component: FillBlankExercise,
   grade: (exercise, answer) =>
     'choice' in answer
-      ? gradeFillBlank(exercise, { choice: answer.choice }, { courseWords: { en: new Set(), tr: new Set() }, usedHint: false })
+      ? gradeFillBlank(exercise, { choice: answer.choice }, { courseWords: { target: new Set(), source: new Set() }, usedHint: false })
       : gradeFillBlank(exercise, { text: answer.text }, { courseWords: answer.courseWords, usedHint: false }),
 };
 

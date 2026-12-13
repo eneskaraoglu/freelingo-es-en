@@ -87,7 +87,7 @@ export const t = {
     typeAnswer: { 'tr-en': 'Bunu İngilizce yaz', 'en-tr': 'Bunu Türkçe yaz' },
     typeHere: 'Cevabını yaz',
     typoFixed: (words: string) => `Düzeltilen: ${words}`,
-    turkishSpelling: (answer: string) => `Türkçe harflerle: ${answer}`,
+    spellingWithDiacritics: (answer: string) => `Türkçe harflerle: ${answer}`,
     report: 'Cevabım doğru olmalı',
     reported: 'Teşekkürler, kaydedildi.',
     listenTap: 'Duyduğunu yaz',

@@ -12,6 +12,7 @@ import { Button } from '../../ui/Button';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
 import type { ExerciseDefinition, ExerciseProps } from './registry';
 import { TileBuilder } from './TileBuilder';
+import { targetLang } from '../../../core/lang/pair';
 
 type ListenTap = Extract<CourseExercise, { type: 'listenTap' }>;
 type Answer = { words: string[] };
@@ -60,7 +61,7 @@ function ListenTapExercise({ exercise, onAnswer, locked, onCantListen, outcome }
 
 export const listenTap: ExerciseDefinition<ListenTap, Answer> = {
   Component: ListenTapExercise,
-  grade: (exercise, answer) => gradeTiles(exercise.answer, 'en', answer.words, false),
+  grade: (exercise, answer) => gradeTiles(exercise.answer, targetLang, answer.words, false),
 };
 
 const makeStyles = (colors: Palette) =>

@@ -9,6 +9,7 @@ import { space, useThemedStyles, type Palette } from '../../ui/theme';
 import { PromptWithHints } from './PromptWithHints';
 import type { ExerciseDefinition, ExerciseProps } from './registry';
 import { TileBuilder } from './TileBuilder';
+import { answerSide, profileOf } from '../../../core/lang/pair';
 
 type WordBank = Extract<CourseExercise, { type: 'wordBank' }>;
 type Answer = { words: string[]; usedHint: boolean };
@@ -54,7 +55,7 @@ function WordBankExercise({ exercise, onAnswer, locked, outcome }: ExerciseProps
 export const wordBank: ExerciseDefinition<WordBank, Answer> = {
   Component: WordBankExercise,
   grade: (exercise, answer) =>
-    gradeTiles(exercise.answer, exercise.direction === 'tr-en' ? 'en' : 'tr', answer.words, answer.usedHint),
+    gradeTiles(exercise.answer, profileOf(answerSide(exercise.direction)), answer.words, answer.usedHint),
 };
 
 const makeStyles = (colors: Palette) =>

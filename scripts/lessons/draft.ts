@@ -1,4 +1,5 @@
 import type { ContentItem, CourseFiles, Exercise, LessonFile, UnitFile } from '../../src/core/content/schema';
+import { sourceLang } from '../../src/core/lang/pair';
 import { seededShuffle } from '../../src/core/shuffle';
 
 // Draft exercises for a unit (docs/phase6-course-plan.md §3). For every learn
@@ -124,9 +125,9 @@ function speakDraft(own: Exercise[]): Draft | null {
 function selectMeaning(w: ContentItem, direction: 'en-tr' | 'tr-en', pool: ContentItem[], seed: string): Draft | null {
   const shown = (x: ContentItem) => (direction === 'en-tr' ? x.translations[0]! : x.text);
   const answer = shown(w);
-  const rightAnswers = new Set((direction === 'en-tr' ? w.translations : [w.text]).map((s) => s.toLocaleLowerCase('tr')));
+  const rightAnswers = new Set((direction === 'en-tr' ? w.translations : [w.text]).map((s) => s.toLocaleLowerCase(sourceLang.locale)));
   const others = pool.filter(
-    (x) => x.id !== w.id && !sameMeaning(x, w) && !rightAnswers.has(shown(x).toLocaleLowerCase('tr')),
+    (x) => x.id !== w.id && !sameMeaning(x, w) && !rightAnswers.has(shown(x).toLocaleLowerCase(sourceLang.locale)),
   );
   const ordered = [
     ...seededShuffle(others.filter((x) => x.pos === w.pos), seed),
@@ -166,7 +167,7 @@ function matchPairs(targets: ContentItem[], filler: ContentItem[]): Draft | null
 }
 
 const sameMeaning = (a: ContentItem, b: ContentItem) =>
-  a.translations.some((t) => b.translations.some((u) => t.toLocaleLowerCase('tr') === u.toLocaleLowerCase('tr')));
+  a.translations.some((t) => b.translations.some((u) => t.toLocaleLowerCase(sourceLang.locale) === u.toLocaleLowerCase(sourceLang.locale)));
 
 // Grammar items ("am" = "(ben) -im") have no word to type.
 const typeable = (w: ContentItem) => /^[\p{L}\p{N}' ]+$/u.test(w.translations[0]!);
@@ -175,7 +176,7 @@ const typeable = (w: ContentItem) => /^[\p{L}\p{N}' ]+$/u.test(w.translations[0]
 // the same meaning ("anne" → mom, mum, mother).
 function typeAnswer(w: ContentItem, direction: 'en-tr' | 'tr-en', pool: ContentItem[]): Draft {
   const prompt = direction === 'tr-en' ? w.translations[0]! : w.text;
-  const same = pool.filter((x) => x.id !== w.id && x.translations.some((t) => t.toLocaleLowerCase('tr') === prompt.toLocaleLowerCase('tr')));
+  const same = pool.filter((x) => x.id !== w.id && x.translations.some((t) => t.toLocaleLowerCase(sourceLang.locale) === prompt.toLocaleLowerCase(sourceLang.locale)));
   const english = [w, ...same].flatMap((x) => [x.text, ...(x.variants ?? [])]);
   return {
     type: 'typeAnswer',

@@ -9,6 +9,7 @@ import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
 import { listAnswerReports } from '../../../data/answerReportRepo';
 import { listReviewLogForItem } from '../../../data/reviewLogRepo';
+import { t } from '../../strings';
 
 const profile: Profile = {
   courseId: 'en-tr',
@@ -29,7 +30,7 @@ const profile: Profile = {
 function course() {
   const files = validCourse();
   const unit = files.units['u01.json']!;
-  files.items.items.push({ id: 'item.thank_you', text: 'thank you', translations: ['teşekkürler'], cefr: 'preA1' });
+  files.items.items.push({ id: 'item.thank_you', text: 'thank you', translations: ['gracias'], cefr: 'preA1' });
   unit.lessons[0]!.newItemIds = ['item.hello', 'item.yes', 'item.thank_you'];
   unit.lessons[0]!.exercises = [
     {
@@ -47,8 +48,8 @@ function course() {
       itemIds: ['item.thank_you'],
       targetItemIds: ['item.thank_you'],
       direction: 'en-tr',
-      prompt: 'thank you',
-      answers: ['teşekkürler'],
+      prompt: 'Yes, thank you.',
+      answers: ['Sí, gracias.'],
     },
   ];
   return buildCourse(files);
@@ -83,7 +84,7 @@ describe('typeAnswer exercise', () => {
 
     // The typo makes the rating Hard (SPEC §3.3).
     fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
-    type('teşekkürler');
+    type('Sí, gracias');
     check();
     fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
     await screen.findByText('Ders tamamlandı!');
@@ -92,15 +93,15 @@ describe('typeAnswer exercise', () => {
     ]);
   });
 
-  it('accepts Turkish typed without Turkish letters and shows the spelling', async () => {
+  it('accepts a source-language answer typed without accents and shows the spelling', async () => {
     await openLesson();
     type('thank you');
     check();
     fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-    type('tesekkurler');
+    type('si, gracias');
     check();
     expect(await screen.findByText('Doğru!')).toBeOnTheScreen();
-    expect(screen.getByText('Türkçe harflerle: teşekkürler')).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.spellingWithDiacritics('Sí, gracias.'))).toBeOnTheScreen();
   });
 
   it('lets the learner report a rejected answer, saved on the device', async () => {

@@ -1,4 +1,5 @@
 import type { CourseExercise } from '../content/buildCourse';
+import { targetLang } from '../lang/pair';
 import { normalizeAnswer } from './normalize';
 import { gradeTypeAnswer, type CourseWords } from './typeAnswer';
 import type { GradeOutcome } from './types';
@@ -10,7 +11,7 @@ export const filledSentence = (exercise: FillBlank, word = exercise.answers[0] ?
   exercise.sentence.replace('___', word);
 
 // Fill in the blank (SPEC §6.10): a chosen word must be an accepted answer; a
-// typed word is graded like a typed English answer (case, spacing, typos).
+// typed word is graded like a typed target-language answer (case, spacing, typos).
 // Feedback always shows the whole sentence.
 export function gradeFillBlank(
   exercise: FillBlank,
@@ -19,8 +20,8 @@ export function gradeFillBlank(
 ): GradeOutcome {
   const correctAnswer = filledSentence(exercise);
   if (answer.choice !== undefined) {
-    const chosen = normalizeAnswer(answer.choice, 'en');
-    const right = exercise.answers.some((a) => normalizeAnswer(a, 'en') === chosen);
+    const chosen = normalizeAnswer(answer.choice, targetLang);
+    const right = exercise.answers.some((a) => normalizeAnswer(a, targetLang) === chosen);
     return { result: right ? 'correct' : 'wrong', usedHint: options.usedHint, correctAnswer };
   }
   const outcome = gradeTypeAnswer(

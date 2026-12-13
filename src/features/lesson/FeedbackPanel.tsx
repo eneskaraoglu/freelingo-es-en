@@ -53,8 +53,8 @@ export function FeedbackPanel({
         <Text style={[styles.icon, { color: accent }]}>{icon}</Text>
         <Text style={styles.title}>{title}</Text>
       </View>
-      {outcome.asciiFallback && outcome.correctAnswer ? (
-        <Text style={styles.text}>{t.lesson.turkishSpelling(outcome.fixedAnswer ?? outcome.correctAnswer)}</Text>
+      {outcome.diacriticsFallback && outcome.correctAnswer ? (
+        <Text style={styles.text}>{t.lesson.spellingWithDiacritics(outcome.fixedAnswer ?? outcome.correctAnswer)}</Text>
       ) : outcome.correctAnswer ? (
         <Text style={styles.text}>{t.lesson.correctAnswer(outcome.correctAnswer)}</Text>
       ) : null}

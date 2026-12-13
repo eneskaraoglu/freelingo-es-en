@@ -12,10 +12,13 @@ const toEnglish = (answers: string[]): TypeAnswer => ({
   prompt: '…',
   answers,
 });
-const toTurkish = (answers: string[]): TypeAnswer => ({ ...toEnglish(answers), direction: 'en-tr' });
+const toSpanish = (answers: string[]): TypeAnswer => ({ ...toEnglish(answers), direction: 'en-tr' });
 
 // Words the course teaches, used to refuse a "typo" that is really another word.
-const courseWords = { en: new Set(['form', 'from', 'thank', 'you', 'fine', 'like', 'likes', 'house', 'horse']), tr: new Set(['ev', 'iyi']) };
+const courseWords = {
+  target: new Set(['form', 'from', 'thank', 'you', 'fine', 'like', 'likes', 'house', 'horse']),
+  source: new Set(['casa', 'caso', 'bueno', 'año']),
+};
 const grade = (ex: TypeAnswer, typed: string, usedHint = false) => gradeTypeAnswer(ex, typed, { courseWords, usedHint });
 
 describe('gradeTypeAnswer (SPEC §6.3, §6.4)', () => {
@@ -54,43 +57,112 @@ describe('gradeTypeAnswer (SPEC §6.3, §6.4)', () => {
   });
 
   it('never accepts a "typo" that forms another course word (form/from, house/horse)', () => {
-    expect(grade(toEnglish(['It is from Ali.']), 'It is form Ali').result).toBe('wrong');
+    expect(grade(toEnglish(['It is from María.']), 'It is form María').result).toBe('wrong');
     expect(grade(toEnglish(['a house']), 'a horse').result).toBe('wrong');
   });
 
-  it('is strict on a final -s (third person -s is a learning target)', () => {
-    expect(grade(toEnglish(['She likes tea.']), 'She like tea').result).toBe('wrong');
-    expect(grade(toEnglish(['They watch films.']), 'They watches films').result).toBe('wrong');
-  });
-
-  it('is strict on articles and pronouns', () => {
-    expect(grade(toEnglish(['an apple']), 'a apple').result).toBe('wrong');
-    expect(grade(toEnglish(['He is here.']), 'She is here').result).toBe('wrong');
-  });
-
-  it('is strict on word order', () => {
-    expect(grade(toEnglish(['I am fine.']), 'Am I fine').result).toBe('wrong');
-  });
-
-  it('accepts Turkish answers typed without Turkish letters, with a notice (not a typo)', () => {
-    expect(grade(toTurkish(['teşekkürler', 'sağ ol']), 'tesekkurler')).toEqual({
-      result: 'correct',
-      usedHint: false,
-      correctAnswer: 'teşekkürler',
-      asciiFallback: true,
-    });
-    expect(grade(toTurkish(['hoşça kal']), 'HOSCA KAL').asciiFallback).toBe(true);
-  });
-
-  it('combines the Turkish-letter fallback with one typo', () => {
-    expect(grade(toTurkish(['teşekkürler']), 'tesekurler')).toMatchObject({ result: 'correctWithTypo', asciiFallback: true });
+  it('is wrong for an empty answer', () => {
+    expect(grade(toEnglish(['Yes.']), '   ').result).toBe('wrong');
   });
 
   it('marks hinted answers so the rating becomes Hard', () => {
     expect(grade(toEnglish(['Thank you.']), 'thank you', true)).toMatchObject({ result: 'correct', usedHint: true });
   });
+});
 
-  it('is wrong for an empty answer', () => {
-    expect(grade(toEnglish(['Yes.']), '   ').result).toBe('wrong');
+describe('English answers: learning targets are always strict', () => {
+  it('is strict on a final -s (third person -s, plural)', () => {
+    expect(grade(toEnglish(['She likes tea.']), 'She like tea').result).toBe('wrong');
+    expect(grade(toEnglish(['They watch films.']), 'They watches films').result).toBe('wrong');
+  });
+
+  it('is strict on a missing or extra -ed (past tense)', () => {
+    expect(grade(toEnglish(['I walked home.']), 'I walk home').result).toBe('wrong');
+    expect(grade(toEnglish(['I played games.']), 'I play games').result).toBe('wrong');
+    expect(grade(toEnglish(['I watch films.']), 'I watched films').result).toBe('wrong');
+  });
+
+  it('still accepts a dropped final d that is not an -ed ending', () => {
+    expect(grade(toEnglish(['my friend']), 'my frien').result).toBe('correctWithTypo');
+  });
+
+  it('is strict on articles and pronouns, including his / her / their', () => {
+    expect(grade(toEnglish(['an apple']), 'a apple').result).toBe('wrong');
+    expect(grade(toEnglish(['He is here.']), 'She is here').result).toBe('wrong');
+    expect(grade(toEnglish(['her brother']), 'his brother').result).toBe('wrong');
+    expect(grade(toEnglish(['their house']), 'there house').result).toBe('wrong');
+  });
+
+  it('is strict on word order (adjective before the noun)', () => {
+    expect(grade(toEnglish(['I am fine.']), 'Am I fine').result).toBe('wrong');
+    expect(grade(toEnglish(['a red car']), 'a car red').result).toBe('wrong');
+  });
+
+  it('does not accept a dropped subject', () => {
+    expect(grade(toEnglish(['It is raining.']), 'Is raining').result).toBe('wrong');
+  });
+});
+
+describe('Spanish answers', () => {
+  it('accepts missing accents as correct, with a spelling notice (not a typo)', () => {
+    expect(grade(toSpanish(['Tú eres mi amigo.']), 'tu eres mi amigo')).toEqual({
+      result: 'correct',
+      usedHint: false,
+      correctAnswer: 'Tú eres mi amigo.',
+      diacriticsFallback: true,
+    });
+    expect(grade(toSpanish(['¿Cómo estás?']), 'Como estas').diacriticsFallback).toBe(true);
+  });
+
+  it('accepts an extra accent the same way', () => {
+    expect(grade(toSpanish(['Es mi casa.']), 'És mi casa')).toMatchObject({ result: 'correct', diacriticsFallback: true });
+  });
+
+  it('accepts ü typed as u with a notice', () => {
+    expect(grade(toSpanish(['Veo un pingüino.']), 'veo un pinguino')).toMatchObject({ result: 'correct', diacriticsFallback: true });
+  });
+
+  it('needs no notice when the accents are right, and ignores ¿ ¡', () => {
+    expect(grade(toSpanish(['¿Cómo estás?']), 'cómo estás')).toEqual({ result: 'correct', usedHint: false, correctAnswer: '¿Cómo estás?' });
+    expect(grade(toSpanish(['¡Hola!']), 'Hola')).toMatchObject({ result: 'correct' });
+  });
+
+  it('counts n for ñ as a typo, even in a short word', () => {
+    expect(grade(toSpanish(['Feliz año nuevo.']), 'Feliz ano nuevo')).toEqual({
+      result: 'correctWithTypo',
+      usedHint: false,
+      correctAnswer: 'Feliz año nuevo.',
+      fixedAnswer: 'Feliz año nuevo.',
+      typoWords: ['año'],
+    });
+  });
+
+  it('accepts an ordinary typo in a long word, combined with missing accents', () => {
+    expect(grade(toSpanish(['Están cansados.']), 'Estan cansdos')).toMatchObject({
+      result: 'correctWithTypo',
+      typoWords: ['cansados'],
+      diacriticsFallback: true,
+    });
+  });
+
+  it('never accepts a "typo" that forms another course word (buena/bueno)', () => {
+    expect(grade(toSpanish(['Es una buena idea.']), 'Es una bueno idea').result).toBe('wrong');
+  });
+
+  it('accepts the answer without its leading subject pronoun (pro-drop)', () => {
+    const ex = toSpanish(['Yo soy estudiante.']);
+    expect(grade(ex, 'Soy estudiante')).toMatchObject({ result: 'correct', correctAnswer: 'Yo soy estudiante.' });
+    expect(grade(ex, 'yo soy estudiante')).toMatchObject({ result: 'correct' });
+  });
+
+  it('does not accept a different subject pronoun', () => {
+    const ex = toSpanish(['Ella es María.']);
+    expect(grade(ex, 'Es María').result).toBe('correct');
+    expect(grade(ex, 'Él es María').result).toBe('wrong');
+  });
+
+  it('accepts a dropped accented pronoun typed without its accent', () => {
+    expect(grade(toSpanish(['Él es alto.']), 'El es alto')).toMatchObject({ result: 'correct', diacriticsFallback: true });
+    expect(grade(toSpanish(['Él es alto.']), 'Es alto').result).toBe('correct');
   });
 });

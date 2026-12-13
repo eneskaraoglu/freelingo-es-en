@@ -336,16 +336,16 @@ translation). §3.3 turns this into an FSRS rating per item.
 
 ### 6.3 Normalization (typed answers)
 Before comparing, both the learner's answer and every accepted answer are
-normalized:
+normalized with the **answer language's profile**
+(`src/core/lang/profiles/<code>.ts`, `src/core/grading/normalize.ts`):
 1. Unicode NFC; curly quotes and apostrophes → straight (`’` → `'`).
-2. Lowercase with the **answer language's** rules
-   (`toLocaleLowerCase('tr')` for Turkish, so `I` → `ı` and `İ` → `i`).
-3. Remove punctuation `. , ! ? ; : " ( )` and the dash; keep apostrophes
-   inside words (`don't`, `Ali'nin`).
-4. Collapse runs of whitespace; trim.
-5. English only: expand contractions on both sides with a fixed table
-   (`don't` → `do not`, `I'm` → `i am`, `it's` → `it is`, `can't` →
-   `cannot`, …). `can not` and `cannot` are equal.
+2. Lowercase with the language's locale rules.
+3. The language's expansions. English: contractions on both sides with a
+   fixed table (`don't` → `do not`, `I'm` → `i am`, `it's` → `it is`,
+   `can't` → `cannot`, …); `can not` and `cannot` are equal.
+4. Remove the language's punctuation (`. , ! ? ; : " ( )`, dashes; Spanish
+   also `¿ ¡ « »`); keep apostrophes inside words (`don't`).
+5. Collapse runs of whitespace; trim. Accents are kept (§6.4 forgives them).
 
 ### 6.4 Typo tolerance (typed answers)
 Compare word by word with the closest accepted answer that has the same
@@ -355,24 +355,37 @@ number of words.
 - At most **2 typo words** per answer; otherwise `wrong`.
 - A typo is **never** accepted when:
   - the typed word is itself a different valid word in the course
-    (`form`/`from`, `then`/`than`), or
-  - the difference is an article (`a`, `an`, `the`), a pronoun
-    (`he`/`she`/`it`), or a final `-s` / `-es` on English words.
-
-  These are the learning targets for Turkish speakers (research §2.7), so
-  they are always graded strictly.
-- Word order is always strict.
-- **Turkish characters:** typing `i s g c o u` instead of `ı ş ğ ç ö ü` is
-  graded `correct` (not a typo), with a short notice showing the correct
-  spelling. This is a keyboard problem, not a memory problem.
+    (`form`/`from`, `buena`/`bueno`), or
+  - the difference is a learning target of the language (profile
+    `isLearningTarget`). English: an article (`a`, `an`, `the`), a
+    pronoun (`he`/`she`/`it`, `his`/`her`/`their`), a final `-s` /
+    `-es`, or a final `-ed` / `-d` of an `-ed` word (`walk`/`walked`;
+    `frien` for `friend` is still a typo). These are graded strictly.
+- Word order is always strict (`a car red` is wrong).
+- **Diacritics (profile `fold`):** Spanish `á é í ó ú ü` typed without
+  (or with an extra) accent are graded `correct` (not a typo), with a
+  short notice showing the correct spelling. This is a keyboard problem,
+  not a memory problem.
+- **Typo letters (profile `typoFold`):** Spanish `n` for `ñ` is a typo
+  in a word of any length (`ano` for `año` → `correctWithTypo`), unless
+  the typed word is another course word.
+- **Optional leading words (profile `optionalLeadingWords`):** an accepted
+  Spanish answer that starts with a subject pronoun is also accepted
+  without it (`Yo soy estudiante` / `Soy estudiante`). The typed answer
+  is never shortened, so a different pronoun stays wrong (`Él es María`
+  for `Ella es María`).
 - English variety: UK spellings (`colour`, `travelled`) are accepted as
   variants of US spellings via the accepted-answer list (§2). An item's
   `variants` (e.g. `colour` for `color`, `2` for `two`) are added to the
   accepted answers of the typed exercises the draft generator writes.
+- Spanish variety: the shown answer is Latin American; Spain variants
+  (`vosotros` forms, `ordenador`, `coche`) are listed as further accepted
+  answers (`docs/curriculum-es-en.md` §7).
 - Implementation: `src/core/grading/typeAnswer.ts`. "A different valid word
-  in the course" means any word of any item's `text` (English) or
-  `translations` (Turkish). The Turkish-letter fallback and one typo can
-  apply together (`teşekkürler` typed as `tesekurler` → correct with typo).
+  in the course" means any word of any item's `text` (target) or
+  `translations` (source). Missing accents and one typo can apply together
+  (`Están cansados` typed as `Estan cansdos` → correct with typo and the
+  spelling notice).
 
 ### 6.5 Feedback
 - After **Check**, show whether the answer is right, and always show the
@@ -396,6 +409,9 @@ number of words.
 ### 6.6 Hints
 Tapping a word in the prompt shows its translation from the item list. It
 is free and unlimited, and it sets `usedHint` → rating Hard (§3.3).
+A source-language word matches a translation exactly, or by the stem of a
+one-word translation (profile `stem`; Spanish `hablo` → `hablar`, `rojos`
+→ `rojo`). Implementation: `src/core/grading/hints.ts`.
 
 ### 6.7 Order inside a learn lesson
 New items appear first in recognition types (`selectMeaning`,

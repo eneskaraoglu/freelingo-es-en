@@ -1,34 +1,51 @@
 import type { Exercise } from '../content/schema';
+import { foldText } from '../lang/fold';
+import { answerSide, profileOf, type LangSide } from '../lang/pair';
+import type { LangProfile } from '../lang/types';
 import { editDistance } from './editDistance';
-import { normalizeAnswer, type Lang } from './normalize';
+import { normalizeAnswer } from './normalize';
 import type { GradeOutcome } from './types';
 
 type TypeAnswer = Extract<Exercise, { type: 'typeAnswer' }>;
-export type CourseWords = { en: ReadonlySet<string>; tr: ReadonlySet<string> };
+// Every word the course teaches, per side of the pair (courseWords.ts).
+export type CourseWords = Readonly<Record<LangSide, ReadonlySet<string>>>;
 
 // SPEC §6.4 constants.
 const MIN_TYPO_WORD_LENGTH = 5;
 const MAX_TYPO_WORDS = 2;
-const ARTICLES = new Set(['a', 'an', 'the']);
-const PRONOUNS = new Set(['he', 'she', 'it']);
-const TURKISH_FOLD: Record<string, string> = { ı: 'i', ş: 's', ğ: 'g', ç: 'c', ö: 'o', ü: 'u' };
-const TURKISH_LETTERS = /[ışğçöü]/g;
 
-const fold = (s: string) => s.replace(TURKISH_LETTERS, (c) => TURKISH_FOLD[c] ?? c);
-const turkishLetterCount = (s: string) => s.match(TURKISH_LETTERS)?.length ?? 0;
+type Accepted = { original: string; norm: string };
+type WordMatch = 'same' | 'diacritics' | 'typo' | null;
 
-// Is `typed` an acceptable typo of `expected`? Learning targets for Turkish
-// speakers (articles, he/she/it, final -s) are always strict (§6.4, §2.7).
-function isTypo(typed: string, expected: string, lang: Lang, courseWords: CourseWords): boolean {
-  if (lang === 'en') {
-    if (ARTICLES.has(typed) || ARTICLES.has(expected) || PRONOUNS.has(typed) || PRONOUNS.has(expected)) return false;
-    for (const suffix of ['s', 'es']) {
-      if (typed === expected + suffix || expected === typed + suffix) return false;
-    }
-  }
+// The accepted answers, normalized; plus each one without a leading word the
+// language lets learners drop (Spanish "Yo soy …" also accepts "Soy …").
+// The typed answer itself is never shortened, so a wrong pronoun stays wrong.
+function acceptedAnswers(answers: readonly string[], lang: LangProfile): Accepted[] {
+  return answers.flatMap((original) => {
+    const norm = normalizeAnswer(original, lang);
+    const [first, ...rest] = norm.split(' ');
+    const optional = rest.length > 0 && first !== undefined && lang.optionalLeadingWords?.includes(first);
+    return optional ? [{ original, norm }, { original, norm: rest.join(' ') }] : [{ original, norm }];
+  });
+}
+
+// Is `typed` an acceptable typo of `expected` (both folded)? Learning
+// targets of the language are always strict (§6.4).
+function isTypo(typed: string, expected: string, lang: LangProfile, isCourseWord: boolean): boolean {
+  if (lang.isLearningTarget?.(typed, expected)) return false;
   if ([...expected].length < MIN_TYPO_WORD_LENGTH) return false;
-  if (courseWords[lang].has(typed)) return false; // another real word, e.g. horse/house
+  if (isCourseWord) return false; // another real word, e.g. horse/house
   return editDistance(typed, expected) <= 1;
+}
+
+function compareWord(typed: string, expected: string, lang: LangProfile, words: ReadonlySet<string>): WordMatch {
+  if (typed === expected) return 'same';
+  const t = foldText(typed, lang.fold);
+  const e = foldText(expected, lang.fold);
+  if (t === e) return 'diacritics';
+  const isCourseWord = words.has(typed) || words.has(t);
+  if (!isCourseWord && lang.typoFold && foldText(t, lang.typoFold) === foldText(e, lang.typoFold)) return 'typo';
+  return isTypo(t, e, lang, isCourseWord) ? 'typo' : null;
 }
 
 export function gradeTypeAnswer(
@@ -36,46 +53,39 @@ export function gradeTypeAnswer(
   typedText: string,
   options: { courseWords: CourseWords; usedHint: boolean },
 ): GradeOutcome {
-  const lang: Lang = exercise.direction === 'tr-en' ? 'en' : 'tr';
+  const side = answerSide(exercise.direction);
+  const lang = profileOf(side);
+  const words = options.courseWords[side];
   const base = { usedHint: options.usedHint, correctAnswer: exercise.answers[0] };
   const typed = normalizeAnswer(typedText, lang);
   if (!typed) return { ...base, result: 'wrong' };
 
-  const accepted = exercise.answers.map((original) => ({ original, norm: normalizeAnswer(original, lang) }));
-  const comparable = (s: string) => (lang === 'tr' ? fold(s) : s);
-  const ascii = (norm: string) => lang === 'tr' && turkishLetterCount(norm) > turkishLetterCount(typed);
-
-  // 1. Exact match. 2. Turkish typed without Turkish letters (§6.4).
+  const accepted = acceptedAnswers(exercise.answers, lang);
   if (accepted.some((a) => a.norm === typed)) return { ...base, result: 'correct' };
-  const folded = accepted.find((a) => comparable(a.norm) === comparable(typed));
-  if (folded) return { ...base, result: 'correct', asciiFallback: true };
 
-  // 3. Typos: same number of words, compared word by word; fewest typos wins.
-  const typedWords = comparable(typed).split(' ');
-  let best: { original: string; norm: string; typoWords: string[] } | null = null;
+  // Same number of words, compared word by word: missing diacritics are
+  // forgiven with a notice, up to 2 typo words; fewest typos wins.
+  const typedWords = typed.split(' ');
+  let best: (Accepted & { typoWords: string[]; diacritics: boolean }) | null = null;
   for (const a of accepted) {
     const expectedWords = a.norm.split(' ');
     if (expectedWords.length !== typedWords.length) continue;
     const typoWords: string[] = [];
+    let diacritics = false;
     let ok = true;
     expectedWords.forEach((expected, i) => {
-      const t = typedWords[i]!;
-      if (t === comparable(expected)) return;
-      if (isTypo(t, comparable(expected), lang, options.courseWords)) typoWords.push(expected);
-      else ok = false;
+      const match = compareWord(typedWords[i]!, expected, lang, words);
+      if (match === null) ok = false;
+      else if (match === 'typo') typoWords.push(expected);
+      else if (match === 'diacritics') diacritics = true;
     });
     if (ok && typoWords.length <= MAX_TYPO_WORDS && (!best || typoWords.length < best.typoWords.length)) {
-      best = { ...a, typoWords };
+      best = { ...a, typoWords, diacritics };
     }
   }
-  if (best) {
-    return {
-      ...base,
-      result: 'correctWithTypo',
-      fixedAnswer: best.original,
-      typoWords: best.typoWords,
-      ...(ascii(best.norm) ? { asciiFallback: true } : {}),
-    };
-  }
-  return { ...base, result: 'wrong' };
+  if (!best) return { ...base, result: 'wrong' };
+
+  const notice = best.diacritics ? { diacriticsFallback: true } : {};
+  if (best.typoWords.length === 0) return { ...base, result: 'correct', ...notice };
+  return { ...base, result: 'correctWithTypo', fixedAnswer: best.original, typoWords: best.typoWords, ...notice };
 }
