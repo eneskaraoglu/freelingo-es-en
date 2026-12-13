@@ -46,7 +46,7 @@
     "test": "jest",
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "check": "npm run typecheck && npm run lint && npm run validate:content && npm test",
+    "check": "tsx scripts/gen-bundle.ts --check && npm run typecheck && npm run lint && npm run validate:content && npm test",
     "validate:content": "tsx scripts/validate-content.ts",
     "e2e": "tsx scripts/e2e.ts",
     "wordlist": "tsx scripts/wordlist.ts",
@@ -54,7 +54,10 @@
     "content:release": "tsx scripts/snapshot-release.ts",
     "tatoeba": "tsx scripts/import-tatoeba.ts",
     "review:export": "tsx scripts/review-export.ts",
-    "sounds": "tsx scripts/sounds/make.ts"
+    "sounds": "tsx scripts/sounds/make.ts",
+    "gen:bundle": "tsx scripts/gen-bundle.ts",
+    "extract-skeleton": "tsx scripts/extract-skeleton.ts",
+    "fill-source": "tsx scripts/fill-source.ts"
   },
   "private": true,
   "engines": {

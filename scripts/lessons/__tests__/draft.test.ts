@@ -6,6 +6,7 @@ import { join } from 'node:path';
 
 import type { ContentItem, CourseFiles, Exercise, UnitFile } from '../../../src/core/content/schema';
 import { validateCourse } from '../../../src/core/content/validate';
+import { langPair } from '../../../src/config/langPair';
 import { draftUnit, formatUnit } from '../draft';
 
 const item = (key: string, text: string, tr: string[], pos: string): ContentItem => ({
@@ -321,7 +322,7 @@ describe('draftUnit – lessons written by hand', () => {
 
 describe('formatUnit', () => {
   it('writes the same layout as the hand-written u01.json', () => {
-    const path = join(__dirname, '..', '..', '..', 'content', 'en-tr', 'units', 'u01.json');
+    const path = join(__dirname, '..', '..', '..', 'content', langPair.pairId, 'units', 'u01.json');
     const text = readFileSync(path, 'utf8').replace(/\r\n/g, '\n');
     expect(formatUnit(JSON.parse(text))).toBe(text);
   });

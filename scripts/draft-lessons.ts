@@ -1,4 +1,4 @@
-// npm run draft-lessons -- <unit, e.g. u02> [course folder, default content/en-tr]
+// npm run draft-lessons -- <unit, e.g. u02> [course folder, default content/<pairId>]
 // Fills a unit's lessons with draft exercises (scripts/lessons/draft.ts), keeps
 // hand-written ones, writes the file back and runs the content validator.
 // Start a unit with its lessons' newItemIds and "exercises": [].
@@ -9,6 +9,7 @@ import type { CourseFiles } from '../src/core/content/schema';
 import { validateCourse } from '../src/core/content/validate';
 import { knownDatasetsFrom, loadCourseFilesFromDisk } from './contentFiles';
 import { draftUnit, formatUnit } from './lessons/draft';
+import { langPair } from '../src/config/langPair';
 
 const root = join(__dirname, '..');
 const [unitArg, courseArg] = process.argv.slice(2);
@@ -17,7 +18,7 @@ if (!unitArg) {
   process.exit(1);
 }
 const unitFile = unitArg.endsWith('.json') ? unitArg : `${unitArg}.json`;
-const courseDir = courseArg ? resolve(courseArg) : join(root, 'content', 'en-tr');
+const courseDir = courseArg ? resolve(courseArg) : join(root, 'content', langPair.pairId);
 
 // Not validated yet: a new unit's lessons may still have no exercises.
 const files = loadCourseFilesFromDisk(courseDir) as CourseFiles;

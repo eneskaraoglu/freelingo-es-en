@@ -1,7 +1,8 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-import released from '../../../content/en-tr/released.json';
+import type { ReleasedContent } from '../../core/content/released';
+import { released as releasedFile } from '../bundledContent.generated';
 import { listDailyActivity } from '../dailyActivityRepo';
 import { getLessonProgress } from '../lessonProgressRepo';
 import { listMemories } from '../memoryRepo';
@@ -14,9 +15,15 @@ import { createTestDb } from './testDb';
 // current app: build that release's database schema, fill it with the data
 // it writes, upgrade, read it back. One sample per schema version: the first
 // release that shipped it has releases/<version>.sql.
+const released = releasedFile as ReleasedContent;
 const firstPerSchema = [...new Map([...released.releases].reverse().map((r) => [r.schemaVersion, r])).values()];
 
 describe('updating from a released version keeps all learner progress', () => {
+  if (firstPerSchema.length === 0) {
+    // Nothing published yet: the first release adds releases/<version>.sql.
+    it('has no release to upgrade from yet', () => expect(released.releases).toEqual([]));
+    return;
+  }
   it.each(firstPerSchema.map((r) => [r.version, r.schemaVersion] as const))('from %s (schema v%i)', async (version, schemaVersion) => {
     const file = join(__dirname, 'releases', `${version}.sql`);
     expect(existsSync(file)).toBe(true); // add releases/<version>.sql for every new schema version
