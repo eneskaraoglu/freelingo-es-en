@@ -1,0 +1,20 @@
+{
+  "id": "es-en",
+  "fromLang": "es",
+  "toLang": "en",
+  "title": "Inglés",
+  "contentVersion": 1,
+  "sections": [
+    {
+      "id": "es-en.s1",
+      "order": 1,
+      "cefr": "preA1",
+      "title": "Primeros pasos",
+      "unitFiles": [
+        "u01.json",
+        "u02.json",
+        "u03.json"
+      ]
+    }
+  ]
+}

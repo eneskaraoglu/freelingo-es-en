@@ -65,7 +65,7 @@ Phase 2 – Language-pair architecture
       against langpair (rule 13); optional `commonMistakes` with feedback
 - [x] `src/i18n/es.ts` with typed `UiStrings` (plural forms, percent format);
       UI tests match text through `t.*` and `src/testing/match.ts`
-- [ ] `scripts/gen-bundle.ts` → generated bundled content; check in `npm run check`
+- [x] `scripts/gen-bundle.ts` → generated bundled content; check in `npm run check`
 - [ ] `speakTarget` + `voiceStatus` + missing-voice guidance (TTS settings intent)
 - [ ] Logical (RTL-ready) styles: `marginStart/End` etc., target text pinned LTR
 - [ ] Validator rules: placeholders, no Turkish-only letters, `¿?`/`¡!` pairs,
@@ -75,8 +75,9 @@ Phase 2 – Language-pair architecture
 
 ## Phase 3 – Content: Basic (section 1)
 
-- [ ] `scripts/extract-skeleton.ts` (English only, Spanish fields as `__ES__`)
-- [ ] u01, u02, u03 written natively in Spanish (guidebooks, notes, meanings,
+- [x] `scripts/extract-skeleton.ts` (English only, source fields as `__SOURCE__`
+      markers) + `scripts/fill-source.ts` (worksheet → content)
+- [x] u01, u02, u03 written natively in Spanish (guidebooks, notes, meanings,
       typical-mistake notes, pronunciation sections); cultural adaptation of
       English names/places
 - [ ] Native-speaker review of section 1
@@ -118,3 +119,10 @@ Phase 2 – Language-pair architecture
 - 2026-12-13: Spanish interface text (`src/i18n/es.ts`, chosen by
   `langPair.sourceLang`); UI tests now build expected text from `t.*`, so they
   hold for any source language.
+- 2026-12-13: gen-bundle replaces the 120 hand-written content imports;
+  extract-skeleton/fill-source derive a course from the reference without
+  carrying its source language; section 1 (u01–u03, 17 lessons, 240
+  exercises, 99 items) written in Spanish with typical-mistake notes and
+  names adapted (Carlos, Diego, Lucía, Sofía, Luna). Status: draft, awaiting
+  native review. Reference release SQL fixtures removed (es-en has no
+  release yet).

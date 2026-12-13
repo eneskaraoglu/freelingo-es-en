@@ -1,0 +1,8 @@
+{
+  "note": "Native-speaker review per unit (docs/content-review-checklist.md): draft -> reviewed. content:release accepts reviewed units only.",
+  "units": {
+    "u01": { "status": "draft", "reviewer": null, "date": null },
+    "u02": { "status": "draft", "reviewer": null, "date": null },
+    "u03": { "status": "draft", "reviewer": null, "date": null }
+  }
+}

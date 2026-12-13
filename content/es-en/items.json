@@ -1,0 +1,1129 @@
+{
+  "items": [
+    {
+      "id": "item.am",
+      "text": "am",
+      "translations": [
+        "soy / estoy",
+        "soy",
+        "estoy"
+      ],
+      "pos": "verb",
+      "cefr": "preA1",
+      "note": "Solo con I: I am."
+    },
+    {
+      "id": "item.and",
+      "text": "and",
+      "translations": [
+        "y"
+      ],
+      "pos": "conjunction",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.are",
+      "text": "are",
+      "translations": [
+        "eres / estás",
+        "eres",
+        "estás",
+        "es",
+        "está",
+        "son",
+        "están",
+        "somos",
+        "estamos",
+        "sois",
+        "estáis"
+      ],
+      "pos": "verb",
+      "cefr": "preA1",
+      "note": "Con you, we y they: you are, we are, they are."
+    },
+    {
+      "id": "item.baby",
+      "text": "baby",
+      "translations": [
+        "bebé",
+        "bebe",
+        "guagua"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.bag",
+      "text": "bag",
+      "translations": [
+        "bolsa",
+        "bolso",
+        "mochila",
+        "cartera"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.black",
+      "text": "black",
+      "translations": [
+        "negro",
+        "negra",
+        "negros",
+        "negras"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.blue",
+      "text": "blue",
+      "translations": [
+        "azul",
+        "azules"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.book",
+      "text": "book",
+      "translations": [
+        "libro"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.boy",
+      "text": "boy",
+      "translations": [
+        "niño",
+        "chico",
+        "muchacho"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.brother",
+      "text": "brother",
+      "translations": [
+        "hermano"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.brown",
+      "text": "brown",
+      "translations": [
+        "café",
+        "marrón",
+        "castaño",
+        "castaña"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1",
+      "note": "Café en muchos países; marrón en otros."
+    },
+    {
+      "id": "item.cat",
+      "text": "cat",
+      "translations": [
+        "gato",
+        "gata"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.color",
+      "text": "color",
+      "translations": [
+        "color"
+      ],
+      "variants": [
+        "colour"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.dad",
+      "text": "dad",
+      "translations": [
+        "papá",
+        "papi",
+        "padre"
+      ],
+      "pos": "noun",
+      "cefr": "preA1",
+      "note": "Más familiar que father."
+    },
+    {
+      "id": "item.daughter",
+      "text": "daughter",
+      "translations": [
+        "hija"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.dog",
+      "text": "dog",
+      "translations": [
+        "perro",
+        "perra"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.eight",
+      "text": "eight",
+      "translations": [
+        "ocho",
+        "8"
+      ],
+      "variants": [
+        "8"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.eighteen",
+      "text": "eighteen",
+      "translations": [
+        "dieciocho",
+        "18"
+      ],
+      "variants": [
+        "18"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.eleven",
+      "text": "eleven",
+      "translations": [
+        "once",
+        "11"
+      ],
+      "variants": [
+        "11"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.family",
+      "text": "family",
+      "translations": [
+        "familia"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.father",
+      "text": "father",
+      "translations": [
+        "padre",
+        "papá"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.fifteen",
+      "text": "fifteen",
+      "translations": [
+        "quince",
+        "15"
+      ],
+      "variants": [
+        "15"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.fine",
+      "text": "fine",
+      "translations": [
+        "bien"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.five",
+      "text": "five",
+      "translations": [
+        "cinco",
+        "5"
+      ],
+      "variants": [
+        "5"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.four",
+      "text": "four",
+      "translations": [
+        "cuatro",
+        "4"
+      ],
+      "variants": [
+        "4"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.fourteen",
+      "text": "fourteen",
+      "translations": [
+        "catorce",
+        "14"
+      ],
+      "variants": [
+        "14"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.friend",
+      "text": "friend",
+      "translations": [
+        "amigo / amiga",
+        "amigo",
+        "amiga"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.girl",
+      "text": "girl",
+      "translations": [
+        "niña",
+        "chica",
+        "muchacha"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.good_afternoon",
+      "text": "good afternoon",
+      "translations": [
+        "buenas tardes"
+      ],
+      "pos": "interjection",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.good_morning",
+      "text": "good morning",
+      "translations": [
+        "buenos días"
+      ],
+      "pos": "interjection",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.good_night",
+      "text": "good night",
+      "translations": [
+        "buenas noches"
+      ],
+      "pos": "interjection",
+      "cefr": "preA1",
+      "note": "Solo para despedirse o antes de dormir. Para saludar de noche se dice good evening."
+    },
+    {
+      "id": "item.goodbye",
+      "text": "goodbye",
+      "translations": [
+        "adiós",
+        "chao",
+        "chau",
+        "hasta luego"
+      ],
+      "pos": "interjection",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.grandfather",
+      "text": "grandfather",
+      "translations": [
+        "abuelo"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.grandmother",
+      "text": "grandmother",
+      "translations": [
+        "abuela"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.gray",
+      "text": "gray",
+      "translations": [
+        "gris",
+        "grises"
+      ],
+      "variants": [
+        "grey"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.green",
+      "text": "green",
+      "translations": [
+        "verde",
+        "verdes"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.he",
+      "text": "he",
+      "translations": [
+        "él"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.hello",
+      "text": "hello",
+      "translations": [
+        "hola"
+      ],
+      "pos": "interjection",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.her",
+      "text": "her",
+      "translations": [
+        "su (de ella)",
+        "su",
+        "sus"
+      ],
+      "pos": "determiner",
+      "cefr": "preA1",
+      "note": "Cuando la dueña es una mujer o una niña."
+    },
+    {
+      "id": "item.hi",
+      "text": "hi",
+      "translations": [
+        "hola (informal)",
+        "hola"
+      ],
+      "pos": "interjection",
+      "cefr": "preA1",
+      "note": "Más informal que hello, como «¡hola!» entre amigos."
+    },
+    {
+      "id": "item.his",
+      "text": "his",
+      "translations": [
+        "su (de él)",
+        "su",
+        "sus"
+      ],
+      "pos": "determiner",
+      "cefr": "preA1",
+      "note": "Cuando el dueño es un hombre o un niño."
+    },
+    {
+      "id": "item.how",
+      "text": "how",
+      "translations": [
+        "cómo"
+      ],
+      "pos": "adverb",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.how_many",
+      "text": "how many",
+      "translations": [
+        "cuántos",
+        "cuántas"
+      ],
+      "pos": "phrase",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.how_old",
+      "text": "how old",
+      "translations": [
+        "cuántos años",
+        "qué edad"
+      ],
+      "pos": "phrase",
+      "cefr": "preA1",
+      "note": "How old are you? = ¿Cuántos años tienes?"
+    },
+    {
+      "id": "item.i",
+      "text": "I",
+      "translations": [
+        "yo"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.is",
+      "text": "is",
+      "translations": [
+        "es / está",
+        "es",
+        "está"
+      ],
+      "pos": "verb",
+      "cefr": "preA1",
+      "note": "Con he, she e it: she is."
+    },
+    {
+      "id": "item.it",
+      "text": "it",
+      "translations": [
+        "él / ella (animal o cosa)",
+        "eso",
+        "esto"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1",
+      "note": "Sujeto para animales y cosas: It is black. = Es negro."
+    },
+    {
+      "id": "item.its",
+      "text": "its",
+      "translations": [
+        "su (de un animal o cosa)",
+        "su",
+        "sus"
+      ],
+      "pos": "determiner",
+      "cefr": "preA1",
+      "note": "Cuando el dueño es un animal o una cosa. No confundir con it's (= it is)."
+    },
+    {
+      "id": "item.key",
+      "text": "key",
+      "translations": [
+        "llave"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.man",
+      "text": "man",
+      "translations": [
+        "hombre"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.mom",
+      "text": "mom",
+      "translations": [
+        "mamá",
+        "mami",
+        "madre"
+      ],
+      "variants": [
+        "mum"
+      ],
+      "pos": "noun",
+      "cefr": "preA1",
+      "note": "Más familiar que mother."
+    },
+    {
+      "id": "item.mother",
+      "text": "mother",
+      "translations": [
+        "madre",
+        "mamá"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.my",
+      "text": "my",
+      "translations": [
+        "mi",
+        "mis"
+      ],
+      "pos": "determiner",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.name",
+      "text": "name",
+      "translations": [
+        "nombre"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.nice_to_meet_you",
+      "text": "nice to meet you",
+      "translations": [
+        "mucho gusto",
+        "encantado",
+        "encantada",
+        "un gusto",
+        "gusto en conocerte",
+        "un placer"
+      ],
+      "pos": "phrase",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.nine",
+      "text": "nine",
+      "translations": [
+        "nueve",
+        "9"
+      ],
+      "variants": [
+        "9"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.nineteen",
+      "text": "nineteen",
+      "translations": [
+        "diecinueve",
+        "19"
+      ],
+      "variants": [
+        "19"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.no",
+      "text": "no",
+      "translations": [
+        "no"
+      ],
+      "pos": "adverb",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.old",
+      "text": "old",
+      "translations": [
+        "viejo / mayor",
+        "viejo",
+        "vieja",
+        "mayor",
+        "anciano",
+        "anciana"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.one",
+      "text": "one",
+      "translations": [
+        "uno",
+        "1",
+        "un",
+        "una"
+      ],
+      "variants": [
+        "1"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.our",
+      "text": "our",
+      "translations": [
+        "nuestro / nuestra",
+        "nuestro",
+        "nuestra",
+        "nuestros",
+        "nuestras"
+      ],
+      "pos": "determiner",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.pen",
+      "text": "pen",
+      "translations": [
+        "bolígrafo",
+        "pluma",
+        "lapicero",
+        "birome",
+        "boli",
+        "esfero"
+      ],
+      "pos": "noun",
+      "cefr": "preA1",
+      "note": "Según el país: bolígrafo, pluma, lapicero, birome, esfero."
+    },
+    {
+      "id": "item.pet",
+      "text": "pet",
+      "translations": [
+        "mascota"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.pink",
+      "text": "pink",
+      "translations": [
+        "rosa",
+        "rosado",
+        "rosada"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.please",
+      "text": "please",
+      "translations": [
+        "por favor"
+      ],
+      "pos": "adverb",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.red",
+      "text": "red",
+      "translations": [
+        "rojo",
+        "roja",
+        "rojos",
+        "rojas"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.seven",
+      "text": "seven",
+      "translations": [
+        "siete",
+        "7"
+      ],
+      "variants": [
+        "7"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.seventeen",
+      "text": "seventeen",
+      "translations": [
+        "diecisiete",
+        "17"
+      ],
+      "variants": [
+        "17"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.she",
+      "text": "she",
+      "translations": [
+        "ella"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.short",
+      "text": "short",
+      "translations": [
+        "bajo / corto",
+        "bajo",
+        "baja",
+        "corto",
+        "corta"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.sister",
+      "text": "sister",
+      "translations": [
+        "hermana"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.six",
+      "text": "six",
+      "translations": [
+        "seis",
+        "6"
+      ],
+      "variants": [
+        "6"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.sixteen",
+      "text": "sixteen",
+      "translations": [
+        "dieciséis",
+        "16"
+      ],
+      "variants": [
+        "16"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.son",
+      "text": "son",
+      "translations": [
+        "hijo"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.tall",
+      "text": "tall",
+      "translations": [
+        "alto",
+        "alta",
+        "altos",
+        "altas"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.ten",
+      "text": "ten",
+      "translations": [
+        "diez",
+        "10"
+      ],
+      "variants": [
+        "10"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.thank_you",
+      "text": "thank you",
+      "translations": [
+        "gracias",
+        "muchas gracias"
+      ],
+      "pos": "phrase",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.that",
+      "text": "that",
+      "translations": [
+        "ese / esa",
+        "ese",
+        "esa",
+        "eso",
+        "aquel",
+        "aquella",
+        "aquello"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.their",
+      "text": "their",
+      "translations": [
+        "su (de ellos)",
+        "su",
+        "sus"
+      ],
+      "pos": "determiner",
+      "cefr": "preA1",
+      "note": "Cuando los dueños son varias personas."
+    },
+    {
+      "id": "item.they",
+      "text": "they",
+      "translations": [
+        "ellos",
+        "ellas"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.thirteen",
+      "text": "thirteen",
+      "translations": [
+        "trece",
+        "13"
+      ],
+      "variants": [
+        "13"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.this",
+      "text": "this",
+      "translations": [
+        "este / esta",
+        "este",
+        "esta",
+        "esto"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.three",
+      "text": "three",
+      "translations": [
+        "tres",
+        "3"
+      ],
+      "variants": [
+        "3"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.too",
+      "text": "too",
+      "translations": [
+        "también"
+      ],
+      "pos": "adverb",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.twelve",
+      "text": "twelve",
+      "translations": [
+        "doce",
+        "12"
+      ],
+      "variants": [
+        "12"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.twenty",
+      "text": "twenty",
+      "translations": [
+        "veinte",
+        "20"
+      ],
+      "variants": [
+        "20"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.two",
+      "text": "two",
+      "translations": [
+        "dos",
+        "2"
+      ],
+      "variants": [
+        "2"
+      ],
+      "pos": "number",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.we",
+      "text": "we",
+      "translations": [
+        "nosotros",
+        "nosotras"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.welcome",
+      "text": "welcome",
+      "translations": [
+        "bienvenido",
+        "bienvenida",
+        "bienvenidos",
+        "bienvenidas"
+      ],
+      "pos": "interjection",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.what",
+      "text": "what",
+      "translations": [
+        "qué",
+        "cuál"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.white",
+      "text": "white",
+      "translations": [
+        "blanco",
+        "blanca",
+        "blancos",
+        "blancas"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.who",
+      "text": "who",
+      "translations": [
+        "quién",
+        "quiénes"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.woman",
+      "text": "woman",
+      "translations": [
+        "mujer"
+      ],
+      "pos": "noun",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.years_old",
+      "text": "years old",
+      "translations": [
+        "años",
+        "años de edad"
+      ],
+      "pos": "phrase",
+      "cefr": "preA1",
+      "note": "I am ten years old. = Tengo diez años."
+    },
+    {
+      "id": "item.yellow",
+      "text": "yellow",
+      "translations": [
+        "amarillo",
+        "amarilla",
+        "amarillos",
+        "amarillas"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.yes",
+      "text": "yes",
+      "translations": [
+        "sí"
+      ],
+      "pos": "adverb",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.you",
+      "text": "you",
+      "translations": [
+        "tú",
+        "usted",
+        "ustedes",
+        "vos",
+        "vosotros",
+        "vosotras"
+      ],
+      "pos": "pronoun",
+      "cefr": "preA1",
+      "note": "Sirve para tú, usted y ustedes."
+    },
+    {
+      "id": "item.young",
+      "text": "young",
+      "translations": [
+        "joven",
+        "jóvenes"
+      ],
+      "pos": "adjective",
+      "cefr": "preA1"
+    },
+    {
+      "id": "item.your",
+      "text": "your",
+      "translations": [
+        "tu",
+        "tus",
+        "su",
+        "sus",
+        "vuestro",
+        "vuestra"
+      ],
+      "pos": "determiner",
+      "cefr": "preA1",
+      "note": "Tu, tus, y también su (de usted o de ustedes)."
+    }
+  ]
+}

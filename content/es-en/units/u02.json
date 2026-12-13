@@ -1,0 +1,220 @@
+{
+  "id": "es-en.u02",
+  "sectionId": "es-en.s1",
+  "order": 2,
+  "title": "Números y colores",
+  "canDo": "Puedo contar hasta veinte, nombrar colores y decir mi edad.",
+  "guidebook": "## Números del 1 al 20\n- **one, two, three, four, five** = 1–5\n- **six, seven, eight, nine, ten** = 6–10\n- **eleven, twelve** = 11, 12\n- Del 13 al 19 terminan en **-teen**: *thirteen, fourteen, fifteen ...*\n- **twenty** = 20\n\n## El plural: -s\nCon más de uno, el sustantivo lleva **-s**: *one book, two books*. Los números no cambian.\n\n## Los colores no cambian\nEn inglés el color va **antes** del sustantivo y nunca lleva plural ni género.\n\n- **a red book** = un libro rojo\n- **two red books** = dos libros rojos (no *two books reds*)\n- Con **be** va después: **My bag is red.** = Mi bolsa es roja.\n\n## La edad se dice con «be»\nEn español *tenemos* años; en inglés se *es* de una edad.\n\n- **I am eighteen years old.** = Tengo dieciocho años.\n- También basta **I am eighteen.**\n- *I have eighteen years* está mal.\n- **How old are you?** = ¿Cuántos años tienes?\n\n## Pronunciación\n- *three* empieza con **th**: la lengua entre los dientes, como la z de España.\n- *thirteen* (13) y *thirty* (30) se parecen: en *thirteen* se acentúa el final, **thir-TEEN**.\n- *seven* lleva **v**: los dientes de arriba tocan el labio de abajo.",
+  "lessons": [
+    {
+      "id": "es-en.u02.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.one", "item.two", "item.three", "item.four", "item.five", "item.book", "item.pen"],
+      "exercises": [
+        { "id": "es-en.u02.l01.g01", "type": "selectMeaning", "itemIds": ["item.one"], "targetItemIds": ["item.one"], "direction": "toSource", "prompt": "one", "choices": ["cuatro", "tres", "uno"], "answerIndex": 2 },
+        { "id": "es-en.u02.l01.g02", "type": "selectMeaning", "itemIds": ["item.two"], "targetItemIds": ["item.two"], "direction": "toTarget", "prompt": "dos", "choices": ["two", "three", "one"], "answerIndex": 0 },
+        { "id": "es-en.u02.l01.g03", "type": "selectMeaning", "itemIds": ["item.three"], "targetItemIds": ["item.three"], "direction": "toSource", "prompt": "three", "choices": ["tres", "cinco", "uno"], "answerIndex": 0 },
+        { "id": "es-en.u02.l01.g04", "type": "selectMeaning", "itemIds": ["item.four"], "targetItemIds": ["item.four"], "direction": "toTarget", "prompt": "cuatro", "choices": ["three", "four", "five"], "answerIndex": 1 },
+        { "id": "es-en.u02.l01.g05", "type": "selectMeaning", "itemIds": ["item.five"], "targetItemIds": ["item.five"], "direction": "toSource", "prompt": "five", "choices": ["cinco", "uno", "cuatro"], "answerIndex": 0 },
+        { "id": "es-en.u02.l01.g06", "type": "selectMeaning", "itemIds": ["item.book"], "targetItemIds": ["item.book"], "direction": "toTarget", "prompt": "libro", "choices": ["book", "name", "pen"], "answerIndex": 0 },
+        { "id": "es-en.u02.l01.g07", "type": "selectMeaning", "itemIds": ["item.pen"], "targetItemIds": ["item.pen"], "direction": "toSource", "prompt": "pen", "choices": ["libro", "bolígrafo", "nombre"], "answerIndex": 1 },
+        { "id": "es-en.u02.l01.g08", "type": "matchPairs", "itemIds": ["item.one", "item.two", "item.three", "item.four", "item.five"], "targetItemIds": ["item.one", "item.two", "item.three", "item.four", "item.five"], "pairs": [
+          { "itemId": "item.one", "target": "one", "source": "uno" },
+          { "itemId": "item.two", "target": "two", "source": "dos" },
+          { "itemId": "item.three", "target": "three", "source": "tres" },
+          { "itemId": "item.four", "target": "four", "source": "cuatro" },
+          { "itemId": "item.five", "target": "five", "source": "cinco" }
+        ] },
+        { "id": "es-en.u02.l01.e01", "type": "wordBank", "itemIds": ["item.two", "item.book"], "targetItemIds": ["item.book"], "direction": "toTarget", "prompt": "dos libros", "answer": "two books", "distractors": ["book", "pen"] },
+        { "id": "es-en.u02.l01.e02", "type": "listenTap", "itemIds": ["item.three", "item.pen"], "targetItemIds": ["item.pen"], "answer": "three pens", "distractors": ["pen", "two"], "slowAudio": true },
+        { "id": "es-en.u02.l01.e03", "type": "typeAnswer", "itemIds": ["item.five", "item.book"], "targetItemIds": ["item.five"], "direction": "toTarget", "prompt": "cinco libros", "answers": ["five books", "5 books"], "commonMistakes": [{ "answer": "five book", "note": "Con más de uno, el sustantivo lleva -s: five books." }] },
+        { "id": "es-en.u02.l01.g09", "type": "speak", "itemIds": ["item.three", "item.pen"], "targetItemIds": ["item.pen"], "text": "three pens" },
+        { "id": "es-en.u02.l01.g10", "type": "typeAnswer", "itemIds": ["item.three"], "targetItemIds": ["item.three"], "direction": "toTarget", "prompt": "tres", "answers": ["three", "3"] },
+        { "id": "es-en.u02.l01.g11", "type": "typeAnswer", "itemIds": ["item.five"], "targetItemIds": ["item.five"], "direction": "toSource", "prompt": "five", "answers": ["cinco", "5"] }
+      ]
+    },
+    {
+      "id": "es-en.u02.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.six", "item.seven", "item.eight", "item.nine", "item.ten", "item.bag", "item.key", "item.how_many"],
+      "exercises": [
+        { "id": "es-en.u02.l02.g01", "type": "selectMeaning", "itemIds": ["item.six"], "targetItemIds": ["item.six"], "direction": "toSource", "prompt": "six", "choices": ["cinco", "tres", "seis"], "answerIndex": 2 },
+        { "id": "es-en.u02.l02.g02", "type": "selectMeaning", "itemIds": ["item.seven"], "targetItemIds": ["item.seven"], "direction": "toTarget", "prompt": "siete", "choices": ["seven", "ten", "six"], "answerIndex": 0 },
+        { "id": "es-en.u02.l02.g03", "type": "selectMeaning", "itemIds": ["item.eight"], "targetItemIds": ["item.eight"], "direction": "toSource", "prompt": "eight", "choices": ["ocho", "uno", "cuatro"], "answerIndex": 0 },
+        { "id": "es-en.u02.l02.g04", "type": "selectMeaning", "itemIds": ["item.nine"], "targetItemIds": ["item.nine"], "direction": "toTarget", "prompt": "nueve", "choices": ["nine", "ten", "four"], "answerIndex": 0 },
+        { "id": "es-en.u02.l02.g05", "type": "selectMeaning", "itemIds": ["item.ten"], "targetItemIds": ["item.ten"], "direction": "toSource", "prompt": "ten", "choices": ["diez", "dos", "seis"], "answerIndex": 0 },
+        { "id": "es-en.u02.l02.g06", "type": "selectMeaning", "itemIds": ["item.bag"], "targetItemIds": ["item.bag"], "direction": "toTarget", "prompt": "bolsa", "choices": ["key", "bag", "name"], "answerIndex": 1 },
+        { "id": "es-en.u02.l02.g07", "type": "selectMeaning", "itemIds": ["item.key"], "targetItemIds": ["item.key"], "direction": "toSource", "prompt": "key", "choices": ["bolígrafo", "llave", "nombre"], "answerIndex": 1 },
+        { "id": "es-en.u02.l02.g08", "type": "selectMeaning", "itemIds": ["item.how_many"], "targetItemIds": ["item.how_many"], "direction": "toTarget", "prompt": "cuántos", "choices": ["thank you", "how many", "nice to meet you"], "answerIndex": 1 },
+        { "id": "es-en.u02.l02.g09", "type": "matchPairs", "itemIds": ["item.six", "item.seven", "item.eight", "item.nine", "item.ten"], "targetItemIds": ["item.six", "item.seven", "item.eight", "item.nine", "item.ten"], "pairs": [
+          { "itemId": "item.six", "target": "six", "source": "seis" },
+          { "itemId": "item.seven", "target": "seven", "source": "siete" },
+          { "itemId": "item.eight", "target": "eight", "source": "ocho" },
+          { "itemId": "item.nine", "target": "nine", "source": "nueve" },
+          { "itemId": "item.ten", "target": "ten", "source": "diez" }
+        ] },
+        { "id": "es-en.u02.l02.e01", "type": "wordBank", "itemIds": ["item.how_many", "item.book"], "targetItemIds": ["item.how_many"], "direction": "toTarget", "prompt": "¿Cuántos libros?", "answer": "How many books?", "distractors": ["book", "what"] },
+        { "id": "es-en.u02.l02.e02", "type": "listenTap", "itemIds": ["item.ten", "item.key"], "targetItemIds": ["item.ten"], "answer": "ten keys", "distractors": ["key", "bags"], "slowAudio": true },
+        { "id": "es-en.u02.l02.e03", "type": "typeAnswer", "itemIds": ["item.seven", "item.bag"], "targetItemIds": ["item.bag"], "direction": "toTarget", "prompt": "siete bolsas", "answers": ["seven bags", "7 bags"], "commonMistakes": [{ "answer": "seven bag", "note": "Con más de uno, el sustantivo lleva -s: seven bags." }] },
+        { "id": "es-en.u02.l02.g10", "type": "speak", "itemIds": ["item.ten", "item.key"], "targetItemIds": ["item.ten"], "text": "ten keys" },
+        { "id": "es-en.u02.l02.g11", "type": "typeAnswer", "itemIds": ["item.bag"], "targetItemIds": ["item.bag"], "direction": "toTarget", "prompt": "bolsa", "answers": ["bag"] },
+        { "id": "es-en.u02.l02.g12", "type": "typeAnswer", "itemIds": ["item.key"], "targetItemIds": ["item.key"], "direction": "toSource", "prompt": "key", "answers": ["llave"] }
+      ]
+    },
+    {
+      "id": "es-en.u02.l03",
+      "order": 3,
+      "kind": "learn",
+      "newItemIds": ["item.red", "item.blue", "item.green", "item.yellow", "item.black", "item.white", "item.color"],
+      "exercises": [
+        { "id": "es-en.u02.l03.g01", "type": "selectMeaning", "itemIds": ["item.red"], "targetItemIds": ["item.red"], "direction": "toSource", "prompt": "red", "choices": ["negro", "verde", "rojo"], "answerIndex": 2 },
+        { "id": "es-en.u02.l03.g02", "type": "selectMeaning", "itemIds": ["item.blue"], "targetItemIds": ["item.blue"], "direction": "toTarget", "prompt": "azul", "choices": ["blue", "white", "black"], "answerIndex": 0 },
+        { "id": "es-en.u02.l03.g03", "type": "selectMeaning", "itemIds": ["item.green"], "targetItemIds": ["item.green"], "direction": "toSource", "prompt": "green", "choices": ["verde", "blanco", "rojo"], "answerIndex": 0 },
+        { "id": "es-en.u02.l03.g04", "type": "selectMeaning", "itemIds": ["item.yellow"], "targetItemIds": ["item.yellow"], "direction": "toTarget", "prompt": "amarillo", "choices": ["blue", "black", "yellow"], "answerIndex": 2 },
+        { "id": "es-en.u02.l03.g05", "type": "selectMeaning", "itemIds": ["item.black"], "targetItemIds": ["item.black"], "direction": "toSource", "prompt": "black", "choices": ["verde", "negro", "blanco"], "answerIndex": 1 },
+        { "id": "es-en.u02.l03.g06", "type": "selectMeaning", "itemIds": ["item.white"], "targetItemIds": ["item.white"], "direction": "toTarget", "prompt": "blanco", "choices": ["blue", "white", "red"], "answerIndex": 1 },
+        { "id": "es-en.u02.l03.g07", "type": "selectMeaning", "itemIds": ["item.color"], "targetItemIds": ["item.color"], "direction": "toSource", "prompt": "color", "choices": ["color", "llave", "libro"], "answerIndex": 0 },
+        { "id": "es-en.u02.l03.g08", "type": "matchPairs", "itemIds": ["item.red", "item.blue", "item.green", "item.yellow", "item.black"], "targetItemIds": ["item.red", "item.blue", "item.green", "item.yellow", "item.black"], "pairs": [
+          { "itemId": "item.red", "target": "red", "source": "rojo" },
+          { "itemId": "item.blue", "target": "blue", "source": "azul" },
+          { "itemId": "item.green", "target": "green", "source": "verde" },
+          { "itemId": "item.yellow", "target": "yellow", "source": "amarillo" },
+          { "itemId": "item.black", "target": "black", "source": "negro" }
+        ] },
+        { "id": "es-en.u02.l03.e01", "type": "wordBank", "itemIds": ["item.my", "item.bag", "item.is", "item.red"], "targetItemIds": ["item.red"], "direction": "toTarget", "prompt": "Mi bolsa es roja.", "answer": "My bag is red.", "distractors": ["your", "blue"], "note": "Los colores no cambian: red sirve para rojo, roja, rojos y rojas." },
+        { "id": "es-en.u02.l03.e02", "type": "listenTap", "itemIds": ["item.your", "item.pen", "item.is", "item.blue"], "targetItemIds": ["item.blue"], "answer": "Your pen is blue.", "distractors": ["my", "green"], "slowAudio": true },
+        { "id": "es-en.u02.l03.e03", "type": "typeAnswer", "itemIds": ["item.my", "item.book", "item.is", "item.green"], "targetItemIds": ["item.green"], "direction": "toTarget", "prompt": "Mi libro es verde.", "answers": ["My book is green."] },
+        { "id": "es-en.u02.l03.g09", "type": "speak", "itemIds": ["item.your", "item.pen", "item.is", "item.blue"], "targetItemIds": ["item.blue"], "text": "Your pen is blue." },
+        { "id": "es-en.u02.l03.g10", "type": "typeAnswer", "itemIds": ["item.blue"], "targetItemIds": ["item.blue"], "direction": "toTarget", "prompt": "azul", "answers": ["blue"] },
+        { "id": "es-en.u02.l03.g11", "type": "typeAnswer", "itemIds": ["item.color"], "targetItemIds": ["item.color"], "direction": "toSource", "prompt": "color", "answers": ["color"] }
+      ]
+    },
+    {
+      "id": "es-en.u02.l04",
+      "order": 4,
+      "kind": "learn",
+      "newItemIds": ["item.eleven", "item.twelve", "item.thirteen", "item.fourteen", "item.fifteen", "item.brown", "item.pink", "item.gray"],
+      "exercises": [
+        { "id": "es-en.u02.l04.g01", "type": "selectMeaning", "itemIds": ["item.eleven"], "targetItemIds": ["item.eleven"], "direction": "toSource", "prompt": "eleven", "choices": ["cuatro", "once", "doce"], "answerIndex": 1 },
+        { "id": "es-en.u02.l04.g02", "type": "selectMeaning", "itemIds": ["item.twelve"], "targetItemIds": ["item.twelve"], "direction": "toTarget", "prompt": "doce", "choices": ["eleven", "ten", "twelve"], "answerIndex": 2 },
+        { "id": "es-en.u02.l04.g03", "type": "selectMeaning", "itemIds": ["item.thirteen"], "targetItemIds": ["item.thirteen"], "direction": "toSource", "prompt": "thirteen", "choices": ["dos", "trece", "cuatro"], "answerIndex": 1 },
+        { "id": "es-en.u02.l04.g04", "type": "selectMeaning", "itemIds": ["item.fourteen"], "targetItemIds": ["item.fourteen"], "direction": "toTarget", "prompt": "catorce", "choices": ["fourteen", "four", "two"], "answerIndex": 0 },
+        { "id": "es-en.u02.l04.g05", "type": "selectMeaning", "itemIds": ["item.fifteen"], "targetItemIds": ["item.fifteen"], "direction": "toSource", "prompt": "fifteen", "choices": ["tres", "quince", "cinco"], "answerIndex": 1 },
+        { "id": "es-en.u02.l04.g06", "type": "selectMeaning", "itemIds": ["item.brown"], "targetItemIds": ["item.brown"], "direction": "toTarget", "prompt": "café", "choices": ["gray", "brown", "fine"], "answerIndex": 1 },
+        { "id": "es-en.u02.l04.g07", "type": "selectMeaning", "itemIds": ["item.pink"], "targetItemIds": ["item.pink"], "direction": "toSource", "prompt": "pink", "choices": ["verde", "blanco", "rosa"], "answerIndex": 2 },
+        { "id": "es-en.u02.l04.g08", "type": "selectMeaning", "itemIds": ["item.gray"], "targetItemIds": ["item.gray"], "direction": "toTarget", "prompt": "gris", "choices": ["blue", "red", "gray"], "answerIndex": 2 },
+        { "id": "es-en.u02.l04.g09", "type": "matchPairs", "itemIds": ["item.eleven", "item.twelve", "item.thirteen", "item.fourteen", "item.fifteen"], "targetItemIds": ["item.eleven", "item.twelve", "item.thirteen", "item.fourteen", "item.fifteen"], "pairs": [
+          { "itemId": "item.eleven", "target": "eleven", "source": "once" },
+          { "itemId": "item.twelve", "target": "twelve", "source": "doce" },
+          { "itemId": "item.thirteen", "target": "thirteen", "source": "trece" },
+          { "itemId": "item.fourteen", "target": "fourteen", "source": "catorce" },
+          { "itemId": "item.fifteen", "target": "fifteen", "source": "quince" }
+        ] },
+        { "id": "es-en.u02.l04.e01", "type": "wordBank", "itemIds": ["item.twelve", "item.pen"], "targetItemIds": ["item.twelve"], "direction": "toTarget", "prompt": "doce bolígrafos", "answer": "twelve pens", "distractors": ["pen", "two"] },
+        { "id": "es-en.u02.l04.e02", "type": "listenTap", "itemIds": ["item.my", "item.key", "item.is", "item.gray"], "targetItemIds": ["item.gray"], "answer": "My key is gray.", "distractors": ["your", "pink"], "slowAudio": true },
+        { "id": "es-en.u02.l04.e03", "type": "typeAnswer", "itemIds": ["item.your", "item.bag", "item.is", "item.pink"], "targetItemIds": ["item.pink"], "direction": "toTarget", "prompt": "Tu bolsa es rosa.", "answers": ["Your bag is pink."] },
+        { "id": "es-en.u02.l04.g10", "type": "speak", "itemIds": ["item.my", "item.key", "item.is", "item.gray"], "targetItemIds": ["item.gray"], "text": "My key is gray." },
+        { "id": "es-en.u02.l04.g11", "type": "typeAnswer", "itemIds": ["item.fifteen"], "targetItemIds": ["item.fifteen"], "direction": "toTarget", "prompt": "quince", "answers": ["fifteen", "15"] },
+        { "id": "es-en.u02.l04.g12", "type": "typeAnswer", "itemIds": ["item.eleven"], "targetItemIds": ["item.eleven"], "direction": "toSource", "prompt": "eleven", "answers": ["once", "11"] }
+      ]
+    },
+    {
+      "id": "es-en.u02.l05",
+      "order": 5,
+      "kind": "learn",
+      "newItemIds": ["item.sixteen", "item.seventeen", "item.eighteen", "item.nineteen", "item.twenty", "item.how_old", "item.years_old"],
+      "exercises": [
+        { "id": "es-en.u02.l05.g01", "type": "selectMeaning", "itemIds": ["item.sixteen"], "targetItemIds": ["item.sixteen"], "direction": "toSource", "prompt": "sixteen", "choices": ["dieciséis", "nueve", "uno"], "answerIndex": 0 },
+        { "id": "es-en.u02.l05.g02", "type": "selectMeaning", "itemIds": ["item.seventeen"], "targetItemIds": ["item.seventeen"], "direction": "toTarget", "prompt": "diecisiete", "choices": ["seven", "seventeen", "eleven"], "answerIndex": 1 },
+        { "id": "es-en.u02.l05.g03", "type": "selectMeaning", "itemIds": ["item.eighteen"], "targetItemIds": ["item.eighteen"], "direction": "toSource", "prompt": "eighteen", "choices": ["dieciocho", "doce", "ocho"], "answerIndex": 0 },
+        { "id": "es-en.u02.l05.g04", "type": "selectMeaning", "itemIds": ["item.nineteen"], "targetItemIds": ["item.nineteen"], "direction": "toTarget", "prompt": "diecinueve", "choices": ["five", "nineteen", "two"], "answerIndex": 1 },
+        { "id": "es-en.u02.l05.g05", "type": "selectMeaning", "itemIds": ["item.twenty"], "targetItemIds": ["item.twenty"], "direction": "toSource", "prompt": "twenty", "choices": ["diecisiete", "veinte", "uno"], "answerIndex": 1 },
+        { "id": "es-en.u02.l05.g06", "type": "selectMeaning", "itemIds": ["item.how_old"], "targetItemIds": ["item.how_old"], "direction": "toTarget", "prompt": "cuántos años", "choices": ["years old", "how old", "thank you"], "answerIndex": 1 },
+        { "id": "es-en.u02.l05.g07", "type": "selectMeaning", "itemIds": ["item.years_old"], "targetItemIds": ["item.years_old"], "direction": "toSource", "prompt": "years old", "choices": ["años", "mucho gusto", "gracias"], "answerIndex": 0 },
+        { "id": "es-en.u02.l05.g08", "type": "matchPairs", "itemIds": ["item.sixteen", "item.seventeen", "item.eighteen", "item.nineteen", "item.twenty"], "targetItemIds": ["item.sixteen", "item.seventeen", "item.eighteen", "item.nineteen", "item.twenty"], "pairs": [
+          { "itemId": "item.sixteen", "target": "sixteen", "source": "dieciséis" },
+          { "itemId": "item.seventeen", "target": "seventeen", "source": "diecisiete" },
+          { "itemId": "item.eighteen", "target": "eighteen", "source": "dieciocho" },
+          { "itemId": "item.nineteen", "target": "nineteen", "source": "diecinueve" },
+          { "itemId": "item.twenty", "target": "twenty", "source": "veinte" }
+        ] },
+        { "id": "es-en.u02.l05.e01", "type": "wordBank", "itemIds": ["item.how_old", "item.are", "item.you"], "targetItemIds": ["item.how_old"], "direction": "toTarget", "prompt": "¿Cuántos años tienes?", "answer": "How old are you?", "distractors": ["many", "is"] },
+        { "id": "es-en.u02.l05.e02", "type": "listenTap", "itemIds": ["item.i", "item.am", "item.twenty", "item.years_old"], "targetItemIds": ["item.years_old"], "answer": "I am twenty years old.", "distractors": ["you", "is"], "slowAudio": true },
+        { "id": "es-en.u02.l05.e03", "type": "typeAnswer", "itemIds": ["item.i", "item.am", "item.eighteen", "item.years_old"], "targetItemIds": ["item.eighteen"], "direction": "toTarget", "prompt": "Tengo dieciocho años.", "answers": ["I am eighteen years old.", "I am eighteen.", "I am 18 years old.", "I am 18."], "commonMistakes": [{ "answer": "I have eighteen years.", "note": "La edad se dice con be, no con have: I am eighteen (years old)." }, { "answer": "I have eighteen years old.", "note": "La edad se dice con be, no con have: I am eighteen (years old)." }, { "answer": "I have 18 years.", "note": "La edad se dice con be, no con have: I am eighteen (years old)." }, { "answer": "I have 18 years old.", "note": "La edad se dice con be, no con have: I am eighteen (years old)." }, { "answer": "Am eighteen years old.", "note": "En inglés el sujeto siempre se escribe: I am eighteen years old." }] },
+        { "id": "es-en.u02.l05.g09", "type": "speak", "itemIds": ["item.i", "item.am", "item.twenty", "item.years_old"], "targetItemIds": ["item.years_old"], "text": "I am twenty years old." },
+        { "id": "es-en.u02.l05.g10", "type": "typeAnswer", "itemIds": ["item.years_old"], "targetItemIds": ["item.years_old"], "direction": "toTarget", "prompt": "años", "answers": ["years old"] },
+        { "id": "es-en.u02.l05.g11", "type": "typeAnswer", "itemIds": ["item.how_old"], "targetItemIds": ["item.how_old"], "direction": "toSource", "prompt": "how old", "answers": ["cuántos años", "qué edad"] }
+      ]
+    },
+    {
+      "id": "es-en.u02.l06",
+      "order": 6,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        { "id": "es-en.u02.l06.g01", "type": "matchPairs", "itemIds": ["item.one", "item.seven", "item.blue", "item.thirteen", "item.eighteen"], "targetItemIds": ["item.one", "item.seven", "item.blue", "item.thirteen", "item.eighteen"], "pairs": [
+          { "itemId": "item.one", "target": "one", "source": "uno" },
+          { "itemId": "item.seven", "target": "seven", "source": "siete" },
+          { "itemId": "item.blue", "target": "blue", "source": "azul" },
+          { "itemId": "item.thirteen", "target": "thirteen", "source": "trece" },
+          { "itemId": "item.eighteen", "target": "eighteen", "source": "dieciocho" }
+        ] },
+        { "id": "es-en.u02.l06.g02", "type": "matchPairs", "itemIds": ["item.two", "item.eight", "item.green", "item.fourteen", "item.nineteen"], "targetItemIds": ["item.two", "item.eight", "item.green", "item.fourteen", "item.nineteen"], "pairs": [
+          { "itemId": "item.two", "target": "two", "source": "dos" },
+          { "itemId": "item.eight", "target": "eight", "source": "ocho" },
+          { "itemId": "item.green", "target": "green", "source": "verde" },
+          { "itemId": "item.fourteen", "target": "fourteen", "source": "catorce" },
+          { "itemId": "item.nineteen", "target": "nineteen", "source": "diecinueve" }
+        ] },
+        { "id": "es-en.u02.l06.g03", "type": "matchPairs", "itemIds": ["item.three", "item.nine", "item.yellow", "item.fifteen", "item.twenty"], "targetItemIds": ["item.three", "item.nine", "item.yellow", "item.fifteen", "item.twenty"], "pairs": [
+          { "itemId": "item.three", "target": "three", "source": "tres" },
+          { "itemId": "item.nine", "target": "nine", "source": "nueve" },
+          { "itemId": "item.yellow", "target": "yellow", "source": "amarillo" },
+          { "itemId": "item.fifteen", "target": "fifteen", "source": "quince" },
+          { "itemId": "item.twenty", "target": "twenty", "source": "veinte" }
+        ] },
+        { "id": "es-en.u02.l06.g04", "type": "matchPairs", "itemIds": ["item.four", "item.ten", "item.black", "item.brown", "item.how_old"], "targetItemIds": ["item.four", "item.ten", "item.black", "item.brown", "item.how_old"], "pairs": [
+          { "itemId": "item.four", "target": "four", "source": "cuatro" },
+          { "itemId": "item.ten", "target": "ten", "source": "diez" },
+          { "itemId": "item.black", "target": "black", "source": "negro" },
+          { "itemId": "item.brown", "target": "brown", "source": "café" },
+          { "itemId": "item.how_old", "target": "how old", "source": "cuántos años" }
+        ] },
+        { "id": "es-en.u02.l06.g05", "type": "matchPairs", "itemIds": ["item.five", "item.bag", "item.white", "item.pink", "item.years_old"], "targetItemIds": ["item.five", "item.bag", "item.white", "item.pink", "item.years_old"], "pairs": [
+          { "itemId": "item.five", "target": "five", "source": "cinco" },
+          { "itemId": "item.bag", "target": "bag", "source": "bolsa" },
+          { "itemId": "item.white", "target": "white", "source": "blanco" },
+          { "itemId": "item.pink", "target": "pink", "source": "rosa" },
+          { "itemId": "item.years_old", "target": "years old", "source": "años" }
+        ] },
+        { "id": "es-en.u02.l06.g06", "type": "matchPairs", "itemIds": ["item.book", "item.key", "item.color", "item.gray"], "targetItemIds": ["item.book", "item.key", "item.color", "item.gray"], "pairs": [
+          { "itemId": "item.book", "target": "book", "source": "libro" },
+          { "itemId": "item.key", "target": "key", "source": "llave" },
+          { "itemId": "item.color", "target": "color", "source": "color" },
+          { "itemId": "item.gray", "target": "gray", "source": "gris" }
+        ] },
+        { "id": "es-en.u02.l06.g07", "type": "matchPairs", "itemIds": ["item.pen", "item.how_many", "item.eleven", "item.sixteen"], "targetItemIds": ["item.pen", "item.how_many", "item.eleven", "item.sixteen"], "pairs": [
+          { "itemId": "item.pen", "target": "pen", "source": "bolígrafo" },
+          { "itemId": "item.how_many", "target": "how many", "source": "cuántos" },
+          { "itemId": "item.eleven", "target": "eleven", "source": "once" },
+          { "itemId": "item.sixteen", "target": "sixteen", "source": "dieciséis" }
+        ] },
+        { "id": "es-en.u02.l06.g08", "type": "matchPairs", "itemIds": ["item.six", "item.red", "item.twelve", "item.seventeen"], "targetItemIds": ["item.six", "item.red", "item.twelve", "item.seventeen"], "pairs": [
+          { "itemId": "item.six", "target": "six", "source": "seis" },
+          { "itemId": "item.red", "target": "red", "source": "rojo" },
+          { "itemId": "item.twelve", "target": "twelve", "source": "doce" },
+          { "itemId": "item.seventeen", "target": "seventeen", "source": "diecisiete" }
+        ] },
+        { "id": "es-en.u02.l06.g09", "type": "selectMeaning", "itemIds": ["item.two"], "targetItemIds": ["item.two"], "direction": "toTarget", "prompt": "dos", "choices": ["twenty", "two", "five"], "answerIndex": 1 },
+        { "id": "es-en.u02.l06.e01", "type": "listenTap", "itemIds": ["item.two", "item.red", "item.book"], "targetItemIds": ["item.red"], "answer": "two red books", "distractors": ["book", "blue"], "slowAudio": true },
+        { "id": "es-en.u02.l06.e02", "type": "wordBank", "itemIds": ["item.my", "item.pen", "item.is", "item.black"], "targetItemIds": ["item.black"], "direction": "toTarget", "prompt": "Mi bolígrafo es negro.", "answer": "My pen is black.", "distractors": ["your", "white"] },
+        { "id": "es-en.u02.l06.e03", "type": "typeAnswer", "itemIds": ["item.fifteen", "item.key"], "targetItemIds": ["item.fifteen"], "direction": "toTarget", "prompt": "quince llaves", "answers": ["fifteen keys", "15 keys"], "commonMistakes": [{ "answer": "fifteen key", "note": "Con más de uno, el sustantivo lleva -s: fifteen keys." }] },
+        { "id": "es-en.u02.l06.g10", "type": "typeAnswer", "itemIds": ["item.white"], "targetItemIds": ["item.white"], "direction": "toTarget", "prompt": "blanco", "answers": ["white"] },
+        { "id": "es-en.u02.l06.g11", "type": "typeAnswer", "itemIds": ["item.nine"], "targetItemIds": ["item.nine"], "direction": "toSource", "prompt": "nine", "answers": ["nueve", "9"] },
+        { "id": "es-en.u02.l06.g12", "type": "typeAnswer", "itemIds": ["item.twelve"], "targetItemIds": ["item.twelve"], "direction": "toTarget", "prompt": "doce", "answers": ["twelve", "12"] }
+      ]
+    }
+  ]
+}

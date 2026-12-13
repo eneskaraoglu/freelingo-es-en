@@ -1,0 +1,219 @@
+{
+  "id": "es-en.u03",
+  "sectionId": "es-en.s1",
+  "order": 3,
+  "title": "La familia",
+  "canDo": "Puedo presentar a mi familia y a mis amigos.",
+  "guidebook": "## Presentar a alguien\n- **This is my mother.** = Esta es mi madre.\n- **That is my cat.** = Ese es mi gato.\n- **this** (este, esta) es para lo que está cerca; **that** (ese, esa) para lo que está más lejos.\n\n## He, she, it\n- **he** = él, **she** = ella.\n- Para cosas y animales se usa **it**: **It is black.** = Es negro.\n- Igual que con *I* y *you*, el sujeto siempre se escribe: **He is my son.** = Es mi hijo.\n\n## «Su» en inglés tiene cinco formas\nEn español *su* sirve para todo. En inglés depende de **quién es el dueño**:\n\n- **his** = su (de él): *his dog*\n- **her** = su (de ella): *her name*\n- **its** = su (de un animal o cosa): *its name*\n- **their** = su (de ellos o ellas): *their mom*\n- **your** = su (de usted o de ustedes)\n\nLo que se tiene no importa: *her brother*, *her sister*, *her friends*.\n\n## Its no es it's\n- **its** = su (de un animal o cosa)\n- **it's** = it is (es / está)\n\n## Pronunciación\n- *this*, *that*, *mother*, *father*, *brother* llevan **th** suave: la lengua entre los dientes, con voz.\n- *he* suena «ji», con h aspirada; *she* empieza con **sh**, como cuando pides silencio.",
+  "lessons": [
+    {
+      "id": "es-en.u03.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.family", "item.mother", "item.father", "item.brother", "item.sister", "item.this", "item.baby"],
+      "exercises": [
+        { "id": "es-en.u03.l01.g01", "type": "selectMeaning", "itemIds": ["item.family"], "targetItemIds": ["item.family"], "direction": "toSource", "prompt": "family", "choices": ["hermana", "bolsa", "familia"], "answerIndex": 2 },
+        { "id": "es-en.u03.l01.g02", "type": "selectMeaning", "itemIds": ["item.mother"], "targetItemIds": ["item.mother"], "direction": "toTarget", "prompt": "madre", "choices": ["baby", "mother", "book"], "answerIndex": 1 },
+        { "id": "es-en.u03.l01.g03", "type": "selectMeaning", "itemIds": ["item.father"], "targetItemIds": ["item.father"], "direction": "toSource", "prompt": "father", "choices": ["color", "madre", "padre"], "answerIndex": 2 },
+        { "id": "es-en.u03.l01.g04", "type": "selectMeaning", "itemIds": ["item.brother"], "targetItemIds": ["item.brother"], "direction": "toTarget", "prompt": "hermano", "choices": ["name", "brother", "pen"], "answerIndex": 1 },
+        { "id": "es-en.u03.l01.g05", "type": "selectMeaning", "itemIds": ["item.sister"], "targetItemIds": ["item.sister"], "direction": "toSource", "prompt": "sister", "choices": ["libro", "hermana", "nombre"], "answerIndex": 1 },
+        { "id": "es-en.u03.l01.g06", "type": "selectMeaning", "itemIds": ["item.this"], "targetItemIds": ["item.this"], "direction": "toTarget", "prompt": "este / esta", "choices": ["I", "this", "what"], "answerIndex": 1 },
+        { "id": "es-en.u03.l01.g07", "type": "selectMeaning", "itemIds": ["item.baby"], "targetItemIds": ["item.baby"], "direction": "toSource", "prompt": "baby", "choices": ["padre", "bebé", "hermano"], "answerIndex": 1 },
+        { "id": "es-en.u03.l01.g08", "type": "matchPairs", "itemIds": ["item.family", "item.mother", "item.father", "item.brother"], "targetItemIds": ["item.family", "item.mother", "item.father", "item.brother"], "pairs": [
+          { "itemId": "item.family", "target": "family", "source": "familia" },
+          { "itemId": "item.mother", "target": "mother", "source": "madre" },
+          { "itemId": "item.father", "target": "father", "source": "padre" },
+          { "itemId": "item.brother", "target": "brother", "source": "hermano" }
+        ] },
+        { "id": "es-en.u03.l01.e01", "type": "wordBank", "itemIds": ["item.this", "item.is", "item.my", "item.mother"], "targetItemIds": ["item.this"], "direction": "toTarget", "prompt": "Esta es mi madre.", "answer": "This is my mother.", "distractors": ["father", "your"] },
+        { "id": "es-en.u03.l01.e02", "type": "listenTap", "itemIds": ["item.this", "item.is", "item.my", "item.family"], "targetItemIds": ["item.family"], "answer": "This is my family.", "distractors": ["brother", "your"], "slowAudio": true },
+        { "id": "es-en.u03.l01.e03", "type": "typeAnswer", "itemIds": ["item.this", "item.is", "item.my", "item.father"], "targetItemIds": ["item.father"], "direction": "toTarget", "prompt": "Este es mi padre.", "answers": ["This is my father."], "commonMistakes": [{ "answer": "Is my father.", "note": "En inglés el sujeto siempre se escribe: This is my father." }] },
+        { "id": "es-en.u03.l01.g09", "type": "speak", "itemIds": ["item.this", "item.is", "item.my", "item.family"], "targetItemIds": ["item.family"], "text": "This is my family." },
+        { "id": "es-en.u03.l01.g10", "type": "typeAnswer", "itemIds": ["item.this"], "targetItemIds": ["item.this"], "direction": "toTarget", "prompt": "este / esta", "answers": ["this"] },
+        { "id": "es-en.u03.l01.g11", "type": "typeAnswer", "itemIds": ["item.sister"], "targetItemIds": ["item.sister"], "direction": "toSource", "prompt": "sister", "answers": ["hermana"] }
+      ]
+    },
+    {
+      "id": "es-en.u03.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.he", "item.she", "item.his", "item.her", "item.son", "item.daughter", "item.who"],
+      "exercises": [
+        { "id": "es-en.u03.l02.g01", "type": "selectMeaning", "itemIds": ["item.he"], "targetItemIds": ["item.he"], "direction": "toSource", "prompt": "he", "choices": ["yo", "él", "este / esta"], "answerIndex": 1 },
+        { "id": "es-en.u03.l02.g02", "type": "selectMeaning", "itemIds": ["item.she"], "targetItemIds": ["item.she"], "direction": "toTarget", "prompt": "ella", "choices": ["she", "this", "I"], "answerIndex": 0 },
+        { "id": "es-en.u03.l02.g03", "type": "selectMeaning", "itemIds": ["item.his"], "targetItemIds": ["item.his"], "direction": "toSource", "prompt": "his", "choices": ["tu", "su (de ella)", "su (de él)"], "answerIndex": 2 },
+        { "id": "es-en.u03.l02.g04", "type": "selectMeaning", "itemIds": ["item.her"], "targetItemIds": ["item.her"], "direction": "toTarget", "prompt": "su (de ella)", "choices": ["her", "his", "my"], "answerIndex": 0 },
+        { "id": "es-en.u03.l02.g05", "type": "selectMeaning", "itemIds": ["item.son"], "targetItemIds": ["item.son"], "direction": "toSource", "prompt": "son", "choices": ["bolígrafo", "hijo", "hermana"], "answerIndex": 1 },
+        { "id": "es-en.u03.l02.g06", "type": "selectMeaning", "itemIds": ["item.daughter"], "targetItemIds": ["item.daughter"], "direction": "toTarget", "prompt": "hija", "choices": ["color", "daughter", "brother"], "answerIndex": 1 },
+        { "id": "es-en.u03.l02.g07", "type": "selectMeaning", "itemIds": ["item.who"], "targetItemIds": ["item.who"], "direction": "toSource", "prompt": "who", "choices": ["este / esta", "quién", "ella"], "answerIndex": 1 },
+        { "id": "es-en.u03.l02.g08", "type": "matchPairs", "itemIds": ["item.he", "item.she", "item.his", "item.her", "item.son"], "targetItemIds": ["item.he", "item.she", "item.his", "item.her", "item.son"], "pairs": [
+          { "itemId": "item.he", "target": "he", "source": "él" },
+          { "itemId": "item.she", "target": "she", "source": "ella" },
+          { "itemId": "item.his", "target": "his", "source": "su (de él)" },
+          { "itemId": "item.her", "target": "her", "source": "su (de ella)" },
+          { "itemId": "item.son", "target": "son", "source": "hijo" }
+        ] },
+        { "id": "es-en.u03.l02.e01", "type": "wordBank", "itemIds": ["item.this", "item.is", "item.he", "item.my", "item.son"], "targetItemIds": ["item.he"], "direction": "toTarget", "prompt": "Este es Diego. Es mi hijo.", "answer": "This is Diego. He is my son.", "distractors": ["she", "her"], "commonMistakes": [{ "answer": "This is Diego. She is my son.", "note": "Para un hombre o un niño se usa he; para una mujer o una niña, she." }] },
+        { "id": "es-en.u03.l02.e02", "type": "wordBank", "itemIds": ["item.this", "item.is", "item.she", "item.my", "item.daughter"], "targetItemIds": ["item.she"], "direction": "toTarget", "prompt": "Esta es Lucía. Es mi hija.", "answer": "This is Lucía. She is my daughter.", "distractors": ["he", "his"], "commonMistakes": [{ "answer": "This is Lucía. He is my daughter.", "note": "Para una mujer o una niña se usa she; para un hombre o un niño, he." }] },
+        { "id": "es-en.u03.l02.e03", "type": "listenTap", "itemIds": ["item.her", "item.name", "item.is"], "targetItemIds": ["item.her"], "answer": "Her name is Sofía.", "distractors": ["his", "my"], "slowAudio": true },
+        { "id": "es-en.u03.l02.g09", "type": "speak", "itemIds": ["item.her", "item.name", "item.is"], "targetItemIds": ["item.her"], "text": "Her name is Sofía." },
+        { "id": "es-en.u03.l02.g10", "type": "typeAnswer", "itemIds": ["item.son"], "targetItemIds": ["item.son"], "direction": "toTarget", "prompt": "hijo", "answers": ["son"] },
+        { "id": "es-en.u03.l02.g11", "type": "typeAnswer", "itemIds": ["item.who"], "targetItemIds": ["item.who"], "direction": "toSource", "prompt": "who", "answers": ["quién", "quiénes"] }
+      ]
+    },
+    {
+      "id": "es-en.u03.l03",
+      "order": 3,
+      "kind": "learn",
+      "newItemIds": ["item.friend", "item.boy", "item.girl", "item.man", "item.woman", "item.we", "item.they", "item.our"],
+      "exercises": [
+        { "id": "es-en.u03.l03.g01", "type": "selectMeaning", "itemIds": ["item.friend"], "targetItemIds": ["item.friend"], "direction": "toSource", "prompt": "friend", "choices": ["llave", "amigo / amiga", "hermana"], "answerIndex": 1 },
+        { "id": "es-en.u03.l03.g02", "type": "selectMeaning", "itemIds": ["item.boy"], "targetItemIds": ["item.boy"], "direction": "toTarget", "prompt": "niño", "choices": ["boy", "man", "mother"], "answerIndex": 0 },
+        { "id": "es-en.u03.l03.g03", "type": "selectMeaning", "itemIds": ["item.girl"], "targetItemIds": ["item.girl"], "direction": "toSource", "prompt": "girl", "choices": ["niña", "hermana", "hijo"], "answerIndex": 0 },
+        { "id": "es-en.u03.l03.g04", "type": "selectMeaning", "itemIds": ["item.man"], "targetItemIds": ["item.man"], "direction": "toTarget", "prompt": "hombre", "choices": ["man", "bag", "brother"], "answerIndex": 0 },
+        { "id": "es-en.u03.l03.g05", "type": "selectMeaning", "itemIds": ["item.woman"], "targetItemIds": ["item.woman"], "direction": "toSource", "prompt": "woman", "choices": ["bolsa", "padre", "mujer"], "answerIndex": 2 },
+        { "id": "es-en.u03.l03.g06", "type": "selectMeaning", "itemIds": ["item.we"], "targetItemIds": ["item.we"], "direction": "toTarget", "prompt": "nosotros", "choices": ["they", "we", "who"], "answerIndex": 1 },
+        { "id": "es-en.u03.l03.g07", "type": "selectMeaning", "itemIds": ["item.they"], "targetItemIds": ["item.they"], "direction": "toSource", "prompt": "they", "choices": ["yo", "quién", "ellos"], "answerIndex": 2 },
+        { "id": "es-en.u03.l03.g08", "type": "selectMeaning", "itemIds": ["item.our"], "targetItemIds": ["item.our"], "direction": "toTarget", "prompt": "nuestro / nuestra", "choices": ["her", "your", "our"], "answerIndex": 2 },
+        { "id": "es-en.u03.l03.g09", "type": "matchPairs", "itemIds": ["item.friend", "item.boy", "item.girl", "item.man", "item.woman"], "targetItemIds": ["item.friend", "item.boy", "item.girl", "item.man", "item.woman"], "pairs": [
+          { "itemId": "item.friend", "target": "friend", "source": "amigo / amiga" },
+          { "itemId": "item.boy", "target": "boy", "source": "niño" },
+          { "itemId": "item.girl", "target": "girl", "source": "niña" },
+          { "itemId": "item.man", "target": "man", "source": "hombre" },
+          { "itemId": "item.woman", "target": "woman", "source": "mujer" }
+        ] },
+        { "id": "es-en.u03.l03.e01", "type": "wordBank", "itemIds": ["item.we", "item.are", "item.friend"], "targetItemIds": ["item.we"], "direction": "toTarget", "prompt": "Somos amigos.", "answer": "We are friends.", "distractors": ["they", "friend"] },
+        { "id": "es-en.u03.l03.e02", "type": "listenTap", "itemIds": ["item.they", "item.are", "item.my", "item.friend"], "targetItemIds": ["item.they"], "answer": "They are my friends.", "distractors": ["our", "we"], "slowAudio": true },
+        { "id": "es-en.u03.l03.e03", "type": "typeAnswer", "itemIds": ["item.this", "item.is", "item.our", "item.friend"], "targetItemIds": ["item.our"], "direction": "toTarget", "prompt": "Este es nuestro amigo.", "answers": ["This is our friend."] },
+        { "id": "es-en.u03.l03.g10", "type": "speak", "itemIds": ["item.they", "item.are", "item.my", "item.friend"], "targetItemIds": ["item.they"], "text": "They are my friends." },
+        { "id": "es-en.u03.l03.g11", "type": "typeAnswer", "itemIds": ["item.we"], "targetItemIds": ["item.we"], "direction": "toTarget", "prompt": "nosotros", "answers": ["we"] },
+        { "id": "es-en.u03.l03.g12", "type": "typeAnswer", "itemIds": ["item.woman"], "targetItemIds": ["item.woman"], "direction": "toSource", "prompt": "woman", "answers": ["mujer"] }
+      ]
+    },
+    {
+      "id": "es-en.u03.l04",
+      "order": 4,
+      "kind": "learn",
+      "newItemIds": ["item.grandmother", "item.grandfather", "item.mom", "item.dad", "item.their", "item.young", "item.old", "item.tall"],
+      "exercises": [
+        { "id": "es-en.u03.l04.g01", "type": "selectMeaning", "itemIds": ["item.grandmother"], "targetItemIds": ["item.grandmother"], "direction": "toSource", "prompt": "grandmother", "choices": ["niño", "madre", "abuela"], "answerIndex": 2 },
+        { "id": "es-en.u03.l04.g02", "type": "selectMeaning", "itemIds": ["item.grandfather"], "targetItemIds": ["item.grandfather"], "direction": "toTarget", "prompt": "abuelo", "choices": ["sister", "grandfather", "grandmother"], "answerIndex": 1 },
+        { "id": "es-en.u03.l04.g03", "type": "selectMeaning", "itemIds": ["item.mom"], "targetItemIds": ["item.mom"], "direction": "toSource", "prompt": "mom", "choices": ["hija", "hombre", "mamá"], "answerIndex": 2 },
+        { "id": "es-en.u03.l04.g04", "type": "selectMeaning", "itemIds": ["item.dad"], "targetItemIds": ["item.dad"], "direction": "toTarget", "prompt": "papá", "choices": ["key", "dad", "man"], "answerIndex": 1 },
+        { "id": "es-en.u03.l04.g05", "type": "selectMeaning", "itemIds": ["item.their"], "targetItemIds": ["item.their"], "direction": "toSource", "prompt": "their", "choices": ["tu", "nuestro / nuestra", "su (de ellos)"], "answerIndex": 2 },
+        { "id": "es-en.u03.l04.g06", "type": "selectMeaning", "itemIds": ["item.young"], "targetItemIds": ["item.young"], "direction": "toTarget", "prompt": "joven", "choices": ["young", "green", "brown"], "answerIndex": 0 },
+        { "id": "es-en.u03.l04.g07", "type": "selectMeaning", "itemIds": ["item.old"], "targetItemIds": ["item.old"], "direction": "toSource", "prompt": "old", "choices": ["blanco", "viejo / mayor", "rosa"], "answerIndex": 1 },
+        { "id": "es-en.u03.l04.g08", "type": "selectMeaning", "itemIds": ["item.tall"], "targetItemIds": ["item.tall"], "direction": "toTarget", "prompt": "alto", "choices": ["white", "black", "tall"], "answerIndex": 2 },
+        { "id": "es-en.u03.l04.g09", "type": "matchPairs", "itemIds": ["item.grandmother", "item.grandfather", "item.mom", "item.dad", "item.their"], "targetItemIds": ["item.grandmother", "item.grandfather", "item.mom", "item.dad", "item.their"], "pairs": [
+          { "itemId": "item.grandmother", "target": "grandmother", "source": "abuela" },
+          { "itemId": "item.grandfather", "target": "grandfather", "source": "abuelo" },
+          { "itemId": "item.mom", "target": "mom", "source": "mamá" },
+          { "itemId": "item.dad", "target": "dad", "source": "papá" },
+          { "itemId": "item.their", "target": "their", "source": "su (de ellos)" }
+        ] },
+        { "id": "es-en.u03.l04.e01", "type": "wordBank", "itemIds": ["item.my", "item.grandfather", "item.is", "item.old"], "targetItemIds": ["item.old"], "direction": "toTarget", "prompt": "Mi abuelo es mayor.", "answer": "My grandfather is old.", "distractors": ["young", "your"] },
+        { "id": "es-en.u03.l04.e02", "type": "listenTap", "itemIds": ["item.my", "item.dad", "item.is", "item.tall"], "targetItemIds": ["item.tall"], "answer": "My dad is tall.", "distractors": ["mom", "young"], "slowAudio": true },
+        { "id": "es-en.u03.l04.e03", "type": "typeAnswer", "itemIds": ["item.their", "item.mom", "item.is", "item.young"], "targetItemIds": ["item.their"], "direction": "toTarget", "prompt": "Su mamá es joven. (la mamá de ellos)", "answers": ["Their mom is young.", "Their mum is young.", "Their mother is young."], "note": "Su puede ser his, her, its, their o your: depende de quién es el dueño.", "commonMistakes": [{ "answer": "His mom is young.", "note": "His = de él. Si es la mamá de ellos, se dice their: Their mom is young." }, { "answer": "Her mom is young.", "note": "Her = de ella. Si es la mamá de ellos, se dice their: Their mom is young." }] },
+        { "id": "es-en.u03.l04.g10", "type": "speak", "itemIds": ["item.my", "item.dad", "item.is", "item.tall"], "targetItemIds": ["item.tall"], "text": "My dad is tall." },
+        { "id": "es-en.u03.l04.g11", "type": "typeAnswer", "itemIds": ["item.mom"], "targetItemIds": ["item.mom"], "direction": "toTarget", "prompt": "mamá", "answers": ["mom", "mum", "mother"] },
+        { "id": "es-en.u03.l04.g12", "type": "typeAnswer", "itemIds": ["item.young"], "targetItemIds": ["item.young"], "direction": "toSource", "prompt": "young", "answers": ["joven", "jóvenes"] }
+      ]
+    },
+    {
+      "id": "es-en.u03.l05",
+      "order": 5,
+      "kind": "learn",
+      "newItemIds": ["item.pet", "item.cat", "item.dog", "item.it", "item.its", "item.short", "item.that"],
+      "exercises": [
+        { "id": "es-en.u03.l05.g01", "type": "selectMeaning", "itemIds": ["item.pet"], "targetItemIds": ["item.pet"], "direction": "toSource", "prompt": "pet", "choices": ["abuelo", "hombre", "mascota"], "answerIndex": 2 },
+        { "id": "es-en.u03.l05.g02", "type": "selectMeaning", "itemIds": ["item.cat"], "targetItemIds": ["item.cat"], "direction": "toTarget", "prompt": "gato", "choices": ["cat", "color", "friend"], "answerIndex": 0 },
+        { "id": "es-en.u03.l05.g03", "type": "selectMeaning", "itemIds": ["item.dog"], "targetItemIds": ["item.dog"], "direction": "toSource", "prompt": "dog", "choices": ["amigo / amiga", "perro", "hermana"], "answerIndex": 1 },
+        { "id": "es-en.u03.l05.g04", "type": "selectMeaning", "itemIds": ["item.it"], "targetItemIds": ["item.it"], "direction": "toTarget", "prompt": "él / ella (animal o cosa)", "choices": ["who", "you", "it"], "answerIndex": 2 },
+        { "id": "es-en.u03.l05.g05", "type": "selectMeaning", "itemIds": ["item.its"], "targetItemIds": ["item.its"], "direction": "toSource", "prompt": "its", "choices": ["su (de un animal o cosa)", "su (de ellos)", "tu"], "answerIndex": 0 },
+        { "id": "es-en.u03.l05.g06", "type": "selectMeaning", "itemIds": ["item.short"], "targetItemIds": ["item.short"], "direction": "toTarget", "prompt": "bajo / corto", "choices": ["short", "yellow", "red"], "answerIndex": 0 },
+        { "id": "es-en.u03.l05.g07", "type": "selectMeaning", "itemIds": ["item.that"], "targetItemIds": ["item.that"], "direction": "toSource", "prompt": "that", "choices": ["él / ella (animal o cosa)", "ese / esa", "él"], "answerIndex": 1 },
+        { "id": "es-en.u03.l05.g08", "type": "matchPairs", "itemIds": ["item.pet", "item.cat", "item.dog", "item.it", "item.its"], "targetItemIds": ["item.pet", "item.cat", "item.dog", "item.it", "item.its"], "pairs": [
+          { "itemId": "item.pet", "target": "pet", "source": "mascota" },
+          { "itemId": "item.cat", "target": "cat", "source": "gato" },
+          { "itemId": "item.dog", "target": "dog", "source": "perro" },
+          { "itemId": "item.it", "target": "it", "source": "él / ella (animal o cosa)" },
+          { "itemId": "item.its", "target": "its", "source": "su (de un animal o cosa)" }
+        ] },
+        { "id": "es-en.u03.l05.e01", "type": "wordBank", "itemIds": ["item.that", "item.is", "item.my", "item.cat"], "targetItemIds": ["item.that"], "direction": "toTarget", "prompt": "Ese es mi gato.", "answer": "That is my cat.", "distractors": ["this", "dog"] },
+        { "id": "es-en.u03.l05.e02", "type": "listenTap", "itemIds": ["item.it", "item.is", "item.black"], "targetItemIds": ["item.it"], "answer": "It is black.", "distractors": ["its", "white"], "slowAudio": true },
+        { "id": "es-en.u03.l05.e03", "type": "typeAnswer", "itemIds": ["item.its", "item.name", "item.is"], "targetItemIds": ["item.its"], "direction": "toTarget", "prompt": "Se llama Luna. (el gato)", "answers": ["Its name is Luna."], "commonMistakes": [{ "answer": "It's name is Luna.", "note": "It's = it is. Para decir «su» de un animal o una cosa se escribe its, sin apóstrofo." }] },
+        { "id": "es-en.u03.l05.g09", "type": "speak", "itemIds": ["item.it", "item.is", "item.black"], "targetItemIds": ["item.it"], "text": "It is black." },
+        { "id": "es-en.u03.l05.g10", "type": "typeAnswer", "itemIds": ["item.cat"], "targetItemIds": ["item.cat"], "direction": "toTarget", "prompt": "gato", "answers": ["cat"] },
+        { "id": "es-en.u03.l05.g11", "type": "typeAnswer", "itemIds": ["item.short"], "targetItemIds": ["item.short"], "direction": "toSource", "prompt": "short", "answers": ["bajo / corto", "bajo", "baja", "corto", "corta"] }
+      ]
+    },
+    {
+      "id": "es-en.u03.l06",
+      "order": 6,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        { "id": "es-en.u03.l06.g01", "type": "matchPairs", "itemIds": ["item.family", "item.she", "item.girl", "item.mom", "item.dog"], "targetItemIds": ["item.family", "item.she", "item.girl", "item.mom", "item.dog"], "pairs": [
+          { "itemId": "item.family", "target": "family", "source": "familia" },
+          { "itemId": "item.she", "target": "she", "source": "ella" },
+          { "itemId": "item.girl", "target": "girl", "source": "niña" },
+          { "itemId": "item.mom", "target": "mom", "source": "mamá" },
+          { "itemId": "item.dog", "target": "dog", "source": "perro" }
+        ] },
+        { "id": "es-en.u03.l06.g02", "type": "matchPairs", "itemIds": ["item.mother", "item.his", "item.man", "item.dad", "item.it"], "targetItemIds": ["item.mother", "item.his", "item.man", "item.dad", "item.it"], "pairs": [
+          { "itemId": "item.mother", "target": "mother", "source": "madre" },
+          { "itemId": "item.his", "target": "his", "source": "su (de él)" },
+          { "itemId": "item.man", "target": "man", "source": "hombre" },
+          { "itemId": "item.dad", "target": "dad", "source": "papá" },
+          { "itemId": "item.it", "target": "it", "source": "él / ella (animal o cosa)" }
+        ] },
+        { "id": "es-en.u03.l06.g03", "type": "matchPairs", "itemIds": ["item.father", "item.her", "item.woman", "item.their", "item.its"], "targetItemIds": ["item.father", "item.her", "item.woman", "item.their", "item.its"], "pairs": [
+          { "itemId": "item.father", "target": "father", "source": "padre" },
+          { "itemId": "item.her", "target": "her", "source": "su (de ella)" },
+          { "itemId": "item.woman", "target": "woman", "source": "mujer" },
+          { "itemId": "item.their", "target": "their", "source": "su (de ellos)" },
+          { "itemId": "item.its", "target": "its", "source": "su (de un animal o cosa)" }
+        ] },
+        { "id": "es-en.u03.l06.g04", "type": "matchPairs", "itemIds": ["item.brother", "item.son", "item.we", "item.young", "item.short"], "targetItemIds": ["item.brother", "item.son", "item.we", "item.young", "item.short"], "pairs": [
+          { "itemId": "item.brother", "target": "brother", "source": "hermano" },
+          { "itemId": "item.son", "target": "son", "source": "hijo" },
+          { "itemId": "item.we", "target": "we", "source": "nosotros" },
+          { "itemId": "item.young", "target": "young", "source": "joven" },
+          { "itemId": "item.short", "target": "short", "source": "bajo / corto" }
+        ] },
+        { "id": "es-en.u03.l06.g05", "type": "matchPairs", "itemIds": ["item.sister", "item.daughter", "item.they", "item.old", "item.that"], "targetItemIds": ["item.sister", "item.daughter", "item.they", "item.old", "item.that"], "pairs": [
+          { "itemId": "item.sister", "target": "sister", "source": "hermana" },
+          { "itemId": "item.daughter", "target": "daughter", "source": "hija" },
+          { "itemId": "item.they", "target": "they", "source": "ellos" },
+          { "itemId": "item.old", "target": "old", "source": "viejo / mayor" },
+          { "itemId": "item.that", "target": "that", "source": "ese / esa" }
+        ] },
+        { "id": "es-en.u03.l06.g06", "type": "matchPairs", "itemIds": ["item.this", "item.who", "item.our", "item.tall"], "targetItemIds": ["item.this", "item.who", "item.our", "item.tall"], "pairs": [
+          { "itemId": "item.this", "target": "this", "source": "este / esta" },
+          { "itemId": "item.who", "target": "who", "source": "quién" },
+          { "itemId": "item.our", "target": "our", "source": "nuestro / nuestra" },
+          { "itemId": "item.tall", "target": "tall", "source": "alto" }
+        ] },
+        { "id": "es-en.u03.l06.g07", "type": "matchPairs", "itemIds": ["item.baby", "item.friend", "item.grandmother", "item.pet"], "targetItemIds": ["item.baby", "item.friend", "item.grandmother", "item.pet"], "pairs": [
+          { "itemId": "item.baby", "target": "baby", "source": "bebé" },
+          { "itemId": "item.friend", "target": "friend", "source": "amigo / amiga" },
+          { "itemId": "item.grandmother", "target": "grandmother", "source": "abuela" },
+          { "itemId": "item.pet", "target": "pet", "source": "mascota" }
+        ] },
+        { "id": "es-en.u03.l06.g08", "type": "matchPairs", "itemIds": ["item.he", "item.boy", "item.grandfather", "item.cat"], "targetItemIds": ["item.he", "item.boy", "item.grandfather", "item.cat"], "pairs": [
+          { "itemId": "item.he", "target": "he", "source": "él" },
+          { "itemId": "item.boy", "target": "boy", "source": "niño" },
+          { "itemId": "item.grandfather", "target": "grandfather", "source": "abuelo" },
+          { "itemId": "item.cat", "target": "cat", "source": "gato" }
+        ] },
+        { "id": "es-en.u03.l06.g09", "type": "selectMeaning", "itemIds": ["item.its"], "targetItemIds": ["item.its"], "direction": "toTarget", "prompt": "su (de un animal o cosa)", "choices": ["its", "your", "my"], "answerIndex": 0 },
+        { "id": "es-en.u03.l06.e01", "type": "listenTap", "itemIds": ["item.she", "item.is", "item.my", "item.sister"], "targetItemIds": ["item.sister"], "answer": "She is my sister.", "distractors": ["he", "brother"], "slowAudio": true },
+        { "id": "es-en.u03.l06.e02", "type": "wordBank", "itemIds": ["item.this", "item.is", "item.his", "item.dog", "item.black"], "targetItemIds": ["item.his"], "direction": "toTarget", "prompt": "Este es Carlos. Su perro es negro.", "answer": "This is Carlos. His dog is black.", "distractors": ["her", "cat"], "commonMistakes": [{ "answer": "This is Carlos. Her dog is black.", "note": "El dueño es Carlos, un hombre: his dog. Her es para una dueña." }] },
+        { "id": "es-en.u03.l06.e03", "type": "typeAnswer", "itemIds": ["item.they", "item.are", "item.my", "item.friend"], "targetItemIds": ["item.friend"], "direction": "toTarget", "prompt": "Son mis amigos.", "answers": ["They are my friends."], "commonMistakes": [{ "answer": "Are my friends.", "note": "En inglés el sujeto siempre se escribe: They are my friends." }] },
+        { "id": "es-en.u03.l06.g10", "type": "typeAnswer", "itemIds": ["item.friend"], "targetItemIds": ["item.friend"], "direction": "toTarget", "prompt": "amigo / amiga", "answers": ["friend"] },
+        { "id": "es-en.u03.l06.g11", "type": "typeAnswer", "itemIds": ["item.their"], "targetItemIds": ["item.their"], "direction": "toSource", "prompt": "their", "answers": ["su (de ellos)", "su", "sus"] },
+        { "id": "es-en.u03.l06.g12", "type": "typeAnswer", "itemIds": ["item.mom"], "targetItemIds": ["item.mom"], "direction": "toTarget", "prompt": "mamá", "answers": ["mom", "mum", "mother"] }
+      ]
+    }
+  ]
+}

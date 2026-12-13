@@ -1,0 +1,168 @@
+{
+  "id": "es-en.u01",
+  "sectionId": "es-en.s1",
+  "order": 1,
+  "title": "¡Hola!",
+  "canDo": "Puedo saludar, presentarme y preguntar cómo está alguien.",
+  "guidebook": "## Saludar\n- **hello** = hola. **hi** también es hola, pero más informal.\n- **good morning** = buenos días, **good afternoon** = buenas tardes.\n- **good night** = buenas noches, pero solo para despedirse o antes de dormir.\n- **goodbye** = adiós.\n\n## El sujeto siempre se escribe\nEn español decimos *Estoy bien* sin «yo», porque el verbo ya dice quién es. En inglés el verbo no alcanza: el sujeto es **obligatorio**.\n\n- **I am fine.** = Estoy bien. (*Am fine.* está mal.)\n- **You are fine.** = Estás bien.\n- **I** (yo) siempre va con mayúscula, también en medio de la oración.\n\n## Ser y estar: un solo verbo\nEl inglés no distingue entre ser y estar: los dos son **be**.\n\n- **I am** = soy / estoy\n- **you are** = eres / estás (también usted está, ustedes están)\n- **he is**, **she is** = es / está\n\n## ¿Cómo te llamas?\n- **What is your name?** = ¿Cómo te llamas? (en inglés se pregunta con *what*, «qué», no con *how*)\n- **My name is Carlos.** = Me llamo Carlos.\n- **Nice to meet you.** = Mucho gusto.\n\n## Pronunciación\n- La **h** de *hello* y *how* se pronuncia: es una aspiración suave, como una j muy débil.\n- *you* suena casi como «iu».",
+  "lessons": [
+    {
+      "id": "es-en.u01.l01",
+      "order": 1,
+      "kind": "learn",
+      "newItemIds": ["item.hello", "item.goodbye", "item.yes", "item.no", "item.thank_you", "item.please"],
+      "exercises": [
+        { "id": "es-en.u01.l01.e01", "type": "selectMeaning", "itemIds": ["item.hello"], "targetItemIds": ["item.hello"], "direction": "toSource", "prompt": "hello", "choices": ["hola", "sí", "por favor"], "answerIndex": 0 },
+        { "id": "es-en.u01.l01.e02", "type": "selectMeaning", "itemIds": ["item.yes"], "targetItemIds": ["item.yes"], "direction": "toSource", "prompt": "yes", "choices": ["no", "sí", "gracias"], "answerIndex": 1 },
+        { "id": "es-en.u01.l01.e03", "type": "selectMeaning", "itemIds": ["item.no"], "targetItemIds": ["item.no"], "direction": "toTarget", "prompt": "no", "choices": ["no", "yes", "please"], "answerIndex": 0 },
+        { "id": "es-en.u01.l01.e04", "type": "matchPairs", "itemIds": ["item.hello", "item.yes", "item.no", "item.please"], "targetItemIds": ["item.hello", "item.yes", "item.no", "item.please"], "pairs": [
+          { "itemId": "item.hello", "target": "hello", "source": "hola" },
+          { "itemId": "item.yes", "target": "yes", "source": "sí" },
+          { "itemId": "item.no", "target": "no", "source": "no" },
+          { "itemId": "item.please", "target": "please", "source": "por favor" }
+        ] },
+        { "id": "es-en.u01.l01.e05", "type": "selectMeaning", "itemIds": ["item.thank_you"], "targetItemIds": ["item.thank_you"], "direction": "toSource", "prompt": "thank you", "choices": ["gracias", "hola", "no"], "answerIndex": 0 },
+        { "id": "es-en.u01.l01.e06", "type": "selectMeaning", "itemIds": ["item.goodbye"], "targetItemIds": ["item.goodbye"], "direction": "toTarget", "prompt": "adiós", "choices": ["hello", "goodbye", "thank you"], "answerIndex": 1 },
+        { "id": "es-en.u01.l01.e07", "type": "wordBank", "itemIds": ["item.yes", "item.please"], "targetItemIds": ["item.please"], "direction": "toTarget", "prompt": "Sí, por favor.", "answer": "Yes, please.", "distractors": ["no", "hello"] },
+        { "id": "es-en.u01.l01.e08", "type": "listenTap", "itemIds": ["item.no", "item.thank_you"], "targetItemIds": ["item.thank_you"], "answer": "No, thank you.", "distractors": ["yes", "please"], "slowAudio": true },
+        { "id": "es-en.u01.l01.e11", "type": "speak", "itemIds": ["item.no", "item.thank_you"], "targetItemIds": ["item.thank_you"], "text": "No, thank you.", "translation": "No, gracias." },
+        { "id": "es-en.u01.l01.e09", "type": "typeAnswer", "itemIds": ["item.hello"], "targetItemIds": ["item.hello"], "direction": "toTarget", "prompt": "¡Hola!", "answers": ["Hello!", "Hi!"] },
+        { "id": "es-en.u01.l01.e10", "type": "typeAnswer", "itemIds": ["item.goodbye"], "targetItemIds": ["item.goodbye"], "direction": "toSource", "prompt": "goodbye", "answers": ["adiós", "chao", "chau", "hasta luego"] }
+      ]
+    },
+    {
+      "id": "es-en.u01.l02",
+      "order": 2,
+      "kind": "learn",
+      "newItemIds": ["item.i", "item.you", "item.am", "item.are", "item.fine", "item.and"],
+      "exercises": [
+        { "id": "es-en.u01.l02.e01", "type": "selectMeaning", "itemIds": ["item.i"], "targetItemIds": ["item.i"], "direction": "toSource", "prompt": "I", "choices": ["yo", "tú", "y"], "answerIndex": 0 },
+        { "id": "es-en.u01.l02.e02", "type": "selectMeaning", "itemIds": ["item.you"], "targetItemIds": ["item.you"], "direction": "toSource", "prompt": "you", "choices": ["yo", "tú", "bien"], "answerIndex": 1 },
+        { "id": "es-en.u01.l02.e03", "type": "selectMeaning", "itemIds": ["item.and"], "targetItemIds": ["item.and"], "direction": "toTarget", "prompt": "y", "choices": ["and", "fine", "you"], "answerIndex": 0 },
+        { "id": "es-en.u01.l02.e04", "type": "selectMeaning", "itemIds": ["item.fine"], "targetItemIds": ["item.fine"], "direction": "toTarget", "prompt": "bien", "choices": ["yes", "fine", "and"], "answerIndex": 1 },
+        { "id": "es-en.u01.l02.e05", "type": "matchPairs", "itemIds": ["item.i", "item.you", "item.and", "item.fine"], "targetItemIds": ["item.i", "item.you", "item.and", "item.fine"], "pairs": [
+          { "itemId": "item.i", "target": "I", "source": "yo" },
+          { "itemId": "item.you", "target": "you", "source": "tú" },
+          { "itemId": "item.and", "target": "and", "source": "y" },
+          { "itemId": "item.fine", "target": "fine", "source": "bien" }
+        ] },
+        { "id": "es-en.u01.l02.e06", "type": "wordBank", "itemIds": ["item.i", "item.am", "item.fine"], "targetItemIds": ["item.am"], "direction": "toTarget", "prompt": "Estoy bien.", "answer": "I am fine.", "distractors": ["are", "you"], "note": "I (yo) es obligatorio y siempre va con mayúscula." },
+        { "id": "es-en.u01.l02.e07", "type": "wordBank", "itemIds": ["item.you", "item.are", "item.fine"], "targetItemIds": ["item.are"], "direction": "toTarget", "prompt": "Estás bien.", "answer": "You are fine.", "distractors": ["am", "I"] },
+        { "id": "es-en.u01.l02.e08", "type": "listenTap", "itemIds": ["item.i", "item.am", "item.fine", "item.thank_you"], "targetItemIds": ["item.fine"], "answer": "I am fine, thank you.", "distractors": ["are", "no"], "slowAudio": true },
+        { "id": "es-en.u01.l02.e11", "type": "speak", "itemIds": ["item.i", "item.am", "item.fine"], "targetItemIds": ["item.am"], "text": "I am fine.", "translation": "Estoy bien." },
+        { "id": "es-en.u01.l02.e09", "type": "typeAnswer", "itemIds": ["item.i", "item.am", "item.fine"], "targetItemIds": ["item.am"], "direction": "toTarget", "prompt": "Estoy bien.", "answers": ["I am fine."], "commonMistakes": [{ "answer": "Am fine.", "note": "En inglés el sujeto siempre se escribe: I am fine." }, { "answer": "I fine.", "note": "Falta el verbo: I am fine." }, { "answer": "I is fine.", "note": "Con I se usa am: I am fine." }] },
+        { "id": "es-en.u01.l02.e10", "type": "typeAnswer", "itemIds": ["item.you", "item.and", "item.i"], "targetItemIds": ["item.and"], "direction": "toSource", "prompt": "you and I", "answers": ["tú y yo", "usted y yo", "ustedes y yo", "vos y yo", "vosotros y yo", "vosotras y yo"] }
+      ]
+    },
+    {
+      "id": "es-en.u01.l04",
+      "order": 3,
+      "kind": "learn",
+      "newItemIds": ["item.hi", "item.what", "item.is", "item.my", "item.your", "item.name", "item.nice_to_meet_you"],
+      "exercises": [
+        { "id": "es-en.u01.l04.g01", "type": "selectMeaning", "itemIds": ["item.hi"], "targetItemIds": ["item.hi"], "direction": "toSource", "prompt": "hi", "choices": ["adiós", "gracias", "hola (informal)"], "answerIndex": 2 },
+        { "id": "es-en.u01.l04.g02", "type": "selectMeaning", "itemIds": ["item.what"], "targetItemIds": ["item.what"], "direction": "toTarget", "prompt": "qué", "choices": ["what", "I", "you"], "answerIndex": 0 },
+        { "id": "es-en.u01.l04.g03", "type": "selectMeaning", "itemIds": ["item.is"], "targetItemIds": ["item.is"], "direction": "toSource", "prompt": "is", "choices": ["es / está", "eres / estás", "soy / estoy"], "answerIndex": 0 },
+        { "id": "es-en.u01.l04.g04", "type": "selectMeaning", "itemIds": ["item.my"], "targetItemIds": ["item.my"], "direction": "toTarget", "prompt": "mi", "choices": ["my", "thank you", "your"], "answerIndex": 0 },
+        { "id": "es-en.u01.l04.g05", "type": "selectMeaning", "itemIds": ["item.your"], "targetItemIds": ["item.your"], "direction": "toSource", "prompt": "your", "choices": ["tu", "mi", "tú"], "answerIndex": 0 },
+        { "id": "es-en.u01.l04.g06", "type": "selectMeaning", "itemIds": ["item.name"], "targetItemIds": ["item.name"], "direction": "toTarget", "prompt": "nombre", "choices": ["name", "you", "your"], "answerIndex": 0 },
+        { "id": "es-en.u01.l04.g07", "type": "selectMeaning", "itemIds": ["item.nice_to_meet_you"], "targetItemIds": ["item.nice_to_meet_you"], "direction": "toSource", "prompt": "nice to meet you", "choices": ["es / está", "gracias", "mucho gusto"], "answerIndex": 2 },
+        { "id": "es-en.u01.l04.g08", "type": "matchPairs", "itemIds": ["item.hi", "item.what", "item.is", "item.my", "item.your"], "targetItemIds": ["item.hi", "item.what", "item.is", "item.my", "item.your"], "pairs": [
+          { "itemId": "item.hi", "target": "hi", "source": "hola (informal)" },
+          { "itemId": "item.what", "target": "what", "source": "qué" },
+          { "itemId": "item.is", "target": "is", "source": "es / está" },
+          { "itemId": "item.my", "target": "my", "source": "mi" },
+          { "itemId": "item.your", "target": "your", "source": "tu" }
+        ] },
+        { "id": "es-en.u01.l04.e01", "type": "wordBank", "itemIds": ["item.what", "item.is", "item.your", "item.name"], "targetItemIds": ["item.what"], "direction": "toTarget", "prompt": "¿Cómo te llamas?", "answer": "What is your name?", "distractors": ["my", "you"] },
+        { "id": "es-en.u01.l04.e02", "type": "wordBank", "itemIds": ["item.my", "item.name", "item.is"], "targetItemIds": ["item.my"], "direction": "toTarget", "prompt": "Me llamo Carlos.", "answer": "My name is Carlos.", "distractors": ["your", "what"] },
+        { "id": "es-en.u01.l04.e03", "type": "listenTap", "itemIds": ["item.nice_to_meet_you"], "targetItemIds": ["item.nice_to_meet_you"], "answer": "Nice to meet you.", "distractors": ["hello", "name"], "slowAudio": true },
+        { "id": "es-en.u01.l04.e04", "type": "typeAnswer", "itemIds": ["item.what", "item.is", "item.your", "item.name"], "targetItemIds": ["item.your"], "direction": "toTarget", "prompt": "¿Cómo te llamas?", "answers": ["What is your name?"], "commonMistakes": [{ "answer": "How is your name?", "note": "Para preguntar el nombre se usa what, no how: What is your name?" }, { "answer": "What is you name?", "note": "you = tú; your = tu. What is your name?" }, { "answer": "What your name?", "note": "Falta el verbo: What is your name?" }] },
+        { "id": "es-en.u01.l04.g09", "type": "speak", "itemIds": ["item.nice_to_meet_you"], "targetItemIds": ["item.nice_to_meet_you"], "text": "Nice to meet you." },
+        { "id": "es-en.u01.l04.g10", "type": "typeAnswer", "itemIds": ["item.what"], "targetItemIds": ["item.what"], "direction": "toTarget", "prompt": "qué", "answers": ["what"] },
+        { "id": "es-en.u01.l04.g11", "type": "typeAnswer", "itemIds": ["item.hi"], "targetItemIds": ["item.hi"], "direction": "toSource", "prompt": "hi", "answers": ["hola (informal)", "hola"] }
+      ]
+    },
+    {
+      "id": "es-en.u01.l05",
+      "order": 4,
+      "kind": "learn",
+      "newItemIds": ["item.how", "item.good_morning", "item.good_afternoon", "item.good_night", "item.welcome", "item.too"],
+      "exercises": [
+        { "id": "es-en.u01.l05.g01", "type": "selectMeaning", "itemIds": ["item.how"], "targetItemIds": ["item.how"], "direction": "toSource", "prompt": "how", "choices": ["también", "cómo", "por favor"], "answerIndex": 1 },
+        { "id": "es-en.u01.l05.g02", "type": "selectMeaning", "itemIds": ["item.good_morning"], "targetItemIds": ["item.good_morning"], "direction": "toTarget", "prompt": "buenos días", "choices": ["goodbye", "good morning", "good night"], "answerIndex": 1 },
+        { "id": "es-en.u01.l05.g03", "type": "selectMeaning", "itemIds": ["item.good_afternoon"], "targetItemIds": ["item.good_afternoon"], "direction": "toSource", "prompt": "good afternoon", "choices": ["buenas tardes", "bienvenido", "buenos días"], "answerIndex": 0 },
+        { "id": "es-en.u01.l05.g04", "type": "selectMeaning", "itemIds": ["item.good_night"], "targetItemIds": ["item.good_night"], "direction": "toTarget", "prompt": "buenas noches", "choices": ["welcome", "good morning", "good night"], "answerIndex": 2 },
+        { "id": "es-en.u01.l05.g05", "type": "selectMeaning", "itemIds": ["item.welcome"], "targetItemIds": ["item.welcome"], "direction": "toSource", "prompt": "welcome", "choices": ["hola", "bienvenido", "buenas tardes"], "answerIndex": 1 },
+        { "id": "es-en.u01.l05.g06", "type": "selectMeaning", "itemIds": ["item.too"], "targetItemIds": ["item.too"], "direction": "toTarget", "prompt": "también", "choices": ["please", "how", "too"], "answerIndex": 2 },
+        { "id": "es-en.u01.l05.g07", "type": "matchPairs", "itemIds": ["item.how", "item.good_morning", "item.good_afternoon", "item.good_night", "item.welcome"], "targetItemIds": ["item.how", "item.good_morning", "item.good_afternoon", "item.good_night", "item.welcome"], "pairs": [
+          { "itemId": "item.how", "target": "how", "source": "cómo" },
+          { "itemId": "item.good_morning", "target": "good morning", "source": "buenos días" },
+          { "itemId": "item.good_afternoon", "target": "good afternoon", "source": "buenas tardes" },
+          { "itemId": "item.good_night", "target": "good night", "source": "buenas noches" },
+          { "itemId": "item.welcome", "target": "welcome", "source": "bienvenido" }
+        ] },
+        { "id": "es-en.u01.l05.e01", "type": "wordBank", "itemIds": ["item.how", "item.are", "item.you"], "targetItemIds": ["item.how"], "direction": "toTarget", "prompt": "¿Cómo estás?", "answer": "How are you?", "distractors": ["am", "what"] },
+        { "id": "es-en.u01.l05.e02", "type": "listenTap", "itemIds": ["item.i", "item.am", "item.fine", "item.too"], "targetItemIds": ["item.too"], "answer": "I am fine too.", "distractors": ["you", "and"], "slowAudio": true },
+        { "id": "es-en.u01.l05.e03", "type": "wordBank", "itemIds": ["item.good_morning", "item.how", "item.are", "item.you"], "targetItemIds": ["item.good_morning"], "direction": "toSource", "prompt": "Good morning! How are you?", "answer": "¡Buenos días! ¿Cómo estás?", "distractors": ["estoy", "y", "gracias"] },
+        { "id": "es-en.u01.l05.e04", "type": "typeAnswer", "itemIds": ["item.welcome"], "targetItemIds": ["item.welcome"], "direction": "toSource", "prompt": "Welcome!", "answers": ["¡Bienvenido!", "¡Bienvenida!", "¡Bienvenidos!", "¡Bienvenidas!"] },
+        { "id": "es-en.u01.l05.g08", "type": "speak", "itemIds": ["item.i", "item.am", "item.fine", "item.too"], "targetItemIds": ["item.too"], "text": "I am fine too." },
+        { "id": "es-en.u01.l05.g09", "type": "typeAnswer", "itemIds": ["item.good_afternoon"], "targetItemIds": ["item.good_afternoon"], "direction": "toTarget", "prompt": "buenas tardes", "answers": ["good afternoon"] },
+        { "id": "es-en.u01.l05.g10", "type": "typeAnswer", "itemIds": ["item.how"], "targetItemIds": ["item.how"], "direction": "toSource", "prompt": "how", "answers": ["cómo"] }
+      ]
+    },
+    {
+      "id": "es-en.u01.l03",
+      "order": 5,
+      "kind": "unitReview",
+      "newItemIds": [],
+      "exercises": [
+        { "id": "es-en.u01.l03.g01", "type": "matchPairs", "itemIds": ["item.hello", "item.please", "item.fine", "item.my", "item.good_morning"], "targetItemIds": ["item.hello", "item.please", "item.fine", "item.my", "item.good_morning"], "pairs": [
+          { "itemId": "item.hello", "target": "hello", "source": "hola" },
+          { "itemId": "item.please", "target": "please", "source": "por favor" },
+          { "itemId": "item.fine", "target": "fine", "source": "bien" },
+          { "itemId": "item.my", "target": "my", "source": "mi" },
+          { "itemId": "item.good_morning", "target": "good morning", "source": "buenos días" }
+        ] },
+        { "id": "es-en.u01.l03.g02", "type": "matchPairs", "itemIds": ["item.goodbye", "item.i", "item.and", "item.your", "item.good_afternoon"], "targetItemIds": ["item.goodbye", "item.i", "item.and", "item.your", "item.good_afternoon"], "pairs": [
+          { "itemId": "item.goodbye", "target": "goodbye", "source": "adiós" },
+          { "itemId": "item.i", "target": "I", "source": "yo" },
+          { "itemId": "item.and", "target": "and", "source": "y" },
+          { "itemId": "item.your", "target": "your", "source": "tu" },
+          { "itemId": "item.good_afternoon", "target": "good afternoon", "source": "buenas tardes" }
+        ] },
+        { "id": "es-en.u01.l03.g03", "type": "matchPairs", "itemIds": ["item.yes", "item.you", "item.hi", "item.name", "item.good_night"], "targetItemIds": ["item.yes", "item.you", "item.hi", "item.name", "item.good_night"], "pairs": [
+          { "itemId": "item.yes", "target": "yes", "source": "sí" },
+          { "itemId": "item.you", "target": "you", "source": "tú" },
+          { "itemId": "item.hi", "target": "hi", "source": "hola (informal)" },
+          { "itemId": "item.name", "target": "name", "source": "nombre" },
+          { "itemId": "item.good_night", "target": "good night", "source": "buenas noches" }
+        ] },
+        { "id": "es-en.u01.l03.g04", "type": "matchPairs", "itemIds": ["item.no", "item.am", "item.what", "item.nice_to_meet_you", "item.welcome"], "targetItemIds": ["item.no", "item.am", "item.what", "item.nice_to_meet_you", "item.welcome"], "pairs": [
+          { "itemId": "item.no", "target": "no", "source": "no" },
+          { "itemId": "item.am", "target": "am", "source": "soy / estoy" },
+          { "itemId": "item.what", "target": "what", "source": "qué" },
+          { "itemId": "item.nice_to_meet_you", "target": "nice to meet you", "source": "mucho gusto" },
+          { "itemId": "item.welcome", "target": "welcome", "source": "bienvenido" }
+        ] },
+        { "id": "es-en.u01.l03.g05", "type": "matchPairs", "itemIds": ["item.thank_you", "item.are", "item.is", "item.how", "item.too"], "targetItemIds": ["item.thank_you", "item.are", "item.is", "item.how", "item.too"], "pairs": [
+          { "itemId": "item.thank_you", "target": "thank you", "source": "gracias" },
+          { "itemId": "item.are", "target": "are", "source": "eres / estás" },
+          { "itemId": "item.is", "target": "is", "source": "es / está" },
+          { "itemId": "item.how", "target": "how", "source": "cómo" },
+          { "itemId": "item.too", "target": "too", "source": "también" }
+        ] },
+        { "id": "es-en.u01.l03.g06", "type": "selectMeaning", "itemIds": ["item.no"], "targetItemIds": ["item.no"], "direction": "toTarget", "prompt": "no", "choices": ["no", "yes", "too"], "answerIndex": 0 },
+        { "id": "es-en.u01.l03.g07", "type": "selectMeaning", "itemIds": ["item.hi"], "targetItemIds": ["item.hi"], "direction": "toSource", "prompt": "hi", "choices": ["buenas tardes", "bienvenido", "hola (informal)"], "answerIndex": 2 },
+        { "id": "es-en.u01.l03.e03", "type": "wordBank", "itemIds": ["item.no", "item.thank_you"], "targetItemIds": ["item.no"], "direction": "toTarget", "prompt": "No, gracias.", "answer": "No, thank you.", "distractors": ["yes", "please"] },
+        { "id": "es-en.u01.l03.e04", "type": "wordBank", "itemIds": ["item.hello", "item.i", "item.am", "item.fine"], "targetItemIds": ["item.fine"], "direction": "toSource", "prompt": "Hello, I am fine.", "answer": "Hola, estoy bien.", "distractors": ["qué", "no", "mucho"] },
+        { "id": "es-en.u01.l03.e05", "type": "listenTap", "itemIds": ["item.yes", "item.please"], "targetItemIds": ["item.yes"], "answer": "Yes, please.", "distractors": ["no", "hello"], "slowAudio": true },
+        { "id": "es-en.u01.l03.e06", "type": "listenTap", "itemIds": ["item.you", "item.are", "item.fine"], "targetItemIds": ["item.are"], "answer": "You are fine.", "distractors": ["I", "am"], "slowAudio": true },
+        { "id": "es-en.u01.l03.e11", "type": "listenTap", "itemIds": ["item.what", "item.is", "item.your", "item.name"], "targetItemIds": ["item.name"], "answer": "What is your name?", "distractors": ["my", "how"], "slowAudio": true },
+        { "id": "es-en.u01.l03.g08", "type": "typeAnswer", "itemIds": ["item.too"], "targetItemIds": ["item.too"], "direction": "toTarget", "prompt": "también", "answers": ["too"] },
+        { "id": "es-en.u01.l03.g09", "type": "typeAnswer", "itemIds": ["item.name"], "targetItemIds": ["item.name"], "direction": "toSource", "prompt": "name", "answers": ["nombre"] },
+        { "id": "es-en.u01.l03.g10", "type": "typeAnswer", "itemIds": ["item.how"], "targetItemIds": ["item.how"], "direction": "toTarget", "prompt": "cómo", "answers": ["how"] }
+      ]
+    }
+  ]
+}
