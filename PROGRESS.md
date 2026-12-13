@@ -98,7 +98,8 @@ Phase 2 – Language-pair architecture
 ## Phase 6 – A1 (sections 2 and 3)
 
 - [ ] u04–u10, u81 (section 2), then u11–u17, u82 (section 3), each with
-      native review; `false-friends` reference sheet
+      native review; `false-friends` reference sheet (and an e2e flow that
+      opens it, like the reference's `open-sheet.yaml`)
 
 ## Log
 
@@ -129,3 +130,9 @@ Phase 2 – Language-pair architecture
 - 2026-12-13: Speech uses langpair ttsLocale (other variants of the language
   as fallback); Settings shows the voice status, the path warns when no
   English voice is installed, with a button to the TTS settings.
+- 2026-12-13: First phone test: release APK (debug-signed, no upload key yet)
+  installed on an LG phone as com.freelingo.es.en next to the other apps;
+  release-tests/phone-smoke.yaml (now Spanish) passes: onboarding, lesson 1,
+  results, reminders, streak. e2e/complete-first-lesson.yaml moved to
+  Spanish; open-sheet.yaml removed until a sheet exists. Still open in the
+  flows task: store/flows/screenshots.yaml (Phase 4).

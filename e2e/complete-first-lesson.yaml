@@ -23,76 +23,87 @@ env:
     commands:
       - pressKey: back
 - extendedWaitUntil:
-    visible: Ücretsiz İngilizce öğren
+    visible: Aprende inglés gratis
     timeout: 10000
 
 # Onboarding
-- tapOn: Başla
-- tapOn: .*Yeni başlıyorum.*
-- assertVisible: Günlük hedefin ne olsun\?
-- tapOn: Devam
+- tapOn: Empezar
+- tapOn: .*Soy principiante.*
+- assertVisible: ¿Cuál será tu meta diaria\?
+- tapOn: Continuar
 
 # Lesson 1, every answer right
-- tapOn: Ders 1, şimdi
-- tapOn: merhaba
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: evet
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: "no"
-- tapOn: Kontrol et
-- tapOn: Devam
-# matchPairs: tap both sides of each pair
+- tapOn: Lección 1, ahora
+- tapOn: hola
+- tapOn: Comprobar
+- tapOn: Continuar
+- tapOn: sí
+- tapOn: Comprobar
+- tapOn: Continuar
+# the prompt is also "no": tap the choice below it
+- tapOn:
+    text: "no"
+    index: 1
+- tapOn: Comprobar
+- tapOn: Continuar
+# matchPairs: tap both sides of each pair ("no" is the same word in both columns)
 - tapOn: hello
-- tapOn: merhaba
+- tapOn: hola
 - tapOn: "yes"
-- tapOn: evet
-- tapOn: "no"
-- tapOn: hayır
+- tapOn: sí
+- tapOn:
+    text: "no"
+    index: 0
+- tapOn:
+    text: "no"
+    index: 1
 - tapOn: please
-- tapOn: lütfen
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: teşekkürler
-- tapOn: Kontrol et
-- tapOn: Devam
+- tapOn: por favor
+- tapOn: Comprobar
+- tapOn: Continuar
+- tapOn: gracias
+- tapOn: Comprobar
+- tapOn: Continuar
 - tapOn: goodbye
-- tapOn: Kontrol et
-- tapOn: Devam
-# wordBank "Evet, lütfen."
-- tapOn: Yes, ekle
-- tapOn: please, ekle
-- tapOn: Kontrol et
-- tapOn: Devam
+- tapOn: Comprobar
+- tapOn: Continuar
+# wordBank "Sí, por favor."
+- tapOn: Yes, agregar
+- tapOn: please, agregar
+- tapOn: Comprobar
+- tapOn: Continuar
 # listenTap "No, thank you."
-- tapOn: No, ekle
-- tapOn: thank, ekle
-- tapOn: you, ekle
-- tapOn: Kontrol et
-- tapOn: Devam
+- tapOn: No, agregar
+- tapOn: thank, agregar
+- tapOn: you, agregar
+- tapOn: Comprobar
+- tapOn: Continuar
 # speak "No, thank you." (self-check, no Check button)
-- tapOn: Doğrusunu dinle
-- tapOn: Doğru söyledim
-- tapOn: Devam
-# typeAnswer
-- tapOn: Cevabını yaz
+- tapOn: Escuchar cómo se dice
+- tapOn: Lo dije bien
+- tapOn: Continuar
+# typeAnswer "¡Hola!"
+- tapOn: Escribe tu respuesta
 - inputText: Hello
-- tapOn: Kontrol et
-- tapOn: Devam
-# Plain letters for "hoşça kal" are accepted (Turkish-letter fallback, §6.3).
-- tapOn: Cevabını yaz
-- inputText: hosca kal
-- tapOn: Kontrol et
-- tapOn: Devam
+- tapOn: Comprobar
+- tapOn: Continuar
+# typeAnswer "goodbye", typed without the accent (accepted with a notice)
+- tapOn: Escribe tu respuesta
+- inputText: adios
+- tapOn: Comprobar
+- tapOn: Continuar
 
-# Results, then the one-time reminder question, then back on the path
 - extendedWaitUntil:
-    visible: Ders tamamlandı!
+    visible: ¡Lección completada!
     timeout: 15000
 - assertVisible: \+15 XP
-- assertVisible: Sonraki ders
-- tapOn: Derslere dön
-- assertVisible: Her gün hatırlatma ister misin\?
-- tapOn: Şimdi değil
-- assertVisible: Ders 1, tamamlandı.*
+- assertVisible: Siguiente lección
+- tapOn: Volver a las lecciones
+- runFlow:
+    when:
+      visible: ¿Quieres un recordatorio diario\?
+    commands:
+      - tapOn: Ahora no
+- extendedWaitUntil:
+    visible: Lección 2, ahora
+    timeout: 10000

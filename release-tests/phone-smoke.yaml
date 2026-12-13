@@ -6,79 +6,97 @@ appId: com.freelingo.es.en
 ---
 - launchApp
 - extendedWaitUntil:
-    visible: (Başla|Ders 1, şimdi)
+    visible: (Empezar|Lección 1, ahora)
     timeout: 30000
 # Onboarding, unless the profile already exists
 - runFlow:
     when:
-      visible: Başla
+      visible: Empezar
     commands:
-      - tapOn: Başla
-      - tapOn: .*Yeni başlıyorum.*
-      - tapOn: Devam
+      - tapOn: Empezar
+      - tapOn: .*Soy principiante.*
+      - tapOn: Continuar
 
-- tapOn: Ders 1, şimdi
-- tapOn: merhaba
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: evet
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: "no"
-- tapOn: Kontrol et
-- tapOn: Devam
+# Lesson 1, every answer right
+- tapOn: Lección 1, ahora
+- tapOn: hola
+- tapOn: Comprobar
+- tapOn: Continuar
+- tapOn: sí
+- tapOn: Comprobar
+- tapOn: Continuar
+# the prompt is also "no": tap the choice below it
+- tapOn:
+    text: "no"
+    index: 1
+- tapOn: Comprobar
+- tapOn: Continuar
+# matchPairs: tap both sides of each pair ("no" is the same word in both columns)
 - tapOn: hello
-- tapOn: merhaba
+- tapOn: hola
 - tapOn: "yes"
-- tapOn: evet
-- tapOn: "no"
-- tapOn: hayır
+- tapOn: sí
+- tapOn:
+    text: "no"
+    index: 0
+- tapOn:
+    text: "no"
+    index: 1
 - tapOn: please
-- tapOn: lütfen
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: teşekkürler
-- tapOn: Kontrol et
-- tapOn: Devam
+- tapOn: por favor
+- tapOn: Comprobar
+- tapOn: Continuar
+- tapOn: gracias
+- tapOn: Comprobar
+- tapOn: Continuar
 - tapOn: goodbye
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: Yes, ekle
-- tapOn: please, ekle
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: No, ekle
-- tapOn: thank, ekle
-- tapOn: you, ekle
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: Doğrusunu dinle
-- tapOn: Doğru söyledim
-- tapOn: Devam
-- tapOn: Cevabını yaz
+- tapOn: Comprobar
+- tapOn: Continuar
+# wordBank "Sí, por favor."
+- tapOn: Yes, agregar
+- tapOn: please, agregar
+- tapOn: Comprobar
+- tapOn: Continuar
+# listenTap "No, thank you."
+- tapOn: No, agregar
+- tapOn: thank, agregar
+- tapOn: you, agregar
+- tapOn: Comprobar
+- tapOn: Continuar
+# speak "No, thank you." (self-check, no Check button)
+- tapOn: Escuchar cómo se dice
+- tapOn: Lo dije bien
+- tapOn: Continuar
+# typeAnswer "¡Hola!"
+- tapOn: Escribe tu respuesta
 - inputText: Hello
-- tapOn: Kontrol et
-- tapOn: Devam
-- tapOn: Cevabını yaz
-- inputText: hosca kal
-- tapOn: Kontrol et
-- tapOn: Devam
+- tapOn: Comprobar
+- tapOn: Continuar
+# typeAnswer "goodbye", typed without the accent (accepted with a notice)
+- tapOn: Escribe tu respuesta
+- inputText: adios
+- tapOn: Comprobar
+- tapOn: Continuar
 
 - extendedWaitUntil:
-    visible: Ders tamamlandı!
+    visible: ¡Lección completada!
     timeout: 15000
 - assertVisible: \+15 XP
-- tapOn: Derslere dön
+- tapOn: Volver a las lecciones
 # Reminders on (local notifications; Android 13+ asks for permission)
-- assertVisible: Her gün hatırlatma ister misin\?
-- tapOn: Evet
+- assertVisible: ¿Quieres un recordatorio diario\?
+- tapOn: Sí
 - runFlow:
     when:
-      visible: (Allow|İzin ver)
+      visible: (Allow|Permitir|İzin ver)
     commands:
-      - tapOn: (Allow|İzin ver)
+      - tapOn: (Allow|Permitir|İzin ver)
 - extendedWaitUntil:
-    visible: Ders 2, şimdi
+    visible: Lección 2, ahora
     timeout: 10000
-- assertVisible: Ders 1, tamamlandı.*
-- assertVisible: 🔥 1 günlük seri
+- assertVisible: Lección 1, completada.*
+# The path scrolls to the current lesson; the streak header is above it.
+- scrollUntilVisible:
+    element:
+      text: .*Racha de 1 día
+    direction: UP
