@@ -7,6 +7,8 @@ import { renderApp } from '../../../app/__tests__/testApp';
 import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
+import { t } from '../../strings';
+import { contains, endsWith } from '../../../testing/match';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -46,15 +48,15 @@ function twoSections() {
 
 // Answers whatever is on screen, wrongly where it can (typed "zzz", one tile).
 async function answerWrong() {
-  for (let step = 0; step < 12 && screen.queryByRole('button', { name: 'Kontrol et' }); step++) {
-    const input = screen.queryByLabelText('Cevabını yaz');
-    const tile = screen.queryAllByRole('button', { name: /, ekle$/ })[0];
+  for (let step = 0; step < 12 && screen.queryByRole('button', { name: t.lesson.check }); step++) {
+    const input = screen.queryByLabelText(t.lesson.typeHere);
+    const tile = screen.queryAllByRole('button', { name: endsWith(`, ${t.lesson.add}`) })[0];
     const radio = screen.queryAllByRole('radio')[0];
     if (input) fireEvent.changeText(input, 'zzz');
     else if (tile) fireEvent.press(tile);
     else if (radio) fireEvent.press(radio);
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
     await new Promise((r) => setTimeout(r, 0));
   }
 }
@@ -62,23 +64,23 @@ async function answerWrong() {
 describe('jump ahead (SPEC §4.3)', () => {
   it('offers a jump only for a section not reached yet, and explains the test', async () => {
     await renderApp({ profile, course: twoSections() });
-    expect(await screen.findByRole('button', { name: 'Temel 1: bu bölüme atla' })).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Başlangıç: bu bölüme atla' })).toBeNull();
+    expect(await screen.findByRole('button', { name: t.jump.buttonA11y('Temel 1') })).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: t.jump.buttonA11y('Başlangıç') })).toBeNull();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Temel 1: bu bölüme atla' }));
-    expect(await screen.findByText('Atlama testi')).toBeOnTheScreen();
-    expect(screen.getByText(/4 kelime/)).toBeOnTheScreen();
-    expect(screen.getByText(/%80/)).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.jump.buttonA11y('Temel 1') }));
+    expect(await screen.findByText(t.jump.title)).toBeOnTheScreen();
+    expect(screen.getByText(contains(t.review.weakHint(4)))).toBeOnTheScreen();
+    expect(screen.getByText(contains(t.progress.percent(0.8).replace('\u00A0', ' ')))).toBeOnTheScreen();
   });
 
   it('a failed test changes nothing and says so kindly', async () => {
     await renderApp({ profile, course: twoSections() });
-    fireEvent.press(await screen.findByRole('button', { name: 'Temel 1: bu bölüme atla' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Teste başla' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.jump.buttonA11y('Temel 1') }));
+    fireEvent.press(await screen.findByRole('button', { name: t.jump.start }));
     await answerWrong();
-    expect(await screen.findByText('Tekrar tamamlandı!')).toBeOnTheScreen();
-    expect(screen.getByText(/Henüz değil/)).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
-    expect(await screen.findByRole('button', { name: 'Ders 1, şimdi' })).toBeOnTheScreen();
+    expect(await screen.findByText(t.results.reviewDone)).toBeOnTheScreen();
+    expect(screen.getByText(contains(t.jump.failed.slice(0, 10)))).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
+    expect(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` })).toBeOnTheScreen();
   }, 20000);
 });

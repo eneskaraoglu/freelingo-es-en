@@ -6,6 +6,7 @@ import { StyleSheet } from 'react-native';
 
 import { renderApp } from '../../../app/__tests__/testApp';
 import type { Profile } from '../../../core/types';
+import { t } from '../../strings';
 
 const profile: Profile = {
   courseId: 'es-en',
@@ -30,7 +31,7 @@ const flat = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.sty
 describe('safe areas', () => {
   it('keeps onboarding clear of the status bar and the navigation bar', async () => {
     await renderApp({ insets });
-    await screen.findByText('Ücretsiz İngilizce öğren');
+    await screen.findByText(t.welcome.tagline);
     expect(flat('screen')).toMatchObject({ paddingTop: 30, paddingBottom: 48 });
   });
 
@@ -42,7 +43,7 @@ describe('safe areas', () => {
 
   it('keeps the lesson Check button above the navigation bar', async () => {
     await renderApp({ profile, insets });
-    fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+    fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
     await screen.findByTestId('lesson-screen');
     expect(flat('lesson-screen')).toMatchObject({ paddingTop: 30, paddingBottom: 48 });
   });

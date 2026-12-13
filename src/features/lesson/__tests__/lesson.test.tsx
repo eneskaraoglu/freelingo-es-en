@@ -9,6 +9,7 @@ import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
 import { getLessonProgress } from '../../../data/lessonProgressRepo';
+import { t } from '../../strings';
 
 const profile: Profile = {
   courseId: 'es-en',
@@ -57,31 +58,31 @@ function course() {
 
 async function openLesson1() {
   const app = await renderApp({ profile, course: course() });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
   await screen.findByTestId('lesson-screen');
   return app;
 }
 
-const check = () => fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-const next = () => fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
+const check = () => fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+const next = () => fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
 
 describe('lesson player with selectMeaning (SPEC §8.4, §6.5)', () => {
   it('shows the prompt and the choices, with Check disabled until one is chosen', async () => {
     await openLesson1();
     expect(screen.getByText('hello')).toBeOnTheScreen();
     expect(screen.getByRole('radio', { name: 'merhaba' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeDisabled();
 
     fireEvent.press(screen.getByRole('radio', { name: 'evet' }));
     expect(screen.getByRole('radio', { name: 'evet', checked: true })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeEnabled();
   });
 
   it('says when the answer is right', async () => {
     await openLesson1();
     fireEvent.press(screen.getByRole('radio', { name: 'merhaba' }));
     check();
-    expect(await screen.findByText('Doğru!')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.correct)).toBeOnTheScreen();
   });
 
   it('says when the answer is wrong and shows the correct answer and the note', async () => {
@@ -91,8 +92,8 @@ describe('lesson player with selectMeaning (SPEC §8.4, §6.5)', () => {
     next();
     fireEvent.press(await screen.findByRole('radio', { name: 'no' }));
     check();
-    expect(await screen.findByText('Yanlış')).toBeOnTheScreen();
-    expect(screen.getByText('Doğru cevap: yes')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.wrong)).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.correctAnswer('yes'))).toBeOnTheScreen();
     expect(screen.getByText('evet = yes')).toBeOnTheScreen();
   });
 
@@ -109,25 +110,25 @@ describe('lesson player with selectMeaning (SPEC §8.4, §6.5)', () => {
     check();
     next();
 
-    expect(await screen.findByText('Ders tamamlandı!')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.done)).toBeOnTheScreen();
     expect(await getLessonProgress(db, 'es-en.u01.l01')).toMatchObject({ timesCompleted: 1, bestAccuracy: 0.5 });
 
-    fireEvent.press(await screen.findByRole('button', { name: 'Derslere dön' }));
-    expect(await screen.findByRole('button', { name: 'Ders 1, tamamlandı' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Ders 2, şimdi' })).toBeOnTheScreen();
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.toPath }));
+    expect(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.completed}` })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: `${t.path.lessonLabel('learn', 2)}, ${t.path.status.current}` })).toBeOnTheScreen();
   });
 
   it('asks before leaving, and saves nothing when the learner leaves', async () => {
     const { db } = await openLesson1();
-    fireEvent.press(screen.getByRole('button', { name: 'Kapat' }));
-    expect(await screen.findByText('Dersten çıkılsın mı?')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.close }));
+    expect(await screen.findByText(t.lesson.leaveTitle)).toBeOnTheScreen();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Kal' }));
-    expect(screen.queryByText('Dersten çıkılsın mı?')).toBeNull();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.stay }));
+    expect(screen.queryByText(t.lesson.leaveTitle)).toBeNull();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Kapat' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Çık' }));
-    expect(await screen.findByRole('button', { name: 'Ders 1, şimdi' })).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.close }));
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.leave }));
+    expect(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` })).toBeOnTheScreen();
     expect(await getLessonProgress(db, 'es-en.u01.l01')).toBeNull();
   });
 
@@ -143,9 +144,9 @@ describe('lesson player with selectMeaning (SPEC §8.4, §6.5)', () => {
 
     const { db } = await openLesson1();
     pressBack();
-    expect(await screen.findByText('Dersten çıkılsın mı?')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.leaveTitle)).toBeOnTheScreen();
     pressBack();
-    expect(screen.queryByText('Dersten çıkılsın mı?')).toBeNull();
+    expect(screen.queryByText(t.lesson.leaveTitle)).toBeNull();
     expect(screen.getByTestId('lesson-screen')).toBeOnTheScreen();
     expect(await getLessonProgress(db, 'es-en.u01.l01')).toBeNull();
     jest.restoreAllMocks();
@@ -153,10 +154,10 @@ describe('lesson player with selectMeaning (SPEC §8.4, §6.5)', () => {
 
   it('shows progress through the lesson', async () => {
     await openLesson1();
-    expect(screen.getByLabelText('İlerleme: 0/2')).toBeOnTheScreen();
+    expect(screen.getByLabelText(t.lesson.progress(0, 2))).toBeOnTheScreen();
     fireEvent.press(screen.getByRole('radio', { name: 'merhaba' }));
     check();
     next();
-    expect(await screen.findByLabelText('İlerleme: 1/2')).toBeOnTheScreen();
+    expect(await screen.findByLabelText(t.lesson.progress(1, 2))).toBeOnTheScreen();
   });
 });

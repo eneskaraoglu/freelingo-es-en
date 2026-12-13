@@ -63,7 +63,8 @@ Phase 2 – Language-pair architecture
 - [x] Neutral schema: `direction: toSource|toTarget`, `pairs{target,source}`,
       `example{target,source}`, `fromLang/toLang` and course id checked
       against langpair (rule 13); optional `commonMistakes` with feedback
-- [ ] `src/i18n/es.ts` with typed `UiStrings` (plural forms, percent format)
+- [x] `src/i18n/es.ts` with typed `UiStrings` (plural forms, percent format);
+      UI tests match text through `t.*` and `src/testing/match.ts`
 - [ ] `scripts/gen-bundle.ts` → generated bundled content; check in `npm run check`
 - [ ] `speakTarget` + `voiceStatus` + missing-voice guidance (TTS settings intent)
 - [ ] Logical (RTL-ready) styles: `marginStart/End` etc., target text pinned LTR
@@ -114,3 +115,6 @@ Phase 2 – Language-pair architecture
 - 2026-12-13: Neutral content schema (toSource/toTarget, target/source
   fields), rule 13 ties course.json to langpair.json, commonMistakes notes
   shown on matching wrong answers. Test IDs renamed en-tr.* → es-en.*.
+- 2026-12-13: Spanish interface text (`src/i18n/es.ts`, chosen by
+  `langPair.sourceLang`); UI tests now build expected text from `t.*`, so they
+  hold for any source language.

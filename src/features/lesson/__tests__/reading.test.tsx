@@ -9,6 +9,7 @@ import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Exercise } from '../../../core/content/schema';
 import type { Profile } from '../../../core/types';
+import { t } from '../../strings';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -48,8 +49,8 @@ async function openLesson() {
   const files = validCourse();
   files.units['u01.json']!.lessons[0]!.exercises = [reading];
   await renderApp({ profile, course: buildCourse(files) });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
-  await screen.findByText('Oku ve cevapla');
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
+  await screen.findByText(t.lesson.reading);
 }
 
 beforeEach(() => jest.mocked(Speech.speak).mockClear());
@@ -59,19 +60,19 @@ describe('reading (SPEC §6.12)', () => {
     await openLesson();
     expect(screen.getByText('Hello! I am Ali. Yes, please.')).toBeOnTheScreen();
     expect(screen.queryByText('Merhaba! Ben Ali. Evet, lütfen.')).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Türkçesini göster' }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.showTranslation }));
     expect(screen.getByText('Merhaba! Ben Ali. Evet, lütfen.')).toBeOnTheScreen();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Metni dinle' }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.readAloud }));
     await waitFor(() => expect(Speech.speak).toHaveBeenCalledWith('Hello! I am Ali. Yes, please.', expect.anything()));
 
     // Check stays off until every question has an answer.
     fireEvent.press(screen.getByRole('radio', { name: 'Ali' }));
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeDisabled();
     fireEvent.press(screen.getByRole('radio', { name: 'Hayır' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    expect(await screen.findByText('Yanlış')).toBeOnTheScreen();
-    expect(screen.getByText('Doğru cevaplanan sorular: 1/2')).toBeOnTheScreen();
-    expect(screen.getByText('Doğru cevap: Ne der? → Evet, lütfen')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    expect(await screen.findByText(t.lesson.wrong)).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.questionsRight('1/2'))).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.correctAnswer('Ne der? → Evet, lütfen'))).toBeOnTheScreen();
   });
 });

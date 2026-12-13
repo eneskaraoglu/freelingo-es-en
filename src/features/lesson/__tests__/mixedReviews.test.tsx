@@ -9,6 +9,7 @@ import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
 import { recordLessonCompletion } from '../../../data/lessonProgressRepo';
 import { getMemory, upsertMemory } from '../../../data/memoryRepo';
+import { t } from '../../strings';
 
 const profile: Profile = {
   courseId: 'es-en',
@@ -70,8 +71,8 @@ describe('due reviews inside a learn lesson (SPEC §5.4)', () => {
       },
     });
 
-    fireEvent.press(await screen.findByRole('button', { name: 'Ders 2, şimdi' }));
-    expect(await screen.findByLabelText('İlerleme: 0/4')).toBeOnTheScreen();
+    fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 2)}, ${t.path.status.current}` }));
+    expect(await screen.findByLabelText(t.lesson.progress(0, 4))).toBeOnTheScreen();
 
     // Answer each exercise by its prompt; "hello" is the mixed-in review.
     const answerFor: Record<string, string> = { no: 'hayır', please: 'lütfen', thanks: 'sağ ol', hello: 'merhaba' };
@@ -80,18 +81,18 @@ describe('due reviews inside a learn lesson (SPEC §5.4)', () => {
       const prompt = Object.keys(answerFor).find((p) => screen.queryByRole('header', { name: p }))!;
       seen.push(prompt);
       fireEvent.press(screen.getByRole('radio', { name: answerFor[prompt]! }));
-      fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-      fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
+      fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+      fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
     }
     expect(seen).toContain('hello');
     expect(seen[0]).not.toBe('hello'); // never starts with a review
-    await screen.findByText('Ders tamamlandı!');
+    await screen.findByText(t.lesson.done);
     expect(await getMemory(db, 'item.hello')).toMatchObject({ reps: 3 });
   });
 
   it('adds no reviews when nothing is due', async () => {
     await renderApp({ profile, course: course(), prepare: (db) => recordLessonCompletion(db, 'es-en.u01.l01', 1, '2026-10-15T08:00:00.000Z') });
-    fireEvent.press(await screen.findByRole('button', { name: 'Ders 2, şimdi' }));
-    expect(await screen.findByLabelText('İlerleme: 0/3')).toBeOnTheScreen();
+    fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 2)}, ${t.path.status.current}` }));
+    expect(await screen.findByLabelText(t.lesson.progress(0, 3))).toBeOnTheScreen();
   });
 });

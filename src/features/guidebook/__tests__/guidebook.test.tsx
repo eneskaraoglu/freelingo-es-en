@@ -8,6 +8,7 @@ import { renderApp } from '../../../app/__tests__/testApp';
 import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
+import { t } from '../../strings';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -40,7 +41,7 @@ describe('Unit guidebook (SPEC §8.7)', () => {
   it('opens from the unit on the path and shows goal, notes and words', async () => {
     await renderApp({ profile, course: courseWithGuidebook() });
 
-    fireEvent.press(await screen.findByRole('button', { name: 'Rehber: Merhaba!' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.guidebook.openA11y('Merhaba!') }));
 
     expect(await screen.findByTestId('guidebook-screen')).toBeOnTheScreen();
     expect(screen.getByRole('header', { name: 'Merhaba!' })).toBeOnTheScreen();
@@ -55,8 +56,8 @@ describe('Unit guidebook (SPEC §8.7)', () => {
 
   it('plays a word from the word list', async () => {
     await renderApp({ profile, course: courseWithGuidebook() });
-    fireEvent.press(await screen.findByRole('button', { name: 'Rehber: Merhaba!' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Dinle: please' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.guidebook.openA11y('Merhaba!') }));
+    fireEvent.press(await screen.findByRole('button', { name: t.guidebook.play('please') }));
     await waitFor(() => expect(Speech.speak).toHaveBeenCalledWith('please', expect.objectContaining({ language: 'en-US' })));
   });
 
@@ -72,7 +73,7 @@ describe('Unit guidebook (SPEC §8.7)', () => {
     };
     await renderApp({ profile, course: buildCourse(files) });
 
-    fireEvent.press(await screen.findByRole('button', { name: 'Rehber: Ünite 2' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.guidebook.openA11y('Ünite 2') }));
     expect(await screen.findByTestId('guidebook-screen')).toBeOnTheScreen();
   });
 });

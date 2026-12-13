@@ -9,6 +9,7 @@ import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { DailyActivity, Profile } from '../../../core/types';
 import { upsertDailyActivity } from '../../../data/dailyActivityRepo';
 import { getLessonProgress, recordLessonCompletion } from '../../../data/lessonProgressRepo';
+import { t } from '../../strings';
 
 const profile: Profile = {
   courseId: 'es-en',
@@ -42,67 +43,67 @@ function course() {
 
 // `unfold`: a finished unit is folded on the path (SPEC §8.3), so its
 // lessons need the unit row opened first.
-async function finishLesson1(lessonLabel = 'Ders 1, şimdi', options: Parameters<typeof renderApp>[0] = {}, unfold?: string) {
+async function finishLesson1(lessonLabel = `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}`, options: Parameters<typeof renderApp>[0] = {}, unfold?: string) {
   const app = await renderApp({ profile, course: course(), ...options });
   if (unfold) fireEvent.press(await screen.findByRole('button', { name: unfold }));
   fireEvent.press(await screen.findByRole('button', { name: lessonLabel }));
   fireEvent.press(await screen.findByRole('radio', { name: 'merhaba' }));
-  fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-  fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-  await screen.findByText('Ders tamamlandı!');
+  fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+  fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+  await screen.findByText(t.lesson.done);
   return app;
 }
 
 describe('"Sonraki ders" after a lesson (SPEC §8.5)', () => {
   it('opens the next lesson of the path directly', async () => {
     const { db } = await finishLesson1();
-    fireEvent.press(await screen.findByRole('button', { name: 'Sonraki ders' }));
-    expect(await screen.findByText('Eşleştir')).toBeOnTheScreen();
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.nextLesson }));
+    expect(await screen.findByText(t.lesson.matchPairs)).toBeOnTheScreen();
     expect(screen.getByTestId('lesson-screen')).toBeOnTheScreen();
     expect(await getLessonProgress(db, 'es-en.u01.l01')).not.toBeNull();
   });
 
   it('shows milestones first, then opens the next lesson', async () => {
-    await finishLesson1('Ders 1, şimdi', {
+    await finishLesson1(`${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}`, {
       prepare: async (db) => {
         await upsertDailyActivity(db, learned('2026-10-16'));
         await upsertDailyActivity(db, learned('2026-10-17'));
       },
     });
-    fireEvent.press(await screen.findByRole('button', { name: 'Sonraki ders' }));
-    expect(await screen.findByText('3 günlük seri!')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
-    expect(await screen.findByText('Eşleştir')).toBeOnTheScreen();
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.nextLesson }));
+    expect(await screen.findByText(t.celebrate.streak(3))).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
+    expect(await screen.findByText(t.lesson.matchPairs)).toBeOnTheScreen();
   });
 
   it('asks the one-time reminder question first, then opens the next lesson', async () => {
-    await finishLesson1('Ders 1, şimdi', { profile: { ...profile, reminderAsked: false } });
-    fireEvent.press(await screen.findByRole('button', { name: 'Sonraki ders' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Şimdi değil' }));
-    expect(await screen.findByText('Eşleştir')).toBeOnTheScreen();
+    await finishLesson1(`${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}`, { profile: { ...profile, reminderAsked: false } });
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.nextLesson }));
+    fireEvent.press(await screen.findByRole('button', { name: t.reminders.notNow }));
+    expect(await screen.findByText(t.lesson.matchPairs)).toBeOnTheScreen();
   });
 
   it('after a replay, opens the lesson the learner is up to', async () => {
-    await finishLesson1('Ders 1, tamamlandı', {
+    await finishLesson1(`${t.path.lessonLabel('learn', 1)}, ${t.path.status.completed}`, {
       prepare: (db) => recordLessonCompletion(db, 'es-en.u01.l01', 1, '2026-10-17T08:00:00.000Z'),
     });
-    fireEvent.press(await screen.findByRole('button', { name: 'Sonraki ders' }));
-    expect(await screen.findByText('Eşleştir')).toBeOnTheScreen();
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.nextLesson }));
+    expect(await screen.findByText(t.lesson.matchPairs)).toBeOnTheScreen();
   });
 
   it('is not offered when every lesson is done; "Devam" goes back to the path', async () => {
     await finishLesson1(
-      'Ders 1, tamamlandı',
+      `${t.path.lessonLabel('learn', 1)}, ${t.path.status.completed}`,
       {
         prepare: async (db) => {
           await recordLessonCompletion(db, 'es-en.u01.l01', 1, '2026-10-17T08:00:00.000Z');
           await recordLessonCompletion(db, 'es-en.u01.l02', 1, '2026-10-17T08:30:00.000Z');
         },
       },
-      'Merhaba!, üniteyi aç',
+      t.path.unitToggleA11y('Merhaba!', false),
     );
-    expect(screen.queryByRole('button', { name: 'Sonraki ders' })).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
+    expect(screen.queryByRole('button', { name: t.lesson.nextLesson })).toBeNull();
+    fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
     expect(await screen.findByTestId('path-screen')).toBeOnTheScreen();
   });
 });

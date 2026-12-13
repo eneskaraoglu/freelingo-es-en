@@ -8,6 +8,7 @@ import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Exercise } from '../../../core/content/schema';
 import type { Profile } from '../../../core/types';
+import { t } from '../../strings';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -53,8 +54,8 @@ async function openLesson() {
   const files = validCourse();
   files.units['u01.json']!.lessons[0]!.exercises = [choose, typed];
   await renderApp({ profile, course: buildCourse(files) });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
-  await screen.findByText('Boşluğu doldur');
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
+  await screen.findByText(t.lesson.fillBlank);
 }
 
 describe('fill in the blank (SPEC §6.10)', () => {
@@ -64,18 +65,18 @@ describe('fill in the blank (SPEC §6.10)', () => {
     expect(screen.getByText('Evet, lütfen.')).toBeOnTheScreen();
     fireEvent.press(screen.getByRole('radio', { name: 'No' }));
     expect(screen.getByText('No, please.')).toBeOnTheScreen(); // the choice fills the blank
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    expect(await screen.findByText('Yanlış')).toBeOnTheScreen();
-    expect(screen.getByText('Doğru cevap: Yes, please.')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    expect(await screen.findByText(t.lesson.wrong)).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.correctAnswer('Yes, please.'))).toBeOnTheScreen();
   });
 
   it('accepts any typed answer for a blank without choices', async () => {
     await openLesson();
     fireEvent.press(screen.getByRole('radio', { name: 'Yes' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-    fireEvent.changeText(await screen.findByLabelText('Boşluğa yaz'), 'hi');
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    expect(await screen.findByText('Doğru!')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+    fireEvent.changeText(await screen.findByLabelText(t.lesson.fillBlankType), 'hi');
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    expect(await screen.findByText(t.lesson.correct)).toBeOnTheScreen();
   });
 });

@@ -9,6 +9,7 @@ import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Exercise } from '../../../core/content/schema';
 import type { Profile } from '../../../core/types';
+import { t } from '../../strings';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -48,8 +49,8 @@ async function openLesson() {
   const files = validCourse();
   files.units['u01.json']!.lessons[0]!.exercises = [dialogue];
   await renderApp({ profile, course: buildCourse(files) });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
-  await screen.findByText('Konuşmayı tamamla');
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
+  await screen.findByText(t.lesson.dialogue);
 }
 
 beforeEach(() => jest.mocked(Speech.speak).mockClear());
@@ -60,12 +61,12 @@ describe('dialogue (SPEC §6.11)', () => {
     expect(screen.getByText('Hello! Tea?')).toBeOnTheScreen();
     expect(screen.getByText('Merhaba! Çay?')).toBeOnTheScreen();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Dinle: Hello! Tea?' }));
+    fireEvent.press(screen.getByRole('button', { name: t.guidebook.play('Hello! Tea?') }));
     await waitFor(() => expect(Speech.speak).toHaveBeenCalledWith('Hello! Tea?', expect.anything()));
 
     fireEvent.press(screen.getByRole('radio', { name: 'No, hello.' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    expect(await screen.findByText('Yanlış')).toBeOnTheScreen();
-    expect(screen.getByText('Doğru cevap: Yes, please.')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    expect(await screen.findByText(t.lesson.wrong)).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.correctAnswer('Yes, please.'))).toBeOnTheScreen();
   });
 });

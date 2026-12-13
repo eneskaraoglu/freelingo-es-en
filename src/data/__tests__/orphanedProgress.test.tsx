@@ -10,6 +10,7 @@ import type { ItemMemory, Profile } from '../../core/types';
 import type { Db } from '../db';
 import { recordLessonCompletion } from '../lessonProgressRepo';
 import { upsertMemory } from '../memoryRepo';
+import { t } from '../../features/strings';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -55,15 +56,15 @@ async function prepare(db: Db) {
 describe('saved progress for content that is gone is ignored safely', () => {
   it('counts only real words as due and keeps the path as it was', async () => {
     await renderApp({ profile, course: buildCourse(validCourse()), prepare });
-    expect(await screen.findByText('1 kelime tekrar bekliyor')).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Ders 1, tamamlandı' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Ders 2, şimdi' })).toBeOnTheScreen();
+    expect(await screen.findByText(t.path.reviewDue(1))).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.completed}` })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: `${t.path.lessonLabel('learn', 2)}, ${t.path.status.current}` })).toBeOnTheScreen();
   });
 
   it('reviews the real word only', async () => {
     await renderApp({ profile, course: buildCourse(validCourse()), prepare });
-    fireEvent.press(await screen.findByRole('button', { name: 'Tekrar et, 1 kelime' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Başla, 1 kelime' }));
-    expect(await screen.findByLabelText('İlerleme: 0/1')).toBeOnTheScreen();
+    fireEvent.press(await screen.findByRole('button', { name: t.path.reviewA11y(1) }));
+    fireEvent.press(await screen.findByRole('button', { name: t.review.startA11y(1) }));
+    expect(await screen.findByLabelText(t.lesson.progress(0, 1))).toBeOnTheScreen();
   });
 });

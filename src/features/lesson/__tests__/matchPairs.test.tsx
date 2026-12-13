@@ -8,6 +8,7 @@ import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
 import { getMemory } from '../../../data/memoryRepo';
+import { t } from '../../strings';
 
 const profile: Profile = {
   courseId: 'es-en',
@@ -55,7 +56,7 @@ const pair = (target: string, source: string) => {
 
 async function openLesson() {
   const app = await renderApp({ profile, course: course() });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
   await screen.findByTestId('lesson-screen');
   return app;
 }
@@ -63,20 +64,20 @@ async function openLesson() {
 describe('matchPairs exercise', () => {
   it('shows both columns and enables Check once every pair is matched', async () => {
     await openLesson();
-    expect(screen.getByText('Eşleştir')).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeDisabled();
+    expect(screen.getByText(t.lesson.matchPairs)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeDisabled();
 
     pair('hello', 'merhaba');
-    expect(screen.getByRole('button', { name: 'hello, eşleşti' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: `hello, ${t.lesson.matched}` })).toBeDisabled();
     pair('yes', 'evet');
     pair('no', 'hayır');
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeDisabled();
     pair('please', 'lütfen');
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeEnabled();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    expect(await screen.findByText('Doğru!')).toBeOnTheScreen();
-    expect(screen.getByText('İlk denemede doğru çiftler: 4/4')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    expect(await screen.findByText(t.lesson.correct)).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.pairsRight('4/4'))).toBeOnTheScreen();
   });
 
   it('rates mismatched words Again and the others Good', async () => {
@@ -86,19 +87,19 @@ describe('matchPairs exercise', () => {
     pair('yes', 'evet');
     pair('no', 'hayır');
     pair('please', 'lütfen');
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    expect(await screen.findByText('Yanlış')).toBeOnTheScreen();
-    expect(screen.getByText('İlk denemede doğru çiftler: 2/4')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    expect(await screen.findByText(t.lesson.wrong)).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.pairsRight('2/4'))).toBeOnTheScreen();
 
     // Finish the lesson: the exercise comes back once at the end.
-    fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
+    fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
     pair('hello', 'merhaba');
     pair('yes', 'evet');
     pair('no', 'hayır');
     pair('please', 'lütfen');
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-    await screen.findByText('Ders tamamlandı!');
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+    await screen.findByText(t.lesson.done);
 
     const hello = await getMemory(db, 'item.hello');
     const no = await getMemory(db, 'item.no');

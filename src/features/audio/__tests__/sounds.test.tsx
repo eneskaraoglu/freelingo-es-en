@@ -7,6 +7,7 @@ import { renderApp } from '../../../app/__tests__/testApp';
 import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
+import { t } from '../../strings';
 
 type FakePlayer = { source: { name: string }; play: jest.Mock };
 const players = () => (globalThis as unknown as { __audioPlayers: FakePlayer[] }).__audioPlayers;
@@ -41,14 +42,14 @@ function course() {
 // Wrong first ("evet"), then right on the retry; ends on the results screen.
 async function playWrongThenRight(p: Profile) {
   await renderApp({ profile: p, course: course() });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
   fireEvent.press(await screen.findByRole('radio', { name: 'evet' }));
-  fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-  fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
+  fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+  fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
   fireEvent.press(await screen.findByRole('radio', { name: 'merhaba' }));
-  fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-  fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-  await screen.findByText('Ders tamamlandı!');
+  fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+  fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+  await screen.findByText(t.lesson.done);
 }
 
 describe('sound effects (SPEC §6.5, §8.8)', () => {

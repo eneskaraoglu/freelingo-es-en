@@ -15,6 +15,8 @@ import type { Profile } from '../../../core/types';
 import { listLessonProgress, recordLessonCompletion } from '../../../data/lessonProgressRepo';
 import { getProfile } from '../../../data/profileRepo';
 import { darkColors, lightColors } from '../../ui/theme';
+import { t } from '../../strings';
+import { contains } from '../../../testing/match';
 
 const schedule = Notifications.scheduleNotificationAsync as jest.Mock;
 const cancelAll = Notifications.cancelAllScheduledNotificationsAsync as jest.Mock;
@@ -37,7 +39,7 @@ const profile: Profile = {
 
 async function openSettings(p: Profile = profile, course?: Course) {
   const app = await renderApp({ profile: p, course, prepare: (db) => recordLessonCompletion(db, 'es-en.u01.l01', 1, '2026-10-15T08:00:00.000Z') });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ayarlar' }));
+  fireEvent.press(await screen.findByRole('button', { name: t.settings.open }));
   await screen.findByTestId('settings-screen');
   return app;
 }
@@ -53,16 +55,16 @@ const background = (id: string) => StyleSheet.flatten(screen.getByTestId(id).pro
 describe('Settings (SPEC §8.8)', () => {
   it('offers Sistem / Açık / Koyu with the current choice selected (SPEC §8.10)', async () => {
     await openSettings({ ...profile, theme: 'light' });
-    expect(screen.getByText('Görünüm')).toBeOnTheScreen();
-    expect(screen.getByRole('radio', { name: 'Sistem' })).not.toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Açık' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'Koyu' })).not.toBeChecked();
+    expect(screen.getByText(t.settings.appearance)).toBeOnTheScreen();
+    expect(screen.getByRole('radio', { name: t.settings.theme.system })).not.toBeChecked();
+    expect(screen.getByRole('radio', { name: t.settings.theme.light })).toBeChecked();
+    expect(screen.getByRole('radio', { name: t.settings.theme.dark })).not.toBeChecked();
   });
 
   it('stacks the three theme choices so the labels never break mid-word on a narrow phone', async () => {
     await openSettings();
     // Found on an LG V30 (360 dp): three cards in a row wrapped "Sis/tem".
-    let group = screen.getByRole('radio', { name: 'Sistem' }).parent;
+    let group = screen.getByRole('radio', { name: t.settings.theme.system }).parent;
     while (group && group.props.accessibilityRole !== 'radiogroup') group = group.parent;
     expect(StyleSheet.flatten(group!.props.style).flexDirection).not.toBe('row');
   });
@@ -70,26 +72,26 @@ describe('Settings (SPEC §8.8)', () => {
   it('switches to the dark theme at once and saves it', async () => {
     const { db } = await openSettings({ ...profile, theme: 'light' });
     expect(background('settings-screen')).toBe(lightColors.background);
-    fireEvent.press(screen.getByRole('radio', { name: 'Koyu' }));
+    fireEvent.press(screen.getByRole('radio', { name: t.settings.theme.dark }));
     await waitFor(() => expect(background('settings-screen')).toBe(darkColors.background));
     await waitFor(async () => expect((await getProfile(db))!.theme).toBe('dark'));
   });
 
   it('changes the daily goal', async () => {
     const { db } = await openSettings();
-    fireEvent.press(screen.getByRole('radio', { name: /Günde 3 oturum/ }));
+    fireEvent.press(screen.getByRole('radio', { name: contains(t.dailyGoal.option(3)) }));
     await waitFor(async () => expect((await getProfile(db))!.dailyGoal).toBe(3));
   });
 
   it('turns reminders on at 19:00, asks permission and plans 7 local reminders', async () => {
     const { db } = await openSettings();
-    fireEvent.press(screen.getByRole('switch', { name: 'Günlük hatırlatma' }));
+    fireEvent.press(screen.getByRole('switch', { name: t.settings.reminderSwitch }));
     await waitFor(() => expect(schedule).toHaveBeenCalledTimes(7));
     expect(requestPermission).toHaveBeenCalled();
     expect((await getProfile(db))!).toMatchObject({ reminderEnabled: true, reminderTime: '19:00' });
     expect(screen.getByText('19:00')).toBeOnTheScreen();
     expect(schedule.mock.calls[0][0]).toMatchObject({
-      content: { title: 'Freelingo' },
+      content: { title: t.appName },
       trigger: { type: 'date', date: new Date('2026-10-18T16:00:00.000Z') },
     });
   });
@@ -97,7 +99,7 @@ describe('Settings (SPEC §8.8)', () => {
   it('moves the reminder time in 30-minute steps and re-plans', async () => {
     const { db } = await openSettings({ ...profile, reminderEnabled: true, reminderTime: '19:00' });
     schedule.mockClear();
-    fireEvent.press(screen.getByRole('button', { name: '30 dakika sonra' }));
+    fireEvent.press(screen.getByRole('button', { name: t.reminders.later }));
     await waitFor(async () => expect((await getProfile(db))!.reminderTime).toBe('19:30'));
     await waitFor(() => expect(schedule).toHaveBeenCalledTimes(7));
   });
@@ -106,7 +108,7 @@ describe('Settings (SPEC §8.8)', () => {
     const { db } = await openSettings({ ...profile, reminderEnabled: true, reminderTime: '19:00' });
     cancelAll.mockClear();
     schedule.mockClear();
-    fireEvent.press(screen.getByRole('switch', { name: 'Günlük hatırlatma', checked: true }));
+    fireEvent.press(screen.getByRole('switch', { name: t.settings.reminderSwitch, checked: true }));
     await waitFor(async () => expect((await getProfile(db))!.reminderEnabled).toBe(false));
     expect(cancelAll).toHaveBeenCalled();
     expect(schedule).not.toHaveBeenCalled();
@@ -115,33 +117,33 @@ describe('Settings (SPEC §8.8)', () => {
   it('keeps reminders off when the permission is refused', async () => {
     requestPermission.mockResolvedValueOnce({ granted: false, status: 'denied' });
     const { db } = await openSettings();
-    fireEvent.press(screen.getByRole('switch', { name: 'Günlük hatırlatma' }));
-    expect(await screen.findByText('Bildirim izni verilmedi. Telefon ayarlarından açabilirsin.')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('switch', { name: t.settings.reminderSwitch }));
+    expect(await screen.findByText(t.reminders.permissionDenied)).toBeOnTheScreen();
     expect((await getProfile(db))!.reminderEnabled).toBe(false);
   });
 
   it('hides the streak, which the path then reflects', async () => {
     const { db } = await openSettings();
-    fireEvent.press(screen.getByRole('switch', { name: 'Seriyi göster', checked: true }));
+    fireEvent.press(screen.getByRole('switch', { name: t.settings.showStreak, checked: true }));
     await waitFor(async () => expect((await getProfile(db))!.showStreak).toBe(false));
   });
 
   it('sets slow speech and turns sound effects off', async () => {
     const { db } = await openSettings();
-    fireEvent.press(screen.getByRole('radio', { name: 'Yavaş' }));
-    fireEvent.press(screen.getByRole('switch', { name: 'Ses efektleri', checked: true }));
+    fireEvent.press(screen.getByRole('radio', { name: t.settings.slow }));
+    fireEvent.press(screen.getByRole('switch', { name: t.settings.soundEffects, checked: true }));
     await waitFor(async () => expect((await getProfile(db))!).toMatchObject({ speechRate: 'slow', soundEffects: false }));
   });
 
   it('shows the version and where the content comes from', async () => {
     await openSettings();
-    expect(screen.getByText(`Sürüm ${version}`, { exact: false })).toBeOnTheScreen();
-    expect(screen.getByText(/İçerik bu proje tarafından yazıldı/)).toBeOnTheScreen();
+    expect(screen.getByText(t.settings.version(version), { exact: false })).toBeOnTheScreen();
+    expect(screen.getByText(contains(t.settings.contentNote))).toBeOnTheScreen();
   });
 
   it('credits external sentences (CC BY) only when the course uses some', async () => {
     await openSettings();
-    expect(screen.queryByText('Örnek cümle kaynakları')).toBeNull();
+    expect(screen.queryByText(t.settings.credits)).toBeNull();
     screen.unmount();
 
     const files = validCourse();
@@ -149,11 +151,11 @@ describe('Settings (SPEC §8.8)', () => {
     exercises[0] = { ...exercises[0]!, source: { dataset: 'Tatoeba', ref: '1234/5678', license: 'CC BY 2.0 FR', authors: ['alice', 'bob'] } };
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await openSettings(profile, buildCourse(files));
-    expect(screen.getByText('Örnek cümle kaynakları')).toBeOnTheScreen();
+    expect(screen.getByText(t.settings.credits)).toBeOnTheScreen();
     expect(screen.getByText('#1234/5678: alice, bob')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('link', { name: 'Tatoeba (CC BY 2.0 FR)' }));
+    fireEvent.press(screen.getByRole('link', { name: t.settings.creditsDataset('Tatoeba', 'CC BY 2.0 FR') }));
     expect(open).toHaveBeenCalledWith('https://tatoeba.org');
-    fireEvent.press(screen.getByRole('link', { name: 'Lisans: CC BY 2.0 FR' }));
+    fireEvent.press(screen.getByRole('link', { name: t.settings.creditsLicense('CC BY 2.0 FR') }));
     expect(open).toHaveBeenCalledWith('https://creativecommons.org/licenses/by/2.0/fr/');
     open.mockRestore();
   });
@@ -161,21 +163,21 @@ describe('Settings (SPEC §8.8)', () => {
   it('links to the privacy policy (Google Play requires it in the app)', async () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await openSettings();
-    fireEvent.press(screen.getByRole('link', { name: 'Gizlilik politikası' }));
+    fireEvent.press(screen.getByRole('link', { name: t.settings.privacy }));
     expect(open).toHaveBeenCalledWith(langPair.privacyPolicyUrl);
     open.mockRestore();
   });
 
   it('resets all progress after an in-page confirmation and returns to onboarding', async () => {
     const { db } = await openSettings();
-    fireEvent.press(screen.getByRole('button', { name: 'İlerlemeyi sıfırla' }));
-    expect(await screen.findByText('Tüm ilerleme silinsin mi? Bu geri alınamaz.')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: 'Vazgeç' }));
+    fireEvent.press(screen.getByRole('button', { name: t.settings.reset }));
+    expect(await screen.findByText(t.settings.resetConfirm)).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.settings.resetNo }));
     expect(await getProfile(db)).not.toBeNull();
 
-    fireEvent.press(screen.getByRole('button', { name: 'İlerlemeyi sıfırla' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Sil' }));
-    expect(await screen.findByText('Ücretsiz İngilizce öğren')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.settings.reset }));
+    fireEvent.press(await screen.findByRole('button', { name: t.settings.resetYes }));
+    expect(await screen.findByText(t.welcome.tagline)).toBeOnTheScreen();
     expect(await getProfile(db)).toBeNull();
     expect(await listLessonProgress(db)).toEqual([]);
   });

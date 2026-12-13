@@ -10,6 +10,8 @@ import { validCourse, validSheet } from '../../../core/content/__tests__/fixture
 import type { Profile } from '../../../core/types';
 import { recordLessonCompletion } from '../../../data/lessonProgressRepo';
 import { auditScreen, uncoloredText } from './a11yAudit';
+import { t } from '../../strings';
+import { contains, endsWith } from '../../../testing/match';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -57,13 +59,13 @@ const noProblems = () => {
 describe('accessibility audit (SPEC §8.9): every control has a role and a label', () => {
   it('onboarding', async () => {
     await renderApp({ scheme: 'dark' });
-    await screen.findByText('Ücretsiz İngilizce öğren');
+    await screen.findByText(t.welcome.tagline);
     noProblems();
-    fireEvent.press(screen.getByRole('button', { name: 'Başla' }));
-    await screen.findByText('Nereden başlamak istersin?');
+    fireEvent.press(screen.getByRole('button', { name: t.welcome.start }));
+    await screen.findByText(t.startingPoint.title);
     noProblems();
-    fireEvent.press(screen.getByRole('button', { name: /Yeni başlıyorum/ }));
-    await screen.findByText('Günlük hedefin ne olsun?');
+    fireEvent.press(screen.getByRole('button', { name: contains(t.startingPoint.newTitle) }));
+    await screen.findByText(t.dailyGoal.title);
     noProblems();
   });
 
@@ -72,7 +74,7 @@ describe('accessibility audit (SPEC §8.9): every control has a role and a label
     await screen.findByTestId('path-screen');
     noProblems();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Rehber: Merhaba!' }));
+    fireEvent.press(screen.getByRole('button', { name: t.guidebook.openA11y('Merhaba!') }));
     await screen.findByTestId('guidebook-screen');
     noProblems();
 
@@ -83,51 +85,51 @@ describe('accessibility audit (SPEC §8.9): every control has a role and a label
     files.course.sheetFiles = ['greetings.json'];
     files.sheets = { 'greetings.json': validSheet() };
     await renderApp({ profile, scheme: 'dark', course: buildCourse(files) });
-    fireEvent.press(await screen.findByRole('button', { name: 'Kaynaklar' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.sheets.open }));
     await screen.findByTestId('sheets-screen');
     noProblems();
-    fireEvent.press(screen.getByRole('button', { name: 'Kaynak: Selamlaşma' }));
+    fireEvent.press(screen.getByRole('button', { name: t.sheets.openA11y('Selamlaşma') }));
     await screen.findByTestId('sheet-screen');
     noProblems();
   });
 
   it('the review hub with nothing learned yet (Phase 12 R4)', async () => {
     await renderApp({ profile, scheme: 'dark' });
-    fireEvent.press(await screen.findByRole('button', { name: 'Tekrar et, 0 kelime' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.path.reviewA11y(0) }));
     await screen.findByTestId('review-hub');
     noProblems();
   });
 
   it('settings and the empty review screen', async () => {
     await renderApp({ profile, scheme: 'dark', prepare: (db) => recordLessonCompletion(db, 'es-en.u01.l01', 1, '2026-10-15T08:00:00.000Z') });
-    fireEvent.press(await screen.findByRole('button', { name: 'Ayarlar' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.settings.open }));
     await screen.findByTestId('settings-screen');
     noProblems();
   });
 
   it('every exercise type, its feedback and the results screen', async () => {
     await renderApp({ profile, scheme: 'dark', course: everyExerciseCourse() });
-    fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+    fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
     await screen.findByTestId('lesson-screen');
 
     // Walk the lesson: audit each exercise and its feedback, answer anything.
-    const lessonOver = () => screen.queryByText('Kaydediliyor…') || screen.queryByText('Ders tamamlandı!');
+    const lessonOver = () => screen.queryByText(t.lesson.saving) || screen.queryByText(t.lesson.done);
     for (let step = 0; step < 20 && !lessonOver(); step++) {
       noProblems();
-      const listenModel = screen.queryByRole('button', { name: 'Doğrusunu dinle' });
+      const listenModel = screen.queryByRole('button', { name: t.lesson.listenModel });
       if (listenModel) {
         // speak checks itself: hear the model, rate yourself, no "Check".
         fireEvent.press(listenModel);
-        fireEvent.press(await screen.findByRole('button', { name: 'Doğru söyledim' }));
-        await screen.findByRole('button', { name: 'Devam' });
+        fireEvent.press(await screen.findByRole('button', { name: t.lesson.saidRight }));
+        await screen.findByRole('button', { name: t.dailyGoal.continue });
         noProblems();
-        fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
+        fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
         await new Promise((r) => setTimeout(r, 0));
         continue;
       }
       const radio = screen.queryAllByRole('radio')[0];
-      const tile = screen.queryAllByRole('button', { name: /, ekle$/ })[0];
-      const input = screen.queryByLabelText('Cevabını yaz');
+      const tile = screen.queryAllByRole('button', { name: endsWith(`, ${t.lesson.add}`) })[0];
+      const input = screen.queryByLabelText(t.lesson.typeHere);
       if (radio) fireEvent.press(radio);
       else if (tile) fireEvent.press(tile);
       else if (input) fireEvent.changeText(input, 'x');
@@ -138,13 +140,13 @@ describe('accessibility audit (SPEC §8.9): every control has a role and a label
           if (b) fireEvent.press(b);
         }
       }
-      fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-      await screen.findByRole('button', { name: 'Devam' });
+      fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+      await screen.findByRole('button', { name: t.dailyGoal.continue });
       noProblems();
-      fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
+      fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
       await new Promise((r) => setTimeout(r, 0));
     }
-    expect(await screen.findByText('Ders tamamlandı!')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.done)).toBeOnTheScreen();
     noProblems();
    }, 20000); // walks a whole lesson; slow when checks run in parallel
 });
@@ -155,11 +157,11 @@ describe('feedback is announced to screen readers', () => {
     const files = validCourse();
     files.units['u01.json']!.lessons[0]!.exercises = [files.units['u01.json']!.lessons[0]!.exercises[0]!];
     await renderApp({ profile, course: buildCourse(files) });
-    fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+    fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
     fireEvent.press(await screen.findByRole('radio', { name: 'evet' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    await screen.findByText('Yanlış');
-    expect(announce).toHaveBeenCalledWith('Yanlış. Doğru cevap: merhaba');
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    await screen.findByText(t.lesson.wrong);
+    expect(announce).toHaveBeenCalledWith(`${t.lesson.wrong}. ${t.lesson.correctAnswer('merhaba')}`);
     announce.mockRestore();
   });
 });

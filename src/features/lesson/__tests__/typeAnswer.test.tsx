@@ -58,37 +58,37 @@ function course() {
 
 async function openLesson() {
   const app = await renderApp({ profile, course: course() });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
   await screen.findByTestId('lesson-screen');
   return app;
 }
 
-const type = (text: string) => fireEvent.changeText(screen.getByLabelText('Cevabını yaz'), text);
-const check = () => fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
+const type = (text: string) => fireEvent.changeText(screen.getByLabelText(t.lesson.typeHere), text);
+const check = () => fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
 
 describe('typeAnswer exercise', () => {
   it('enables Check once something is typed and accepts the right answer', async () => {
     await openLesson();
-    expect(screen.getByText('Bunu İngilizce yaz')).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeDisabled();
+    expect(screen.getByText(t.lesson.typeAnswer.toTarget)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeDisabled();
     type('thank you');
     check();
-    expect(await screen.findByText('Doğru!')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.correct)).toBeOnTheScreen();
   });
 
   it('accepts a small typo, says so and shows the corrected word', async () => {
     const { db } = await openLesson();
     type('Thnak you');
     check();
-    expect(await screen.findByText('Doğru, ama küçük bir yazım hatası var')).toBeOnTheScreen();
-    expect(screen.getByText('Düzeltilen: thank')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.correctWithTypo)).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.typoFixed('thank'))).toBeOnTheScreen();
 
     // The typo makes the rating Hard (SPEC §3.3).
-    fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
+    fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
     type('Sí, gracias');
     check();
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-    await screen.findByText('Ders tamamlandı!');
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+    await screen.findByText(t.lesson.done);
     expect(await listReviewLogForItem(db, 'item.thank_you')).toEqual([
       expect.objectContaining({ rating: 2, hadTypo: true, correct: true }),
     ]);
@@ -98,10 +98,10 @@ describe('typeAnswer exercise', () => {
     await openLesson();
     type('thank you');
     check();
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
     type('si, gracias');
     check();
-    expect(await screen.findByText('Doğru!')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.correct)).toBeOnTheScreen();
     expect(screen.getByText(t.lesson.spellingWithDiacritics('Sí, gracias.'))).toBeOnTheScreen();
   });
 
@@ -116,9 +116,9 @@ describe('typeAnswer exercise', () => {
     const { db } = await openLesson();
     type('Thanks');
     check();
-    expect(await screen.findByText('Yanlış')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: 'Cevabım doğru olmalı' }));
-    expect(await screen.findByText('Teşekkürler, kaydedildi.')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.wrong)).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.report }));
+    expect(await screen.findByText(t.lesson.reported)).toBeOnTheScreen();
     expect(await listAnswerReports(db)).toEqual([
       { exerciseId: 'es-en.u01.l01.e01', answer: 'Thanks', reportedAt: '2026-10-18T09:00:00.000Z' },
     ]);

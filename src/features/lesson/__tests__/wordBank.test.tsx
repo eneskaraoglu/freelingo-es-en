@@ -8,6 +8,7 @@ import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
 import { listReviewLogForItem } from '../../../data/reviewLogRepo';
+import { t } from '../../strings';
 
 const profile: Profile = {
   courseId: 'es-en',
@@ -47,26 +48,26 @@ function course() {
 
 async function openLesson() {
   const app = await renderApp({ profile, course: course() });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
   await screen.findByTestId('lesson-screen');
   return app;
 }
 
-const bank = (word: string) => fireEvent.press(screen.getByRole('button', { name: `${word}, ekle` }));
-const placed = (word: string) => fireEvent.press(screen.getByRole('button', { name: `${word}, çıkar` }));
-const check = () => fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
+const bank = (word: string) => fireEvent.press(screen.getByRole('button', { name: `${word}, ${t.lesson.add}` }));
+const placed = (word: string) => fireEvent.press(screen.getByRole('button', { name: `${word}, ${t.lesson.remove}` }));
+const check = () => fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
 
 describe('wordBank exercise', () => {
   it('builds the sentence from tiles and accepts the right order', async () => {
     await openLesson();
-    expect(screen.getByText('Bu cümleyi çevir')).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeDisabled();
+    expect(screen.getByText(t.lesson.translateSentence)).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeDisabled();
 
     bank('Yes');
     bank('please');
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeEnabled();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeEnabled();
     check();
-    expect(await screen.findByText('Doğru!')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.correct)).toBeOnTheScreen();
   });
 
   it('marks the wrong order as wrong and shows the correct sentence', async () => {
@@ -74,28 +75,28 @@ describe('wordBank exercise', () => {
     bank('please');
     bank('Yes');
     check();
-    expect(await screen.findByText('Yanlış')).toBeOnTheScreen();
-    expect(screen.getByText('Doğru cevap: Yes, please.')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.wrong)).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.correctAnswer('Yes, please.'))).toBeOnTheScreen();
   });
 
   it('moves a placed tile back to the bank when tapped', async () => {
     await openLesson();
     bank('hello');
     placed('hello');
-    expect(screen.getByRole('button', { name: 'hello, ekle' })).toBeOnTheScreen();
-    expect(screen.getByRole('button', { name: 'Kontrol et' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: `hello, ${t.lesson.add}` })).toBeOnTheScreen();
+    expect(screen.getByRole('button', { name: t.lesson.check })).toBeDisabled();
   });
 
   it('shows a free hint when a prompt word is tapped, and the answer then counts as Hard', async () => {
     const { db } = await openLesson();
-    fireEvent.press(screen.getByRole('button', { name: 'lütfen. ipucu' }));
+    fireEvent.press(screen.getByRole('button', { name: `lütfen. ${t.lesson.hint}` }));
     expect(await screen.findByText('lütfen = please')).toBeOnTheScreen();
 
     bank('Yes');
     bank('please');
     check();
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-    await screen.findByText('Ders tamamlandı!');
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+    await screen.findByText(t.lesson.done);
 
     expect(await listReviewLogForItem(db, 'item.please')).toEqual([
       expect.objectContaining({ rating: 2, usedHint: true, correct: true }),

@@ -8,6 +8,8 @@ import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { DailyActivity, Profile } from '../../../core/types';
 import { upsertDailyActivity } from '../../../data/dailyActivityRepo';
+import { t } from '../../strings';
+import { contains } from '../../../testing/match';
 
 const profile: Profile = {
   courseId: 'es-en',
@@ -41,48 +43,48 @@ function course() {
 
 async function playLesson1(options: Parameters<typeof renderApp>[0] = {}) {
   const app = await renderApp({ profile, course: course(), ...options });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
   fireEvent.press(await screen.findByRole('radio', { name: 'merhaba' }));
-  fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-  fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-  await screen.findByText('Ders tamamlandı!');
+  fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+  fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+  await screen.findByText(t.lesson.done);
   return app;
 }
 
 describe('results screen (SPEC §8.5, §7)', () => {
   it('shows XP with its breakdown, accuracy, new words, goal and streak', async () => {
     await playLesson1();
-    expect(screen.getByText('+11 XP')).toBeOnTheScreen();
-    expect(screen.getByText('10 ders + 1 doğruluk bonusu')).toBeOnTheScreen();
-    expect(screen.getByText('Doğruluk: %100')).toBeOnTheScreen();
-    expect(screen.getByText('Yeni kelime: 2')).toBeOnTheScreen();
-    expect(screen.getByText('Günlük hedef tamam! (1/1)')).toBeOnTheScreen();
-    expect(screen.getByText('1 günlük seri')).toBeOnTheScreen();
+    expect(screen.getByText(t.results.xp(11))).toBeOnTheScreen();
+    expect(screen.getByText(t.results.breakdown(10, 1, false, 'lesson'))).toBeOnTheScreen();
+    expect(screen.getByText(t.results.accuracy(100 / 100))).toBeOnTheScreen();
+    expect(screen.getByText(t.results.newWords(2))).toBeOnTheScreen();
+    expect(screen.getByText(t.results.goal(1, 1, true))).toBeOnTheScreen();
+    expect(screen.getByText(t.results.streak(1))).toBeOnTheScreen();
     // Nothing went wrong, so no mistakes block.
-    expect(screen.queryByText('Tekrar bakılacak kelimeler')).toBeNull();
+    expect(screen.queryByText(t.results.mistakesTitle)).toBeNull();
   });
 
   it('lists the words answered wrong (English – Turkish), Phase 12 R2', async () => {
     await renderApp({ profile, course: course() });
-    fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+    fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
     fireEvent.press(await screen.findByRole('radio', { name: 'evet' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
     // The exercise comes back once (SPEC §5.4); the retry does not clear the list.
     fireEvent.press(await screen.findByRole('radio', { name: 'merhaba' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-    await screen.findByText('Ders tamamlandı!');
-    expect(screen.getByText('Tekrar bakılacak kelimeler')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+    await screen.findByText(t.lesson.done);
+    expect(screen.getByText(t.results.mistakesTitle)).toBeOnTheScreen();
     expect(screen.getByText('hello – merhaba')).toBeOnTheScreen();
-    expect(screen.getByText('Doğruluk: %0')).toBeOnTheScreen();
+    expect(screen.getByText(t.results.accuracy(0 / 100))).toBeOnTheScreen();
   });
 
   it('returns to the path, which now shows the streak', async () => {
     await playLesson1();
-    fireEvent.press(await screen.findByRole('button', { name: 'Derslere dön' }));
-    expect(await screen.findByText('🔥 1 günlük seri')).toBeOnTheScreen();
-    expect(screen.getByText('Bugün 1/1 oturum')).toBeOnTheScreen();
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.toPath }));
+    expect(await screen.findByText(t.streak.header(1))).toBeOnTheScreen();
+    expect(screen.getByText(t.path.today(1, 1))).toBeOnTheScreen();
   });
 
   it('celebrates a streak milestone before going back to the path', async () => {
@@ -92,10 +94,10 @@ describe('results screen (SPEC §8.5, §7)', () => {
         await upsertDailyActivity(db, learned('2026-10-17'));
       },
     });
-    fireEvent.press(await screen.findByRole('button', { name: 'Derslere dön' }));
-    expect(await screen.findByText('3 günlük seri!')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
-    expect(await screen.findByText('🔥 3 günlük seri')).toBeOnTheScreen();
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.toPath }));
+    expect(await screen.findByText(t.celebrate.streak(3))).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
+    expect(await screen.findByText(t.streak.header(3))).toBeOnTheScreen();
   });
 
   it('shows total days learned instead of the streak when the streak is hidden', async () => {
@@ -107,8 +109,8 @@ describe('results screen (SPEC §8.5, §7)', () => {
         await upsertDailyActivity(db, learned('2026-10-18'));
       },
     });
-    expect(await screen.findByText('Toplam 2 gün öğrendin')).toBeOnTheScreen();
-    expect(screen.queryByText(/günlük seri/)).toBeNull();
+    expect(await screen.findByText(t.results.totalDays(2))).toBeOnTheScreen();
+    expect(screen.queryByText(contains(t.results.streak(1).replace(/^1 /, '')))).toBeNull();
   });
 });
 
@@ -122,7 +124,7 @@ describe('streak freezes on opening the app (SPEC §7.5)', () => {
         await upsertDailyActivity(db, learned('2026-10-16'));
       },
     });
-    expect(await screen.findByText('1 dondurma kullanıldı, serin korunuyor')).toBeOnTheScreen();
-    expect(screen.getByText('🔥 3 günlük seri')).toBeOnTheScreen();
+    expect(await screen.findByText(t.streak.freezeNote(1))).toBeOnTheScreen();
+    expect(screen.getByText(t.streak.header(3))).toBeOnTheScreen();
   });
 });

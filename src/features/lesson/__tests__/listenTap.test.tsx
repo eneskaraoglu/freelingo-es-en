@@ -10,6 +10,7 @@ import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
 import { getLessonProgress } from '../../../data/lessonProgressRepo';
 import { getMemory } from '../../../data/memoryRepo';
+import { t } from '../../strings';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -68,7 +69,7 @@ function course() {
 
 async function openLesson() {
   const app = await renderApp({ profile, course: course() });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
   await screen.findByTestId('lesson-screen');
   return app;
 }
@@ -87,8 +88,8 @@ describe('listenTap exercise', () => {
     await openLesson();
     await waitFor(() => expect(speak).toHaveBeenCalled());
     speak.mockClear();
-    fireEvent.press(screen.getByRole('button', { name: 'Cümleyi dinle' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Yavaş dinle' }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.listenA11y }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.listenSlow }));
     await waitFor(() => expect(speak).toHaveBeenCalledTimes(2));
     expect(speak.mock.calls[0][1]).toMatchObject({ rate: 1 });
     expect(speak.mock.calls[1][1]).toMatchObject({ rate: 0.6 });
@@ -96,21 +97,21 @@ describe('listenTap exercise', () => {
 
   it('is graded by the tiles the learner builds', async () => {
     await openLesson();
-    fireEvent.press(screen.getByRole('button', { name: 'No, ekle' }));
-    fireEvent.press(screen.getByRole('button', { name: 'please, ekle' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    expect(await screen.findByText('Doğru!')).toBeOnTheScreen();
-    expect(screen.getByText('Doğru cevap: No, please.')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: `No, ${t.lesson.add}` }));
+    fireEvent.press(screen.getByRole('button', { name: `please, ${t.lesson.add}` }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    expect(await screen.findByText(t.lesson.correct)).toBeOnTheScreen();
+    expect(screen.getByText(t.lesson.correctAnswer('No, please.'))).toBeOnTheScreen();
   });
 
   it('"can\'t listen now" skips the exercise without a rating', async () => {
     const { db } = await openLesson();
-    fireEvent.press(screen.getByRole('button', { name: 'Şimdi dinleyemiyorum' }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.cantListen }));
     // Next exercise is the selectMeaning one.
     fireEvent.press(await screen.findByRole('radio', { name: 'merhaba' }));
-    fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-    await screen.findByText('Ders tamamlandı!');
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+    await screen.findByText(t.lesson.done);
 
     expect(await getLessonProgress(db, 'es-en.u01.l01')).toMatchObject({ bestAccuracy: 1 });
     expect(await getMemory(db, 'item.no')).toMatchObject({ state: 'new', reps: 0 });

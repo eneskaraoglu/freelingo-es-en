@@ -9,6 +9,8 @@ import { buildCourse } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Exercise } from '../../../core/content/schema';
 import type { Profile } from '../../../core/types';
+import { t } from '../../strings';
+import { contains } from '../../../testing/match';
 
 jest.mock('expo-speech', () => ({
   speak: jest.fn(),
@@ -50,15 +52,15 @@ function course() {
 
 async function openLesson1() {
   const app = await renderApp({ profile, course: course() });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
-  await screen.findByText('Sesli söyle');
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
+  await screen.findByText(t.lesson.speak);
   return app;
 }
 
 const answerHelloRight = async () => {
   fireEvent.press(await screen.findByRole('radio', { name: 'merhaba' }));
-  fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-  fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
+  fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+  fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
 };
 
 beforeEach(() => jest.mocked(Speech.speak).mockClear());
@@ -68,42 +70,42 @@ describe('"Sesli söyle" speaking exercise with self-check (SPEC §6.9)', () => 
     await openLesson1();
     expect(screen.getByText('Hello!')).toBeOnTheScreen();
     expect(screen.getByText('Merhaba!')).toBeOnTheScreen();
-    expect(screen.queryByRole('button', { name: 'Doğru söyledim' })).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Kontrol et' })).toBeNull();
+    expect(screen.queryByRole('button', { name: t.lesson.saidRight })).toBeNull();
+    expect(screen.queryByRole('button', { name: t.lesson.check })).toBeNull();
 
-    fireEvent.press(screen.getByRole('button', { name: 'Doğrusunu dinle' }));
-    const saidRight = await screen.findByRole('button', { name: 'Doğru söyledim' });
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.listenModel }));
+    const saidRight = await screen.findByRole('button', { name: t.lesson.saidRight });
     await waitFor(() => expect(Speech.speak).toHaveBeenCalledWith('Hello!', expect.anything()));
     fireEvent.press(saidRight);
-    expect(await screen.findByText('Harika!')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
+    expect(await screen.findByText(t.lesson.speakGood)).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
     expect(await screen.findByRole('radio', { name: 'merhaba' })).toBeOnTheScreen();
   });
 
   it('"Tekrar denemeliyim" is answered kindly, never repeated and does not lower accuracy', async () => {
     await openLesson1();
-    fireEvent.press(screen.getByRole('button', { name: 'Doğrusunu dinle' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Tekrar denemeliyim' }));
-    expect(await screen.findByText(/Sorun değil/)).toBeOnTheScreen();
-    expect(screen.queryByText('Yanlış')).toBeNull();
-    fireEvent.press(screen.getByRole('button', { name: 'Devam' }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.listenModel }));
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.tryAgain }));
+    expect(await screen.findByText(contains(t.lesson.speakRetry))).toBeOnTheScreen();
+    expect(screen.queryByText(t.lesson.wrong)).toBeNull();
+    fireEvent.press(screen.getByRole('button', { name: t.dailyGoal.continue }));
     await answerHelloRight();
-    fireEvent.press(screen.getByRole('button', { name: 'Doğrusunu dinle' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Tekrar denemeliyim' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-    expect(await screen.findByText('Ders tamamlandı!')).toBeOnTheScreen();
-    expect(screen.getByText('Doğruluk: %100')).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.listenModel }));
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.tryAgain }));
+    fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+    expect(await screen.findByText(t.lesson.done)).toBeOnTheScreen();
+    expect(screen.getByText(t.results.accuracy(100 / 100))).toBeOnTheScreen();
   });
 
   it('"Şimdi konuşamıyorum" skips speaking now and in lessons started in the next 15 minutes', async () => {
     await openLesson1();
-    fireEvent.press(screen.getByRole('button', { name: 'Şimdi konuşamıyorum' }));
+    fireEvent.press(screen.getByRole('button', { name: t.lesson.cantSpeak }));
     await answerHelloRight();
-    expect(await screen.findByText('Ders tamamlandı!')).toBeOnTheScreen();
+    expect(await screen.findByText(t.lesson.done)).toBeOnTheScreen();
 
-    fireEvent.press(await screen.findByRole('button', { name: 'Derslere dön' }));
-    fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, tamamlandı' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.lesson.toPath }));
+    fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.completed}` }));
     expect(await screen.findByRole('radio', { name: 'merhaba' })).toBeOnTheScreen();
-    expect(screen.queryByText('Sesli söyle')).toBeNull();
+    expect(screen.queryByText(t.lesson.speak)).toBeNull();
   });
 });

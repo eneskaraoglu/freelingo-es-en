@@ -10,6 +10,8 @@ import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { DailyActivity, Profile } from '../../../core/types';
 import { upsertDailyActivity } from '../../../data/dailyActivityRepo';
 import { getProfile } from '../../../data/profileRepo';
+import { t } from '../../strings';
+import { contains } from '../../../testing/match';
 
 const schedule = Notifications.scheduleNotificationAsync as jest.Mock;
 
@@ -36,12 +38,12 @@ function course() {
 
 async function finishFirstLesson() {
   const app = await renderApp({ profile, course: course() });
-  fireEvent.press(await screen.findByRole('button', { name: 'Ders 1, şimdi' }));
+  fireEvent.press(await screen.findByRole('button', { name: `${t.path.lessonLabel('learn', 1)}, ${t.path.status.current}` }));
   fireEvent.press(await screen.findByRole('radio', { name: 'merhaba' }));
-  fireEvent.press(screen.getByRole('button', { name: 'Kontrol et' }));
-  fireEvent.press(await screen.findByRole('button', { name: 'Devam' }));
-  await screen.findByText('Ders tamamlandı!');
-  fireEvent.press(await screen.findByRole('button', { name: 'Derslere dön' }));
+  fireEvent.press(screen.getByRole('button', { name: t.lesson.check }));
+  fireEvent.press(await screen.findByRole('button', { name: t.dailyGoal.continue }));
+  await screen.findByText(t.lesson.done);
+  fireEvent.press(await screen.findByRole('button', { name: t.lesson.toPath }));
   return app;
 }
 
@@ -50,10 +52,10 @@ beforeEach(() => schedule.mockClear());
 describe('reminder question after the first lesson (SPEC §8.6)', () => {
   it('asks once, and "Evet" turns reminders on at the chosen time', async () => {
     const { db } = await finishFirstLesson();
-    expect(await screen.findByText('Her gün hatırlatma ister misin?')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: '30 dakika önce' }));
+    expect(await screen.findByText(t.reminders.question)).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.reminders.earlier }));
     expect(screen.getByText('18:30')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: 'Evet' }));
+    fireEvent.press(screen.getByRole('button', { name: t.reminders.yes }));
 
     expect(await screen.findByTestId('path-screen')).toBeOnTheScreen();
     expect(await getProfile(db)).toMatchObject({ reminderAsked: true, reminderEnabled: true, reminderTime: '18:30' });
@@ -64,7 +66,7 @@ describe('reminder question after the first lesson (SPEC §8.6)', () => {
 
   it('"Şimdi değil" keeps reminders off and does not ask again', async () => {
     const { db } = await finishFirstLesson();
-    fireEvent.press(await screen.findByRole('button', { name: 'Şimdi değil' }));
+    fireEvent.press(await screen.findByRole('button', { name: t.reminders.notNow }));
     expect(await screen.findByTestId('path-screen')).toBeOnTheScreen();
     expect(await getProfile(db)).toMatchObject({ reminderAsked: true, reminderEnabled: false });
     expect(schedule).not.toHaveBeenCalled();
@@ -86,9 +88,9 @@ describe('reminder back-off (SPEC §7.8)', () => {
       profile: { ...profile, reminderAsked: true, reminderEnabled: true, reminderTime: '19:00', freezesHeld: 0 },
       prepare: (database) => upsertDailyActivity(database, learned('2026-10-14')),
     });
-    expect(await screen.findByText('Hatırlatmalar şu an işine yaramıyor olabilir. Saati değiştirmek ya da duraklatmak ister misin?')).toBeOnTheScreen();
-    fireEvent.press(screen.getByRole('button', { name: 'Duraklat' }));
+    expect(await screen.findByText(t.reminders.backoff)).toBeOnTheScreen();
+    fireEvent.press(screen.getByRole('button', { name: t.reminders.pause }));
     await waitFor(async () => expect((await getProfile(db))!.reminderEnabled).toBe(false));
-    expect(screen.queryByText(/işine yaramıyor/)).toBeNull();
+    expect(screen.queryByText(contains(t.reminders.backoff))).toBeNull();
   });
 });

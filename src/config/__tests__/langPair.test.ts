@@ -1,6 +1,7 @@
 import raw from '../../../langpair.json';
 import { langPair } from '../langPair';
 import { parseLangPair, type LangPair } from '../langPairSchema';
+import { t } from '../../features/strings';
 
 const valid: LangPair = {
   sourceLang: 'es',
@@ -8,7 +9,7 @@ const valid: LangPair = {
   pairId: 'es-en',
   packageName: 'com.freelingo.es.en',
   ttsLocale: 'en-US',
-  appName: 'Freelingo',
+  appName: t.appName,
   slug: 'freelingo-es-en',
   dbName: 'freelingo-es-en.db',
   signingPropPrefix: 'FREELINGO_ES_EN_UPLOAD',
