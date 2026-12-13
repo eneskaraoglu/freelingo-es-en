@@ -28,8 +28,10 @@ describe('addReleaseSigning', () => {
     expect(out).toContain('keyPassword FREELINGO_ES_EN_UPLOAD_KEY_PASSWORD');
   });
 
-  it('uses it for release builds only', () => {
-    expect(out).toMatch(/release \{\s*signingConfig signingConfigs\.release/);
+  it('uses it for release builds only; without the key, release builds get the debug key (phone tests, never Play)', () => {
+    expect(out).toMatch(
+      /release \{\s*signingConfig project\.hasProperty\('FREELINGO_ES_EN_UPLOAD_STORE_FILE'\) \? signingConfigs\.release : signingConfigs\.debug/,
+    );
     expect(out).toMatch(/debug \{\s*signingConfig signingConfigs\.debug/);
   });
 

@@ -26,8 +26,9 @@ Google Play requires to grow with every upload) are `APP_VERSION` and
   `gradle.properties.example`).
   Never commit either file.
 - `plugins/withReleaseSigning.js` (an Expo config plugin) makes release
-  builds use that key. Without the properties the release is left
-  unsigned, which Google Play rejects; debug builds are unaffected.
+  builds use that key. Without the properties release builds are signed
+  with the debug key: they install on a phone for testing, and Google Play
+  rejects them. Debug builds are unaffected.
 
 ## Building the AAB for Google Play
 

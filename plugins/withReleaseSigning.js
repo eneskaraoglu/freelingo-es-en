@@ -5,8 +5,9 @@
 // "signingPropPrefix", passed in by app.config.ts):
 //   <PREFIX>_STORE_FILE, <PREFIX>_KEY_ALIAS,
 //   <PREFIX>_STORE_PASSWORD, <PREFIX>_KEY_PASSWORD
-// Without them (e.g. on another developer's machine) the release build is
-// left unsigned, which Google Play rejects; debug builds are unaffected.
+// Without them (e.g. before the upload key exists, or on another
+// developer's machine) release builds are signed with the debug key: they
+// install on a phone for testing, and Google Play rejects them.
 const { withAppBuildGradle } = require('expo/config-plugins');
 
 function signingBlock(prefix) {
@@ -27,10 +28,10 @@ function addReleaseSigning(gradle, prefix) {
   if (gradle.includes(`${prefix}_STORE_FILE`)) return gradle;
   // Add a release signing config next to the template's debug one ...
   let out = gradle.replace(/signingConfigs\s*\{/, (m) => `${m}${signingBlock(prefix)}`);
-  // ... and use it for release builds instead of the debug key.
+  // ... and use it for release builds when the key is configured.
   out = out.replace(
     /(buildTypes\s*\{[\s\S]*?release\s*\{[\s\S]*?)signingConfig\s+signingConfigs\.debug/,
-    '$1signingConfig signingConfigs.release',
+    `$1signingConfig project.hasProperty('${prefix}_STORE_FILE') ? signingConfigs.release : signingConfigs.debug`,
   );
   return out;
 }
