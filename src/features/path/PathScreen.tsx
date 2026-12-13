@@ -3,6 +3,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 
 import { useApp, useProfile } from '../../app/AppContext';
 import { currentPosition, defaultOpenSection, learnedWordsInUnit, type LessonStatus, type PathLesson } from '../../core/path';
+import { VoiceNotice } from '../audio/VoiceNotice';
 import { t } from '../strings';
 import { saveProfile } from '../../data/profileRepo';
 import { refreshRemindersFromDb } from '../notifications/reminderService';
@@ -134,6 +135,7 @@ export function PathScreen({ onOpenLesson, onOpenReview, onOpenGuidebook, onOpen
           </View>
         )}
         {freezesUsedOnOpen > 0 && <Text style={styles.note}>{t.streak.freezeNote(freezesUsedOnOpen)}</Text>}
+        <VoiceNotice show={['missing']} />
         <Text style={styles.headerStrong}>
           {profile.showStreak ? t.streak.header(data.streak) : t.results.totalDays(data.totalDays)}
         </Text>

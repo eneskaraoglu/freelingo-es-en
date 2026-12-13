@@ -8,6 +8,7 @@ import { sentenceCredits } from '../../core/content/credits';
 import type { DailyGoal, Profile } from '../../core/types';
 import { saveProfile } from '../../data/profileRepo';
 import { resetProgress } from '../../data/resetProgress';
+import { VoiceNotice } from '../audio/VoiceNotice';
 import { refreshRemindersFromDb, requestReminderPermission } from '../notifications/reminderService';
 import { t } from '../strings';
 import { Button } from '../ui/Button';
@@ -103,6 +104,8 @@ export function SettingsScreen() {
             ))}
           </View>
           <Switch label={t.settings.soundEffects} value={profile.soundEffects} onChange={(v) => save({ soundEffects: v })} />
+          <Text style={styles.label}>{t.settings.voice}</Text>
+          <VoiceNotice show={['ok', 'otherVariant', 'missing', 'unknown']} />
         </Section>
 
         <Section title={t.settings.appearance}>

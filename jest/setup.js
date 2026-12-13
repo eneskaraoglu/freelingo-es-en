@@ -11,6 +11,14 @@ jest.mock('expo-notifications', () => ({
 }));
 
 
+// On-device speech: a phone with an offline en-US voice unless a test mocks
+// expo-speech itself.
+jest.mock('expo-speech', () => ({
+  speak: jest.fn(),
+  stop: jest.fn(async () => {}),
+  getAvailableVoicesAsync: jest.fn(async () => [{ identifier: 'en-us-x-tpf-local', language: 'en-US' }]),
+}));
+
 // jest-expo looks like Expo Go; tests behave like a real build unless a test
 // says otherwise (see notifications/__tests__/expoGo.test.ts).
 jest.mock('../src/features/notifications/expoGo', () => ({ inExpoGo: () => false }));

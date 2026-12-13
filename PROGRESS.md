@@ -66,7 +66,7 @@ Phase 2 – Language-pair architecture
 - [x] `src/i18n/es.ts` with typed `UiStrings` (plural forms, percent format);
       UI tests match text through `t.*` and `src/testing/match.ts`
 - [x] `scripts/gen-bundle.ts` → generated bundled content; check in `npm run check`
-- [ ] `speakTarget` + `voiceStatus` + missing-voice guidance (TTS settings intent)
+- [x] `speakTarget` + `voiceStatus` + missing-voice guidance (TTS settings intent)
 - [ ] Logical (RTL-ready) styles: `marginStart/End` etc., target text pinned LTR
 - [ ] Validator rules: placeholders, no Turkish-only letters, `¿?`/`¡!` pairs,
       review status in release mode; `content/schema.json`; gitleaks + content
@@ -126,3 +126,6 @@ Phase 2 – Language-pair architecture
   names adapted (Carlos, Diego, Lucía, Sofía, Luna). Status: draft, awaiting
   native review. Reference release SQL fixtures removed (es-en has no
   release yet).
+- 2026-12-13: Speech uses langpair ttsLocale (other variants of the language
+  as fallback); Settings shows the voice status, the path warns when no
+  English voice is installed, with a button to the TTS settings.

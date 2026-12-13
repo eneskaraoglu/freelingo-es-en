@@ -182,3 +182,14 @@ describe('Settings (SPEC §8.8)', () => {
     expect(await listLessonProgress(db)).toEqual([]);
   });
 });
+
+describe('voice for the target language (missing-voice guidance)', () => {
+  const Speech = jest.requireMock('expo-speech') as { getAvailableVoicesAsync: jest.Mock };
+  afterEach(() => Speech.getAvailableVoicesAsync.mockReset().mockResolvedValue([{ identifier: 'en-us-x-tpf-local', language: 'en-US' }]));
+
+  it('says when the phone has the voice', async () => {
+    await openSettings();
+    expect(await screen.findByText(t.settings.voiceStatus.ok)).toBeOnTheScreen();
+    expect(screen.queryByRole('button', { name: t.settings.openVoiceSettings })).toBeNull();
+  });
+});

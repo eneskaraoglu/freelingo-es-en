@@ -1,4 +1,4 @@
-import { pickVoice, speechRate } from '../voice';
+import { pickVoice, speechRate, voiceStatus } from '../voice';
 
 const voice = (identifier: string, language: string) => ({ identifier, language });
 
@@ -20,6 +20,10 @@ describe('pickVoice (docs/spikes/tts.md)', () => {
     expect(pickVoice([voice('v1', 'en_us')], 'en-US')).toBe('v1');
   });
 
+  it('falls back to another variant of the language, offline first', () => {
+    expect(pickVoice([voice('en-au-x-net', 'en-AU'), voice('en-gb-x-local', 'en-GB')], 'en-US')).toBe('en-gb-x-local');
+  });
+
   it('returns undefined when there is no voice for the language', () => {
     expect(pickVoice([voice('tr-tr-x-tmc-local', 'tr-TR')], 'en-US')).toBeUndefined();
   });
@@ -31,5 +35,23 @@ describe('speechRate (SPEC §8.4, §8.8)', () => {
     expect(speechRate('slow', false)).toBe(0.7);
     expect(speechRate('normal', true)).toBe(0.6);
     expect(speechRate('slow', true)).toBe(0.6);
+  });
+});
+
+describe('voiceStatus (missing-voice guidance)', () => {
+  it('is ok with a voice of the exact locale', () => {
+    expect(voiceStatus([voice('en-us-x-tpf-local', 'en-US')], 'en-US')).toBe('ok');
+  });
+
+  it('reports another variant of the language', () => {
+    expect(voiceStatus([voice('en-gb-x-local', 'en-GB'), voice('es-x', 'es-MX')], 'en-US')).toBe('otherVariant');
+  });
+
+  it('reports a missing voice', () => {
+    expect(voiceStatus([voice('es-x', 'es-MX')], 'en-US')).toBe('missing');
+  });
+
+  it('cannot tell when the platform lists no voices at all', () => {
+    expect(voiceStatus([], 'en-US')).toBe('unknown');
   });
 });
