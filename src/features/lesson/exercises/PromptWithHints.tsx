@@ -18,7 +18,7 @@ export function PromptWithHints({
   onHint,
 }: {
   prompt: string;
-  direction: 'en-tr' | 'tr-en';
+  direction: 'toSource' | 'toTarget';
   itemIds: string[];
   locked: boolean;
   onHint: () => void;

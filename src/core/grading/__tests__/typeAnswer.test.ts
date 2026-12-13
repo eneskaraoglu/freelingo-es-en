@@ -8,11 +8,11 @@ const toEnglish = (answers: string[]): TypeAnswer => ({
   type: 'typeAnswer',
   itemIds: ['item.x'],
   targetItemIds: ['item.x'],
-  direction: 'tr-en',
+  direction: 'toTarget',
   prompt: '…',
   answers,
 });
-const toSpanish = (answers: string[]): TypeAnswer => ({ ...toEnglish(answers), direction: 'en-tr' });
+const toSpanish = (answers: string[]): TypeAnswer => ({ ...toEnglish(answers), direction: 'toSource' });
 
 // Words the course teaches, used to refuse a "typo" that is really another word.
 const courseWords = {
@@ -100,6 +100,27 @@ describe('English answers: learning targets are always strict', () => {
 
   it('does not accept a dropped subject', () => {
     expect(grade(toEnglish(['It is raining.']), 'Is raining').result).toBe('wrong');
+  });
+});
+
+describe('common mistakes', () => {
+  const ex: TypeAnswer = {
+    ...toEnglish(['It is raining.']),
+    commonMistakes: [{ answer: 'Is raining.', note: 'En inglés la oración siempre lleva sujeto: It is raining.' }],
+  };
+
+  it('explains a typical wrong answer', () => {
+    expect(grade(ex, 'is raining')).toEqual({
+      result: 'wrong',
+      usedHint: false,
+      correctAnswer: 'It is raining.',
+      mistakeNote: 'En inglés la oración siempre lleva sujeto: It is raining.',
+    });
+  });
+
+  it('adds nothing for other wrong answers or for right ones', () => {
+    expect(grade(ex, 'It rains').mistakeNote).toBeUndefined();
+    expect(grade(ex, "It's raining").mistakeNote).toBeUndefined();
   });
 });
 

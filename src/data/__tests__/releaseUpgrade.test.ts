@@ -44,8 +44,8 @@ describe('updating from a released version keeps all learner progress', () => {
         ['item.cat', 'learning', '2026-10-18T09:40:00.000Z'],
       ]),
     );
-    expect(await getLessonProgress(db, 'en-tr.u01.l01')).toMatchObject({ timesCompleted: 2, bestAccuracy: 0.9 });
-    expect(await getLessonProgress(db, 'en-tr.u01.l02')).toMatchObject({ timesCompleted: 1 });
+    expect(await getLessonProgress(db, 'es-en.u01.l01')).toMatchObject({ timesCompleted: 2, bestAccuracy: 0.9 });
+    expect(await getLessonProgress(db, 'es-en.u01.l02')).toMatchObject({ timesCompleted: 1 });
     expect((await listDailyActivity(db)).map((d) => [d.date, d.xp, d.goalMet])).toEqual(
       expect.arrayContaining([
         ['2026-10-17', 12, false],

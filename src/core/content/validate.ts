@@ -1,4 +1,5 @@
 import { normalizeAnswer, wordsOf } from '../grading/normalize';
+import { langPair } from '../../config/langPair';
 import { answerSide, profileOf, sourceLang, targetLang, type Direction } from '../lang/pair';
 import type { LangProfile } from '../lang/types';
 import { canDrill } from '../sheets/sheetDrills';
@@ -18,6 +19,7 @@ import {
 // SPEC §9.4. Each issue names the file, the ID and the rule that failed.
 export type ContentRule =
   | 'schema'
+  | 'language'
   | 'uniqueId'
   | 'idPrefix'
   | 'reference'
@@ -75,6 +77,12 @@ export function validateCourse(raw: RawCourseFiles, options: { knownDatasets?: s
   const itemIds = new Set(items.items.map((i) => i.id));
   const sectionIds = new Set(course.sections.map((s) => s.id));
   const prefix = `${course.id}.`;
+
+  // Rule 13 – the course is the language pair of this app (langpair.json).
+  if (course.fromLang !== langPair.sourceLang || course.toLang !== langPair.targetLang) {
+    error('language', 'course.json', `fromLang/toLang must be "${langPair.sourceLang}"/"${langPair.targetLang}" (langpair.json)`);
+  }
+  if (course.id !== langPair.pairId) error('language', 'course.json', `course id must be "${langPair.pairId}" (langpair.json)`, course.id);
 
   // Units in path order (sections by order, then the unit files they list).
   const ordered: { file: string; unit: UnitFile }[] = [];
@@ -308,6 +316,7 @@ function checkExercise(
       else if (ex.distractors.some((d) => answerWords.has(normalizeAnswer(d, lang)))) {
         error('distractors', file, 'a distractor is also a word of the answer', ex.id);
       }
+      if (ex.type === 'wordBank') checkMistakes([ex.answer], ex.commonMistakes, lang, file, ex.id, error);
       return;
     }
     case 'reading': {
@@ -340,6 +349,7 @@ function checkExercise(
           error('choices', file, 'the choices must include the answer', ex.id);
         }
       }
+      checkMistakes(ex.answers, ex.commonMistakes, targetLang, file, ex.id, error);
       return;
     }
     case 'typeAnswer': {
@@ -348,7 +358,24 @@ function checkExercise(
       else if (new Set(normalized).size !== normalized.length) {
         error('answers', file, 'two accepted answers are the same after normalization (SPEC §6.3)', ex.id);
       }
+      checkMistakes(ex.answers, ex.commonMistakes, answerLang(ex.direction), file, ex.id, error);
       return;
     }
+  }
+}
+
+// Rule 6 – a common mistake (content commonMistakes) is a wrong answer, so it
+// must not equal an accepted answer after normalization.
+function checkMistakes(
+  accepted: readonly string[],
+  mistakes: readonly { answer: string }[] | undefined,
+  lang: LangProfile,
+  file: string,
+  id: string,
+  error: (rule: ContentRule, file: string, message: string, id?: string) => void,
+) {
+  const right = new Set(accepted.map((a) => normalizeAnswer(a, lang)));
+  for (const m of mistakes ?? []) {
+    if (right.has(normalizeAnswer(m.answer, lang))) error('answers', file, `common mistake "${m.answer}" is an accepted answer`, id);
   }
 }

@@ -17,23 +17,23 @@ describe('promptWords', () => {
 
 describe('hintFor (SPEC §6.6)', () => {
   it('translates a Spanish prompt word into English', () => {
-    expect(hintFor('¡Sí,', 'tr-en', items)).toBe('yes');
-    expect(hintFor('Yo', 'tr-en', items)).toBe('I');
+    expect(hintFor('¡Sí,', 'toTarget', items)).toBe('yes');
+    expect(hintFor('Yo', 'toTarget', items)).toBe('I');
   });
 
   it('finds the dictionary form of a conjugated verb or inflected adjective', () => {
-    expect(hintFor('Hablo', 'tr-en', items)).toBe('speak');
-    expect(hintFor('hablamos.', 'tr-en', items)).toBe('speak');
-    expect(hintFor('rojos', 'tr-en', items)).toBe('red');
+    expect(hintFor('Hablo', 'toTarget', items)).toBe('speak');
+    expect(hintFor('hablamos.', 'toTarget', items)).toBe('speak');
+    expect(hintFor('rojos', 'toTarget', items)).toBe('red');
   });
 
   it('translates an English prompt word into Spanish', () => {
-    expect(hintFor('I', 'en-tr', items)).toBe('yo');
-    expect(hintFor('Please!', 'en-tr', items)).toBe('por favor');
+    expect(hintFor('I', 'toSource', items)).toBe('yo');
+    expect(hintFor('Please!', 'toSource', items)).toBe('por favor');
   });
 
   it('returns null for a word the exercise does not teach', () => {
-    expect(hintFor('María', 'tr-en', items)).toBeNull();
-    expect(hintFor('casa', 'tr-en', items)).toBeNull();
+    expect(hintFor('María', 'toTarget', items)).toBeNull();
+    expect(hintFor('casa', 'toTarget', items)).toBeNull();
   });
 });

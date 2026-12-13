@@ -9,6 +9,13 @@ const type: FillBlank = { ...base, sentence: 'She ___ my sister.', answers: ['is
 const words = { courseWords: { target: new Set<string>(), source: new Set<string>() }, usedHint: false };
 
 describe('fill in the blank (SPEC §6.10)', () => {
+  it('explains a typical wrong word, chosen or typed', () => {
+    const withMistake: FillBlank = { ...type, commonMistakes: [{ answer: 'are', note: 'Con she se usa is.' }] };
+    expect(gradeFillBlank(withMistake, { choice: 'are' }, words)).toMatchObject({ result: 'wrong', mistakeNote: 'Con she se usa is.' });
+    expect(gradeFillBlank(withMistake, { text: 'are' }, words)).toMatchObject({ result: 'wrong', mistakeNote: 'Con she se usa is.' });
+    expect(gradeFillBlank(withMistake, { text: 'am' }, words).mistakeNote).toBeUndefined();
+  });
+
   it('fills the blank with an answer', () => {
     expect(filledSentence(choose)).toBe('This is an old door.');
   });

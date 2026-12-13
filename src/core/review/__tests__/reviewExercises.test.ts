@@ -24,12 +24,12 @@ describe('buildReviewExercises (SPEC §5.5, §6.8)', () => {
 
   it('uses an authored recognition exercise for a recently learned word', () => {
     const [ex] = buildReviewExercises(course, [memory('item.hello', 2)], learned);
-    expect(ex).toMatchObject({ id: 'en-tr.u01.l01.e01', type: 'selectMeaning' });
+    expect(ex).toMatchObject({ id: 'es-en.u01.l01.e01', type: 'selectMeaning' });
   });
 
   it('uses an authored production exercise for a stable word', () => {
     const [ex] = buildReviewExercises(course, [memory('item.yes', 10)], learned);
-    expect(ex).toMatchObject({ id: 'en-tr.u01.l01.e02', type: 'typeAnswer' });
+    expect(ex).toMatchObject({ id: 'es-en.u01.l01.e02', type: 'typeAnswer' });
   });
 
   it('generates a selectMeaning exercise when no authored recognition exercise targets the word', () => {
@@ -39,7 +39,7 @@ describe('buildReviewExercises (SPEC §5.5, §6.8)', () => {
       type: 'selectMeaning',
       itemIds: ['item.please'],
       targetItemIds: ['item.please'],
-      direction: 'en-tr',
+      direction: 'toSource',
       prompt: 'please',
       answerIndex: 0,
     });
@@ -54,7 +54,7 @@ describe('buildReviewExercises (SPEC §5.5, §6.8)', () => {
     expect(ex).toMatchObject({
       id: 'review.item.hello.production',
       type: 'typeAnswer',
-      direction: 'tr-en',
+      direction: 'toTarget',
       prompt: 'merhaba',
       answers: ['hello'],
     });
@@ -104,7 +104,7 @@ describe('buildReviewExercises – generated variety (SPEC §5.5, Phase 12 R6)',
     expect(grouped).toHaveLength(1);
     expect(grouped[0]).toMatchObject({ id: `review.pairs.${ids.join('+')}`, type: 'matchPairs', itemIds: ids, targetItemIds: ids });
     if (grouped[0]?.type !== 'matchPairs') throw new Error('expected matchPairs');
-    expect(grouped[0].pairs).toEqual(ids.map((id) => ({ itemId: id, en: id.slice(5), tr: course.items.get(id)!.translations[0] })));
+    expect(grouped[0].pairs).toEqual(ids.map((id) => ({ itemId: id, target: id.slice(5), source: course.items.get(id)!.translations[0] })));
 
     const plain = buildReviewExercises(course, recognition(ids), learned);
     expect(plain.map((e) => e.type)).toEqual(['selectMeaning', 'selectMeaning', 'selectMeaning', 'selectMeaning']);
@@ -127,7 +127,7 @@ describe('buildReviewExercises – generated variety (SPEC §5.5, Phase 12 R6)',
     const learned = new Set(['item.hello', 'item.yes', 'item.no', 'item.please']);
     // hello has an authored selectMeaning; the other three are too few for a group.
     const built = buildReviewExercises(course, recognition(['item.hello', 'item.yes', 'item.please', 'item.no']), learned, { groupPairs: true });
-    expect(built[0]).toMatchObject({ id: 'en-tr.u01.l01.e01' });
+    expect(built[0]).toMatchObject({ id: 'es-en.u01.l01.e01' });
     expect(built.some((e) => e.type === 'matchPairs')).toBe(false);
   });
 
@@ -150,7 +150,7 @@ describe('buildReviewExercises – generated variety (SPEC §5.5, Phase 12 R6)',
     const { course, learned, ids } = plainCourse(4);
     const lapsed = { ...memory(ids[1]!, 2), lapses: 2 };
     const [ex] = buildReviewExercises(course, [lapsed], learned);
-    expect(ex).toMatchObject({ type: 'selectMeaning', direction: 'tr-en', prompt: 'ekmek', answerIndex: 0 });
+    expect(ex).toMatchObject({ type: 'selectMeaning', direction: 'toTarget', prompt: 'ekmek', answerIndex: 0 });
     if (ex?.type !== 'selectMeaning') throw new Error('expected selectMeaning');
     expect(ex.choices[0]).toBe('bread');
     expect(new Set(ex.choices).size).toBe(3);

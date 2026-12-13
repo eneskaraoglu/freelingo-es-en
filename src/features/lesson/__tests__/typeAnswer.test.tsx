@@ -12,7 +12,7 @@ import { listReviewLogForItem } from '../../../data/reviewLogRepo';
 import { t } from '../../strings';
 
 const profile: Profile = {
-  courseId: 'en-tr',
+  courseId: 'es-en',
   createdAt: '2026-10-17T09:00:00.000Z',
   dailyGoal: 1,
   startingPoint: 'new',
@@ -34,20 +34,21 @@ function course() {
   unit.lessons[0]!.newItemIds = ['item.hello', 'item.yes', 'item.thank_you'];
   unit.lessons[0]!.exercises = [
     {
-      id: 'en-tr.u01.l01.e01',
+      id: 'es-en.u01.l01.e01',
       type: 'typeAnswer',
       itemIds: ['item.thank_you'],
       targetItemIds: ['item.thank_you'],
-      direction: 'tr-en',
+      direction: 'toTarget',
       prompt: 'Teşekkürler.',
       answers: ['Thank you.'],
+      commonMistakes: [{ answer: 'Thanks you.', note: 'Se dice thank you o thanks, nunca thanks you.' }],
     },
     {
-      id: 'en-tr.u01.l01.e02',
+      id: 'es-en.u01.l01.e02',
       type: 'typeAnswer',
       itemIds: ['item.thank_you'],
       targetItemIds: ['item.thank_you'],
-      direction: 'en-tr',
+      direction: 'toSource',
       prompt: 'Yes, thank you.',
       answers: ['Sí, gracias.'],
     },
@@ -104,6 +105,13 @@ describe('typeAnswer exercise', () => {
     expect(screen.getByText(t.lesson.spellingWithDiacritics('Sí, gracias.'))).toBeOnTheScreen();
   });
 
+  it('explains a typical mistake', async () => {
+    await openLesson();
+    type('Thanks you');
+    check();
+    expect(await screen.findByText('Se dice thank you o thanks, nunca thanks you.')).toBeOnTheScreen();
+  });
+
   it('lets the learner report a rejected answer, saved on the device', async () => {
     const { db } = await openLesson();
     type('Thanks');
@@ -112,7 +120,7 @@ describe('typeAnswer exercise', () => {
     fireEvent.press(screen.getByRole('button', { name: 'Cevabım doğru olmalı' }));
     expect(await screen.findByText('Teşekkürler, kaydedildi.')).toBeOnTheScreen();
     expect(await listAnswerReports(db)).toEqual([
-      { exerciseId: 'en-tr.u01.l01.e01', answer: 'Thanks', reportedAt: '2026-10-18T09:00:00.000Z' },
+      { exerciseId: 'es-en.u01.l01.e01', answer: 'Thanks', reportedAt: '2026-10-18T09:00:00.000Z' },
     ]);
   });
 });

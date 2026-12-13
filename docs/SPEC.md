@@ -44,7 +44,7 @@ The model has two halves:
 ### 3.1 Content entities
 
 ```
-Course    { id, fromLang: "tr", toLang: "en", title, contentVersion }
+Course    { id, fromLang: "es", toLang: "en", title, contentVersion }   # id = pairId ("es-en")
 Section   { id, courseId, order, cefr: "preA1" | "A1" | "A2" | ..., title }
 Unit      { id, sectionId, order, title, canDo: string,   // goal in Turkish
             guidebook: string }                         // Markdown, Turkish
@@ -71,7 +71,7 @@ Exercise  { id, lessonId, type: ExerciseType,
 - **Sheet** *(Phase 12, §8.12, §9.5)*: a reference page ("Kaynak") with
   columns and grouped rows, outside the path. It introduces no items and
   holds no learner state; its practice exercises are generated at runtime.
-- **IDs are stable strings** such as `en-tr.u03.l02.e05` and `item.apple`.
+- **IDs are stable strings** such as `es-en.u03.l02.e05` and `item.apple`.
   Content updates must never reuse or rename an ID. Learner state that points
   to a removed ID is ignored, not deleted.
 
@@ -324,7 +324,7 @@ translation). §3.3 turns this into an FSRS rating per item.
 | Type | Shows | Learner does | Fields (besides §3.1) | Correct when |
 |---|---|---|---|---|
 | `selectMeaning` | A word or short phrase, EN or TR | Picks 1 of 3–4 choices | `direction`, `prompt`, `choices[]`, `answerIndex` | The chosen index equals `answerIndex` |
-| `matchPairs` | 4–5 EN words and their TR meanings | Taps matching pairs | `pairs[]` of `{itemId, en, tr}` | Graded **per item**: an item with any mismatch is `wrong` for that item, the others `correct`. A wrong pair counts against **both** items in it. The exercise as a whole is `wrong` (and repeats once) if any pair was mismatched |
+| `matchPairs` | 4–5 target words and their source-language meanings | Taps matching pairs | `pairs[]` of `{itemId, target, source}` | Graded **per item**: an item with any mismatch is `wrong` for that item, the others `correct`. A wrong pair counts against **both** items in it. The exercise as a whole is `wrong` (and repeats once) if any pair was mismatched |
 | `wordBank` | A sentence in one language | Builds the translation from tiles | `direction`, `prompt`, `answer` (canonical), `distractors[]` (2–4 tiles) | The tile sequence equals the canonical answer's tiles |
 | `listenTap` | A play button (on-device TTS reads `answer`, EN) | Builds what they heard from tiles | `answer`, `distractors[]`, `slowAudio: true` | Same as `wordBank` |
 | `typeAnswer` | A word or sentence, EN or TR | Types the translation | `direction`, `prompt`, `answers[]` (first is canonical) | Matches any accepted answer after §6.3, or within §6.4 typo rules |
@@ -833,7 +833,7 @@ Decided 2026-10-18. Implements the content entities in §3.1.
 
 ```
 content/
-  en-tr/                  # course folder: <toLang>-<fromLang>
+  es-en/                  # course folder: the pairId, <fromLang>-<toLang> (langpair.json)
     course.json           # course, sections, list of unit files
     items.json            # every word / phrase of the course
     units/
@@ -855,43 +855,50 @@ content/
   It is the single source of truth: TypeScript types are inferred from it,
   and the loader and a `npm run validate:content` script both use it.
 - Exercises are a union on `type` (§6.2).
+- `direction` names the language the learner answers in: `toTarget`
+  (source prompt, e.g. Spanish → English) or `toSource` (target prompt).
+- `typeAnswer`, `wordBank` and `fillBlank` may list `commonMistakes`:
+  `[{ answer, note }]`, a typical wrong answer of source-language speakers
+  and a short source-language explanation shown when the learner gives
+  exactly that answer (after §6.3 normalization).
 
 Example `units/u01.json` (shortened):
 
 ```json
 {
-  "id": "en-tr.u01",
-  "sectionId": "en-tr.s1",
+  "id": "es-en.u01",
+  "sectionId": "es-en.s1",
   "order": 1,
-  "title": "Merhaba!",
-  "canDo": "Selam verip kendimi tanıtabilirim.",
-  "guidebook": "## Selamlaşma\nİngilizcede ...",
+  "title": "¡Hola!",
+  "canDo": "Puedo saludar y presentarme.",
+  "guidebook": "## Saludos\nEn inglés ...",
   "lessons": [
     {
-      "id": "en-tr.u01.l01",
+      "id": "es-en.u01.l01",
       "order": 1,
       "kind": "learn",
       "newItemIds": ["item.hello", "item.i", "item.am"],
       "exercises": [
         {
-          "id": "en-tr.u01.l01.e01",
+          "id": "es-en.u01.l01.e01",
           "type": "selectMeaning",
           "itemIds": ["item.hello"],
           "targetItemIds": ["item.hello"],
-          "direction": "en-tr",
+          "direction": "toSource",
           "prompt": "hello",
-          "choices": ["merhaba", "teşekkürler", "evet"],
+          "choices": ["hola", "gracias", "sí"],
           "answerIndex": 0
         },
         {
-          "id": "en-tr.u01.l01.e07",
+          "id": "es-en.u01.l01.e07",
           "type": "typeAnswer",
           "itemIds": ["item.i", "item.am"],
           "targetItemIds": ["item.am"],
-          "direction": "tr-en",
-          "prompt": "Ben Ali'yim.",
-          "answers": ["I am Ali.", "I'm Ali."],
-          "note": "İngilizcede 'am' fiili gerekir: I am ..."
+          "direction": "toTarget",
+          "prompt": "Soy María.",
+          "answers": ["I am María.", "I'm María."],
+          "commonMistakes": [{ "answer": "Am María.", "note": "En inglés el sujeto siempre se escribe: I am María." }],
+          "note": "En inglés el sujeto es obligatorio: I am ..."
         }
       ]
     }
@@ -902,7 +909,7 @@ Example `units/u01.json` (shortened):
 Example `items.json` entry:
 
 ```json
-{ "id": "item.hello", "text": "hello", "translations": ["merhaba", "selam"],
+{ "id": "item.hello", "text": "hello", "translations": ["hola"],
   "pos": "interjection", "cefr": "preA1",
   "source": { "dataset": "CEFR-J", "license": "see CONTENT_SOURCES.md" } }
 ```
@@ -920,7 +927,7 @@ The validator fails with a clear message (file, ID, rule) if any of these
 break:
 1. Every file matches the zod schema.
 2. All IDs are unique across the course and start with the course prefix
-   (`en-tr.`) or `item.`.
+   (`es-en.`) or `item.`.
 3. Every referenced ID exists: `sectionId`, unit files listed in
    `course.json`, `newItemIds`, `itemIds`, `targetItemIds`.
 4. `targetItemIds` ⊆ `itemIds`, and `targetItemIds` is not empty.
@@ -930,7 +937,8 @@ break:
 6. `selectMeaning`: 3–4 choices, no duplicates, valid `answerIndex`.
    `matchPairs`: 4–5 pairs. `wordBank`/`listenTap`: 2–4 distractors that
    are not words of the answer. `typeAnswer`: at least one answer, no
-   duplicates after normalization (§6.3).
+   duplicates after normalization (§6.3). A `commonMistakes` answer must
+   not be an accepted answer.
 7. Lesson sizes follow §4.1 (10–15 exercises; learn lessons 6–10 new
    items) – reported as **warnings**, not errors, so drafts can be saved.
 8. Every exercise or item with external text has a `source` (§9.3), and
@@ -948,20 +956,23 @@ break:
     `itemId`s exist; ids are unique and prefixed (rule 2); `order` values
     are consecutive (rule 9); a sheet with a `drill` must yield at least 4
     exercises, so "Pratik yap" is never an empty promise.
+13. **Language pair:** `course.json` has `fromLang` / `toLang` equal to
+    `sourceLang` / `targetLang` and `id` equal to `pairId` in
+    `langpair.json`.
 
 ### 9.5 Sheet schema *(Phase 12)*
-`content/en-tr/sheets/<slug>.json`, listed in `course.json` as
+`content/<pairId>/sheets/<slug>.json`, listed in `course.json` as
 `"sheetFiles": ["irregular-verbs.json", …]` (optional, so courses and test
 fixtures without sheets stay valid).
 
 ```
 Sheet {
-  id: "en-tr.sheet.<slug>", order, title,
+  id: "<pairId>.sheet.<slug>", order, title,
   intro: string,                       // Markdown, rule 10
   columns: string[],                   // >= 2 Turkish labels
   groups: [{ title, note?,
              rows: [{ cells: string[], // == columns.length; "a / b" = alternatives
-                      itemId?, example?: { en, tr } }] }],
+                      itemId?, example?: { target, source } }] }],
   drill?: { kinds: ( { type: "blank", pattern: string,      // "{0} – {1} – {2}"
                        answerColumns: number[], translationColumn?: number }
                    | { type: "meaning", promptColumn: number, answerColumn: number }

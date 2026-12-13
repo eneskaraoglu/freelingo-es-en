@@ -10,7 +10,7 @@ import type { Profile } from '../../../core/types';
 import { getMemory } from '../../../data/memoryRepo';
 
 const profile: Profile = {
-  courseId: 'en-tr',
+  courseId: 'es-en',
   createdAt: '2026-10-17T09:00:00.000Z',
   dailyGoal: 1,
   startingPoint: 'new',
@@ -32,15 +32,15 @@ function course() {
   unit.lessons[1]!.newItemIds = [];
   unit.lessons[0]!.exercises = [
     {
-      id: 'en-tr.u01.l01.e01',
+      id: 'es-en.u01.l01.e01',
       type: 'matchPairs',
       itemIds: ['item.hello', 'item.yes', 'item.no', 'item.please'],
       targetItemIds: ['item.hello', 'item.yes', 'item.no', 'item.please'],
       pairs: [
-        { itemId: 'item.hello', en: 'hello', tr: 'merhaba' },
-        { itemId: 'item.yes', en: 'yes', tr: 'evet' },
-        { itemId: 'item.no', en: 'no', tr: 'hayır' },
-        { itemId: 'item.please', en: 'please', tr: 'lütfen' },
+        { itemId: 'item.hello', target: 'hello', source: 'merhaba' },
+        { itemId: 'item.yes', target: 'yes', source: 'evet' },
+        { itemId: 'item.no', target: 'no', source: 'hayır' },
+        { itemId: 'item.please', target: 'please', source: 'lütfen' },
       ],
     },
   ];
@@ -48,9 +48,9 @@ function course() {
 }
 
 const tap = (name: string) => fireEvent.press(screen.getByRole('button', { name }));
-const pair = (en: string, tr: string) => {
-  tap(en);
-  tap(tr);
+const pair = (target: string, source: string) => {
+  tap(target);
+  tap(source);
 };
 
 async function openLesson() {

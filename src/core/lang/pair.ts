@@ -12,8 +12,6 @@ export type LangSide = 'source' | 'target';
 export const profileOf = (side: LangSide): LangProfile => (side === 'source' ? sourceLang : targetLang);
 export const otherSide = (side: LangSide): LangSide => (side === 'source' ? 'target' : 'source');
 
-// In which language an exercise is answered. The legacy direction names
-// read "<prompt>-<answer>" from the tr -> en course: 'tr-en' = source
-// prompt, target answer; 'en-tr' = target prompt, source answer.
-export type Direction = 'en-tr' | 'tr-en';
-export const answerSide = (direction: Direction): LangSide => (direction === 'tr-en' ? 'target' : 'source');
+// In which language an exercise is answered (content `direction`).
+export type Direction = 'toSource' | 'toTarget';
+export const answerSide = (direction: Direction): LangSide => (direction === 'toTarget' ? 'target' : 'source');

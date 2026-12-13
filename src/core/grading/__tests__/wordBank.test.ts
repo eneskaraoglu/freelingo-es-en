@@ -10,7 +10,7 @@ const exercise: WordBank = {
   type: 'wordBank',
   itemIds: ['item.yes', 'item.please'],
   targetItemIds: ['item.please'],
-  direction: 'tr-en',
+  direction: 'toTarget',
   prompt: 'Sí, por favor.',
   answer: 'Yes, please.',
   distractors: ['no', 'hello'],
@@ -40,6 +40,15 @@ describe('gradeTiles (SPEC §6.2: tile sequence equals the canonical answer)', (
   it('is wrong with a missing or extra word', () => {
     expect(gradeTiles(exercise.answer, en, ['Yes'], false).result).toBe('wrong');
     expect(gradeTiles(exercise.answer, en, ['Yes', 'please', 'no'], false).result).toBe('wrong');
+  });
+
+  it('explains a typical wrong tile order', () => {
+    const mistakes = [{ answer: 'a car red', note: 'El adjetivo va antes del sustantivo: a red car.' }];
+    expect(gradeTiles('a red car', en, ['a', 'car', 'red'], false, mistakes)).toMatchObject({
+      result: 'wrong',
+      mistakeNote: 'El adjetivo va antes del sustantivo: a red car.',
+    });
+    expect(gradeTiles('a red car', en, ['red', 'a', 'car'], false, mistakes).mistakeNote).toBeUndefined();
   });
 
   it('passes the hint flag through so the rating becomes Hard', () => {

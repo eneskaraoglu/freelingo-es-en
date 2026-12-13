@@ -18,7 +18,7 @@ jest.mock('expo-speech', () => ({
 }));
 
 const profile: Profile = {
-  courseId: 'en-tr',
+  courseId: 'es-en',
   createdAt: '2026-10-01T09:00:00.000Z',
   dailyGoal: 1,
   startingPoint: 'new',
@@ -48,8 +48,8 @@ const due = (itemId: string): ItemMemory => ({
 async function prepare(db: Db) {
   await upsertMemory(db, due('item.ghost'));
   await upsertMemory(db, due('item.hello'));
-  await recordLessonCompletion(db, 'en-tr.u99.l01', 1, '2026-10-07T08:00:00.000Z');
-  await recordLessonCompletion(db, 'en-tr.u01.l01', 1, '2026-10-07T08:00:00.000Z');
+  await recordLessonCompletion(db, 'es-en.u99.l01', 1, '2026-10-07T08:00:00.000Z');
+  await recordLessonCompletion(db, 'es-en.u01.l01', 1, '2026-10-07T08:00:00.000Z');
 }
 
 describe('saved progress for content that is gone is ignored safely', () => {

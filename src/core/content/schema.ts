@@ -7,10 +7,13 @@ import { z } from 'zod';
 const Id = z.string().min(1);
 const Text = z.string().min(1);
 const Cefr = z.enum(['preA1', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
-const Direction = z.enum(['en-tr', 'tr-en']);
+// The language the learner answers in: toTarget = source prompt, answer in
+// the target language (e.g. Spanish → English); toSource = the other way.
+const Direction = z.enum(['toSource', 'toTarget']);
+const LangCode = z.string().regex(/^[a-z]{2,3}$/);
 const Order = z.number().int().positive();
 
-// `authors` are credited in Settings → Hakkında (CC BY; docs/CONTENT_SOURCES.md).
+// `authors` are credited in Settings → About (CC BY; docs/CONTENT_SOURCES.md).
 const Source = z.strictObject({ dataset: Text, ref: z.string().optional(), license: Text, authors: z.array(Text).optional() });
 
 const SectionSchema = z.strictObject({
@@ -23,8 +26,9 @@ const SectionSchema = z.strictObject({
 
 export const CourseFileSchema = z.strictObject({
   id: Id,
-  fromLang: z.literal('tr'),
-  toLang: z.literal('en'),
+  // Checked against langpair.json by validate.ts (rule "language").
+  fromLang: LangCode, // source language
+  toLang: LangCode, // target language
   title: Text,
   contentVersion: z.number().int().positive(),
   sections: z.array(SectionSchema).min(1),
@@ -36,7 +40,8 @@ const ItemSchema = z.strictObject({
   id: Id,
   text: Text,
   translations: z.array(Text).min(1),
-  // Other accepted English spellings, e.g. UK "colour" for "color" (SPEC §6.3).
+  // `text` is in the target language, `translations` in the source language.
+  // Other accepted target spellings, e.g. UK "colour" for "color" (SPEC §6.3).
   variants: z.array(Text).optional(),
   pos: z.string().optional(),
   cefr: Cefr,
@@ -45,6 +50,11 @@ const ItemSchema = z.strictObject({
 });
 
 export const ItemsFileSchema = z.strictObject({ items: z.array(ItemSchema) });
+
+// Wrong answers learners of this source language typically give, each with
+// a short explanation in the source language shown when the learner gives
+// exactly that answer (docs/curriculum-es-en.md §5).
+const CommonMistakes = z.array(z.strictObject({ answer: Text, note: Text })).min(1).optional();
 
 const exerciseBase = {
   id: Id,
@@ -66,7 +76,7 @@ const SelectMeaning = z.strictObject({
 const MatchPairs = z.strictObject({
   ...exerciseBase,
   type: z.literal('matchPairs'),
-  pairs: z.array(z.strictObject({ itemId: Id, en: Text, tr: Text })),
+  pairs: z.array(z.strictObject({ itemId: Id, target: Text, source: Text })),
 });
 
 const WordBank = z.strictObject({
@@ -76,6 +86,7 @@ const WordBank = z.strictObject({
   prompt: Text,
   answer: Text,
   distractors: z.array(Text),
+  commonMistakes: CommonMistakes,
 });
 
 const ListenTap = z.strictObject({
@@ -92,17 +103,18 @@ const TypeAnswer = z.strictObject({
   direction: Direction,
   prompt: Text,
   answers: z.array(Text),
+  commonMistakes: CommonMistakes,
 });
 
-// Say an English sentence aloud, hear the model, rate yourself (SPEC §6.9).
+// Say a target-language sentence aloud, hear the model, rate yourself (SPEC §6.9).
 const Speak = z.strictObject({
   ...exerciseBase,
   type: z.literal('speak'),
   text: Text,
-  translation: z.string().optional(), // Turkish meaning shown under the sentence
+  translation: z.string().optional(), // source-language meaning shown under the sentence
 });
 
-// Fill in the blank (SPEC §6.10): an English sentence with one "___". With
+// Fill in the blank (SPEC §6.10): a target-language sentence with one "___". With
 // `choices` the learner picks a word, otherwise types it (graded like
 // typeAnswer). `answers` are the accepted words for the blank, first canonical.
 const FillBlank = z.strictObject({
@@ -112,9 +124,10 @@ const FillBlank = z.strictObject({
   translation: z.string().optional(),
   choices: z.array(Text).optional(),
   answers: z.array(Text),
+  commonMistakes: CommonMistakes,
 });
 
-// Dialogue (SPEC §6.11): a short English conversation; the learner picks the
+// Dialogue (SPEC §6.11): a short target-language conversation; the learner picks the
 // next line from `choices`.
 const Dialogue = z.strictObject({
   ...exerciseBase,
@@ -124,8 +137,8 @@ const Dialogue = z.strictObject({
   answerIndex: z.number().int().nonnegative(),
 });
 
-// Reading (SPEC §6.12): a short English text with optional Turkish per
-// paragraph, and 1–4 multiple-choice comprehension questions.
+// Reading (SPEC §6.12): a short target-language text with an optional
+// source-language translation per paragraph, and 1–4 multiple-choice comprehension questions.
 const Reading = z.strictObject({
   ...exerciseBase,
   type: z.literal('reading'),
@@ -171,15 +184,15 @@ const Column = z.number().int().nonnegative();
 const SheetRow = z.strictObject({
   cells: z.array(z.string()).min(1), // == columns.length (rule 12); "a / b" lists alternatives
   itemId: Id.optional(),
-  example: z.strictObject({ en: Text, tr: Text }).optional(),
+  example: z.strictObject({ target: Text, source: Text }).optional(),
 });
 const SheetGroup = z.strictObject({ title: Text, note: z.string().optional(), rows: z.array(SheetRow).min(1) });
 const DrillKind = z.discriminatedUnion('type', [
   // "{0} – {1} – {2}" with the answer columns blanked, e.g. "go – ___ – gone".
   z.strictObject({ type: z.literal('blank'), pattern: Text, answerColumns: z.array(Column).min(1), translationColumn: Column.optional() }),
-  // English cell → choose its meaning among other rows' answer cells.
+  // Target-language cell → choose its meaning among other rows' answer cells.
   z.strictObject({ type: z.literal('meaning'), promptColumn: Column, answerColumn: Column }),
-  // Turkish example → build the English example from tiles.
+  // Source-language example → build the target-language example from tiles.
   z.strictObject({ type: z.literal('sentence') }),
 ]);
 export const SheetFileSchema = z.strictObject({

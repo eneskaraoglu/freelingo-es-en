@@ -22,10 +22,10 @@ describe('language profiles', () => {
   });
 
   it('knows in which language an exercise is answered', () => {
-    // 'tr-en' / 'en-tr' are the legacy direction names (prompt-answer):
+    // 'toTarget' / 'es-en' are the legacy direction names (prompt-answer):
     // source prompt → target answer, and target prompt → source answer.
-    expect(answerSide('tr-en')).toBe('target');
-    expect(answerSide('en-tr')).toBe('source');
+    expect(answerSide('toTarget')).toBe('target');
+    expect(answerSide('toSource')).toBe('source');
   });
 
   it('marks text direction for right-to-left source languages later', () => {

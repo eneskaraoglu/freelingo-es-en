@@ -4,7 +4,7 @@ import { buildSheetDrill, canDrill, DRILL_SIZE } from '../sheetDrills';
 // Phase 12 K3 (SPEC §8.12): exercises generated from a sheet's rows.
 
 const verbs: CourseSheet = {
-  id: 'en-tr.sheet.irregular-verbs',
+  id: 'es-en.sheet.irregular-verbs',
   order: 1,
   title: 'Düzensiz fiiller',
   intro: '',
@@ -27,7 +27,7 @@ const verbs: CourseSheet = {
 };
 
 const linking: CourseSheet = {
-  id: 'en-tr.sheet.linking-words',
+  id: 'es-en.sheet.linking-words',
   order: 2,
   title: 'Bağlaçlar',
   intro: '',
@@ -36,11 +36,11 @@ const linking: CourseSheet = {
     {
       title: 'Zıtlık',
       rows: [
-        { cells: ['however', 'ancak', 'It was cold. However, we went out.'], example: { en: 'It was cold. However, we went out.', tr: 'Hava soğuktu. Ancak dışarı çıktık.' } },
-        { cells: ['although', 'rağmen', 'Although it rained, we played.'], example: { en: 'Although it rained, we played.', tr: 'Yağmur yağmasına rağmen oynadık.' } },
-        { cells: ['therefore', 'bu yüzden', 'I was late; therefore I ran.'], example: { en: 'I was late; therefore I ran.', tr: 'Geç kalmıştım; bu yüzden koştum.' } },
-        { cells: ['moreover', 'ayrıca', 'The food was good. Moreover, it was cheap.'], example: { en: 'The food was good. Moreover, it was cheap.', tr: 'Yemek güzeldi. Ayrıca ucuzdu.' } },
-        { cells: ['otherwise', 'yoksa', 'Hurry up, otherwise we will miss the bus.'], example: { en: 'Hurry up, otherwise we will miss the bus.', tr: 'Acele et, yoksa otobüsü kaçıracağız.' } },
+        { cells: ['however', 'ancak', 'It was cold. However, we went out.'], example: { target: 'It was cold. However, we went out.', source: 'Hava soğuktu. Ancak dışarı çıktık.' } },
+        { cells: ['although', 'rağmen', 'Although it rained, we played.'], example: { target: 'Although it rained, we played.', source: 'Yağmur yağmasına rağmen oynadık.' } },
+        { cells: ['therefore', 'bu yüzden', 'I was late; therefore I ran.'], example: { target: 'I was late; therefore I ran.', source: 'Geç kalmıştım; bu yüzden koştum.' } },
+        { cells: ['moreover', 'ayrıca', 'The food was good. Moreover, it was cheap.'], example: { target: 'The food was good. Moreover, it was cheap.', source: 'Yemek güzeldi. Ayrıca ucuzdu.' } },
+        { cells: ['otherwise', 'yoksa', 'Hurry up, otherwise we will miss the bus.'], example: { target: 'Hurry up, otherwise we will miss the bus.', source: 'Acele et, yoksa otobüsü kaçıracağız.' } },
       ],
     },
   ],
@@ -114,7 +114,7 @@ describe('buildSheetDrill', () => {
     const session = buildSheetDrill(linking, { rotation: 0, seed: 'm' });
     const meaning = session.find((e) => e.type === 'selectMeaning');
     if (meaning?.type !== 'selectMeaning') throw new Error('expected selectMeaning');
-    expect(meaning.direction).toBe('en-tr');
+    expect(meaning.direction).toBe('toSource');
     expect(['however', 'although', 'therefore', 'moreover', 'otherwise']).toContain(meaning.prompt);
     expect(meaning.choices).toHaveLength(3);
     expect(new Set(meaning.choices).size).toBe(3);
@@ -125,9 +125,9 @@ describe('buildSheetDrill', () => {
     const session = buildSheetDrill(linking, { rotation: 0, seed: 'm' });
     const sentence = session.find((e) => e.type === 'wordBank');
     if (sentence?.type !== 'wordBank') throw new Error('expected wordBank');
-    expect(sentence.direction).toBe('tr-en');
-    const row = linking.groups[0]!.rows.find((r) => r.example!.en === sentence.answer)!;
-    expect(sentence.prompt).toBe(row.example!.tr);
+    expect(sentence.direction).toBe('toTarget');
+    const row = linking.groups[0]!.rows.find((r) => r.example!.target === sentence.answer)!;
+    expect(sentence.prompt).toBe(row.example!.source);
     expect(sentence.distractors.length).toBeGreaterThanOrEqual(2);
     expect(sentence.distractors.length).toBeLessThanOrEqual(4);
     const answerWords = new Set(sentence.answer.toLowerCase().split(/\s+/).map((w) => w.replace(/[^\p{L}']/gu, '')));

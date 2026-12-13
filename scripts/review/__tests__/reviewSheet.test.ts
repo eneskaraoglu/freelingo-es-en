@@ -21,7 +21,7 @@ describe('reviewSheet (native-speaker review, docs/content-review-checklist.md)'
   it('shows a fill-in-the-blank sentence with its accepted words and choices', () => {
     const files = validCourse();
     files.units['u01.json']!.lessons[0]!.exercises.push({
-      id: 'en-tr.u01.l01.f01',
+      id: 'es-en.u01.l01.f01',
       type: 'fillBlank',
       itemIds: ['item.yes'],
       targetItemIds: ['item.yes'],

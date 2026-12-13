@@ -69,7 +69,7 @@ export function draftUnit(files: CourseFiles, unitFile: string): UnitFile {
 function learnDrafts(lesson: LessonFile, fresh: ContentItem[], pool: ContentItem[], earlier: ContentItem[]): [Draft[], Draft[]] {
   const recognition: Draft[] = [];
   fresh.forEach((w, i) => {
-    const d = selectMeaning(w, i % 2 === 0 ? 'en-tr' : 'tr-en', pool, `${lesson.id}.${w.id}`);
+    const d = selectMeaning(w, i % 2 === 0 ? 'toSource' : 'toTarget', pool, `${lesson.id}.${w.id}`);
     if (d) recognition.push(d);
   });
   const filler = seededShuffle(earlier, lesson.id);
@@ -77,7 +77,7 @@ function learnDrafts(lesson: LessonFile, fresh: ContentItem[], pool: ContentItem
   if (match) recognition.push(match);
 
   const [a, b] = seededShuffle(fresh.filter(typeable), `${lesson.id}.typed`);
-  const typed = [a && typeAnswer(a, 'tr-en', pool), b && typeAnswer(b, 'en-tr', pool)].filter((d): d is Draft => !!d);
+  const typed = [a && typeAnswer(a, 'toTarget', pool), b && typeAnswer(b, 'toSource', pool)].filter((d): d is Draft => !!d);
   return [recognition, typed];
 }
 
@@ -97,12 +97,12 @@ function reviewDrafts(lesson: LessonFile, unitWords: ContentItem[], pool: Conten
   seededShuffle(unitWords, lesson.id)
     .slice(0, Math.max(0, room - recognition.length - typedCount))
     .forEach((w, i) => {
-      const d = selectMeaning(w, i % 2 === 0 ? 'tr-en' : 'en-tr', pool, `${lesson.id}.${w.id}`);
+      const d = selectMeaning(w, i % 2 === 0 ? 'toTarget' : 'toSource', pool, `${lesson.id}.${w.id}`);
       if (d) recognition.push(d);
     });
   const typed = seededShuffle(unitWords.filter(typeable), `${lesson.id}.typed`)
     .slice(0, typedCount)
-    .map((w, i) => typeAnswer(w, i % 2 === 0 ? 'tr-en' : 'en-tr', pool));
+    .map((w, i) => typeAnswer(w, i % 2 === 0 ? 'toTarget' : 'toSource', pool));
   return [recognition, typed];
 }
 
@@ -110,7 +110,7 @@ function reviewDrafts(lesson: LessonFile, unitWords: ContentItem[], pool: Conten
 // learner has heard (listenTap) first, else one they built (wordBank).
 function speakDraft(own: Exercise[]): Draft | null {
   const heard = own.find((e) => e.type === 'listenTap');
-  const built = own.find((e) => e.type === 'wordBank' && e.direction === 'tr-en');
+  const built = own.find((e) => e.type === 'wordBank' && e.direction === 'toTarget');
   if (heard?.type === 'listenTap') {
     return { type: 'speak', itemIds: heard.itemIds, targetItemIds: heard.targetItemIds, text: heard.answer };
   }
@@ -122,10 +122,10 @@ function speakDraft(own: Exercise[]): Draft | null {
 
 // Three choices; wrong ones are other taught words, the same part of speech
 // first, never a word that is also a right answer.
-function selectMeaning(w: ContentItem, direction: 'en-tr' | 'tr-en', pool: ContentItem[], seed: string): Draft | null {
-  const shown = (x: ContentItem) => (direction === 'en-tr' ? x.translations[0]! : x.text);
+function selectMeaning(w: ContentItem, direction: 'toSource' | 'toTarget', pool: ContentItem[], seed: string): Draft | null {
+  const shown = (x: ContentItem) => (direction === 'toSource' ? x.translations[0]! : x.text);
   const answer = shown(w);
-  const rightAnswers = new Set((direction === 'en-tr' ? w.translations : [w.text]).map((s) => s.toLocaleLowerCase(sourceLang.locale)));
+  const rightAnswers = new Set((direction === 'toSource' ? w.translations : [w.text]).map((s) => s.toLocaleLowerCase(sourceLang.locale)));
   const others = pool.filter(
     (x) => x.id !== w.id && !sameMeaning(x, w) && !rightAnswers.has(shown(x).toLocaleLowerCase(sourceLang.locale)),
   );
@@ -141,7 +141,7 @@ function selectMeaning(w: ContentItem, direction: 'en-tr' | 'tr-en', pool: Conte
     itemIds: [w.id],
     targetItemIds: [w.id],
     direction,
-    prompt: direction === 'en-tr' ? w.text : w.translations[0]!,
+    prompt: direction === 'toSource' ? w.text : w.translations[0]!,
     choices,
     answerIndex: choices.indexOf(answer),
   };
@@ -162,7 +162,7 @@ function matchPairs(targets: ContentItem[], filler: ContentItem[]): Draft | null
     type: 'matchPairs',
     itemIds: all.map((w) => w.id),
     targetItemIds: kept.map((w) => w.id),
-    pairs: all.map((w) => ({ itemId: w.id, en: w.text, tr: w.translations[0]! })),
+    pairs: all.map((w) => ({ itemId: w.id, target: w.text, source: w.translations[0]! })),
   };
 }
 
@@ -174,8 +174,8 @@ const typeable = (w: ContentItem) => /^[\p{L}\p{N}' ]+$/u.test(w.translations[0]
 
 // Typed English accepts the word, its variants and every taught word with
 // the same meaning ("anne" → mom, mum, mother).
-function typeAnswer(w: ContentItem, direction: 'en-tr' | 'tr-en', pool: ContentItem[]): Draft {
-  const prompt = direction === 'tr-en' ? w.translations[0]! : w.text;
+function typeAnswer(w: ContentItem, direction: 'toSource' | 'toTarget', pool: ContentItem[]): Draft {
+  const prompt = direction === 'toTarget' ? w.translations[0]! : w.text;
   const same = pool.filter((x) => x.id !== w.id && x.translations.some((t) => t.toLocaleLowerCase(sourceLang.locale) === prompt.toLocaleLowerCase(sourceLang.locale)));
   const english = [w, ...same].flatMap((x) => [x.text, ...(x.variants ?? [])]);
   return {
@@ -184,7 +184,7 @@ function typeAnswer(w: ContentItem, direction: 'en-tr' | 'tr-en', pool: ContentI
     targetItemIds: [w.id],
     direction,
     prompt,
-    answers: direction === 'tr-en' ? [...new Set(english)] : [...w.translations],
+    answers: direction === 'toTarget' ? [...new Set(english)] : [...w.translations],
   };
 }
 

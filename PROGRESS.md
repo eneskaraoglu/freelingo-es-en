@@ -60,9 +60,9 @@ Phase 2 – Language-pair architecture
       `normalize`, `typeAnswer` (accent fold with notice, ñ/n as typo,
       optional subject pronouns, `¿ ¡`, English -ed and his/her/their strict),
       `hints` (Spanish stems)
-- [ ] Neutral schema: `direction: toSource|toTarget`, `pairs{target,source}`,
-      `example{target,source}`, `fromLang/toLang` checked against langpair;
-      optional `commonMistakes`
+- [x] Neutral schema: `direction: toSource|toTarget`, `pairs{target,source}`,
+      `example{target,source}`, `fromLang/toLang` and course id checked
+      against langpair (rule 13); optional `commonMistakes` with feedback
 - [ ] `src/i18n/es.ts` with typed `UiStrings` (plural forms, percent format)
 - [ ] `scripts/gen-bundle.ts` → generated bundled content; check in `npm run check`
 - [ ] `speakTarget` + `voiceStatus` + missing-voice guidance (TTS settings intent)
@@ -111,3 +111,6 @@ Phase 2 – Language-pair architecture
   hints; legacy 'en-tr'/'tr-en' directions are read through answerSide()
   until the neutral schema task. English strict targets live in the en
   profile (shared by every pair) instead of a per-pair grading.json.
+- 2026-12-13: Neutral content schema (toSource/toTarget, target/source
+  fields), rule 13 ties course.json to langpair.json, commonMistakes notes
+  shown on matching wrong answers. Test IDs renamed en-tr.* → es-en.*.

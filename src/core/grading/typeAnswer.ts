@@ -3,6 +3,7 @@ import { foldText } from '../lang/fold';
 import { answerSide, profileOf, type LangSide } from '../lang/pair';
 import type { LangProfile } from '../lang/types';
 import { editDistance } from './editDistance';
+import { mistakeNote } from './mistakes';
 import { normalizeAnswer } from './normalize';
 import type { GradeOutcome } from './types';
 
@@ -83,7 +84,7 @@ export function gradeTypeAnswer(
       best = { ...a, typoWords, diacritics };
     }
   }
-  if (!best) return { ...base, result: 'wrong' };
+  if (!best) return { ...base, result: 'wrong', ...mistakeNote(typed, exercise.commonMistakes, lang) };
 
   const notice = best.diacritics ? { diacriticsFallback: true } : {};
   if (best.typoWords.length === 0) return { ...base, result: 'correct', ...notice };

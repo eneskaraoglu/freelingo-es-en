@@ -66,7 +66,7 @@ export function FeedbackPanel({
       ) : null}
       {outcome.message ? <Text style={styles.text}>{t.lesson.pairsRight(outcome.message)}</Text> : null}
       {outcome.questionsRight ? <Text style={styles.text}>{t.lesson.questionsRight(outcome.questionsRight)}</Text> : null}
-      {wrong && note ? <Text style={styles.text}>{note}</Text> : null}
+      {wrong && (outcome.mistakeNote ?? note) ? <Text style={styles.text}>{outcome.mistakeNote ?? note}</Text> : null}
       {wrong && onReport ? (
         reported ? (
           <Text style={styles.muted}>{t.lesson.reported}</Text>
