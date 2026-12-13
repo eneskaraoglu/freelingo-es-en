@@ -1,0 +1,15 @@
+# Release signing for the es -> en app (docs/BUILD.md).
+#
+# Do NOT put real values in this file and do NOT commit a filled-in copy.
+# Copy these lines into your user-level Gradle properties instead:
+#   Windows: %USERPROFILE%\.gradle\gradle.properties
+#   macOS/Linux: ~/.gradle/gradle.properties
+#
+# The prefix comes from "signingPropPrefix" in langpair.json, so every
+# language-pair app on the same machine uses its own upload key.
+# The keystore itself lives outside the repository.
+
+FREELINGO_ES_EN_UPLOAD_STORE_FILE=/absolute/path/outside/the/repo/freelingo-es-en-upload.jks
+FREELINGO_ES_EN_UPLOAD_KEY_ALIAS=freelingo-es-en-upload
+FREELINGO_ES_EN_UPLOAD_STORE_PASSWORD=change-me
+FREELINGO_ES_EN_UPLOAD_KEY_PASSWORD=change-me
