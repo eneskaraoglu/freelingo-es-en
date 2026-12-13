@@ -6,9 +6,11 @@ possible switch to EAS later.
 
 ## Android package and version
 
-`com.freelingo.app`. It cannot change after the first upload to Google
+`com.freelingo.es.en` (`packageName` in `langpair.json`). It cannot change after the first upload to Google
 Play. `version` (shown to users) and `android.versionCode` (a whole number
-Google Play requires to grow with every upload) are in `app.json`.
+Google Play requires to grow with every upload) are `APP_VERSION` and
+`VERSION_CODE` in `app.config.ts`, which builds the Expo config from
+`langpair.json`. Android only for now.
 
 ## Upload key (signing)
 
@@ -18,8 +20,10 @@ Google Play requires to grow with every upload) are in `app.json`.
   app signing key; if the upload key is lost, Google can reset it
   (Play Console → Setup → App signing), but that takes time.
 - Gradle reads the key from the user's `%USERPROFILE%\.gradle\gradle.properties`:
-  `FREELINGO_UPLOAD_STORE_FILE`, `FREELINGO_UPLOAD_KEY_ALIAS`,
-  `FREELINGO_UPLOAD_STORE_PASSWORD`, `FREELINGO_UPLOAD_KEY_PASSWORD`.
+  `FREELINGO_ES_EN_UPLOAD_STORE_FILE`, `FREELINGO_ES_EN_UPLOAD_KEY_ALIAS`,
+  `FREELINGO_ES_EN_UPLOAD_STORE_PASSWORD`, `FREELINGO_ES_EN_UPLOAD_KEY_PASSWORD`
+  (prefix: `signingPropPrefix` in `langpair.json`, template:
+  `gradle.properties.example`).
   Never commit either file.
 - `plugins/withReleaseSigning.js` (an Expo config plugin) makes release
   builds use that key. Without the properties the release is left
@@ -32,9 +36,9 @@ that runs prebuild (e.g. PowerShell: `$env:ANDROID_HOME =
 "$env:LOCALAPPDATA\Android\Sdk"`); without it prebuild does not write
 `android/local.properties` and the long-path CMake below is not used.
 
-1. Raise `android.versionCode` in `app.json` (every upload; 1 for the first).
+1. Raise `VERSION_CODE` in `app.config.ts` (every upload; 1 for the first).
 2. `npx expo prebuild --platform android --clean --no-install`
-   (regenerates the gitignored `android/` folder from `app.json`).
+   (regenerates the gitignored `android/` folder from `app.config.ts`).
    Prebuild rewrites the `android` / `ios` scripts in `package.json`;
    undo that with `git checkout package.json`.
 3. `cd android` then `gradlew.bat bundleRelease` (first build 10–20
@@ -53,7 +57,7 @@ that runs prebuild (e.g. PowerShell: `$env:ANDROID_HOME =
    After a failed build delete `android\app\.cxx` once.
 
    Permissions the app does not need (draw over other apps, external
-   storage) are removed with `android.blockedPermissions` in `app.json`.
+   storage) are removed with `android.blockedPermissions` in `app.config.ts`.
 
    Backup: `android:allowBackup="true"` (Expo default) lets Android Auto
    Backup copy the learner database to the user's Google backup (25 MB
@@ -62,7 +66,7 @@ that runs prebuild (e.g. PowerShell: `$env:ANDROID_HOME =
    journal (`PRAGMA journal_mode = DELETE` in `src/data/expoDb.ts`), so a
    backup never misses writes waiting in a `-wal` file.
 4. The file to upload: `android/app/build/outputs/bundle/release/app-release.aab`.
-   Copy it to `release/freelingo-<version>-<versionCode>.aab` (gitignored).
+   Copy it to `release/freelingo-es-en-<version>-<versionCode>.aab` (gitignored).
 
 ## Testing a release build on a phone
 
@@ -70,7 +74,7 @@ The AAB cannot be installed directly. For a phone test build a release APK
 with the same key: `cd android` then `gradlew.bat assembleRelease`, and
 install `android/app/build/outputs/apk/release/app-release.apk` with
 `adb install -r`. `release-tests/phone-smoke.yaml` (Maestro, appId
-`com.freelingo.app`) plays onboarding, lesson 1 and turns reminders on.
+`com.freelingo.es.en`) plays onboarding, lesson 1 and turns reminders on.
 Check:
 
 - Reminders: turn them on in Settings; a notification arrives at the set

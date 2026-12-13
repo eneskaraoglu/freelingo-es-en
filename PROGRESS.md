@@ -31,7 +31,7 @@ Phase 2 – Language-pair architecture
 
 ## Open questions (owner)
 
-- [ ] Privacy policy hosting: GitHub Pages of this repo
+- [ ] Privacy policy hosting (langpair.json uses this repo's Pages URL until decided): GitHub Pages of this repo
       (`/docs/privacy/`) or a sub-page of the existing Freelingo site?
 
 ## Phase 1 – Scaffold
@@ -53,8 +53,9 @@ Phase 2 – Language-pair architecture
 
 ## Phase 2 – Language-pair architecture (TDD)
 
-- [ ] `langpair.json` + `app.config.ts` (replaces `app.json`; versionCode 1,
-      version 1.0.0; Android only) + `src/config/langPair.ts`
+- [x] `langpair.json` + `app.config.ts` (replaces `app.json`; versionCode 1,
+      version 1.0.0; Android only) + `src/config/langPair.ts`; signing
+      prefix, DB name, privacy URL and smoke-test appId from langpair
 - [ ] Language profiles `src/core/lang/profiles/{en,es}.ts`; generic
       `normalize`, `typeAnswer` (accent fold with notice, ñ/n as typo,
       optional subject pronouns, `¿ ¡`), `hints`
@@ -64,7 +65,7 @@ Phase 2 – Language-pair architecture
 - [ ] `src/i18n/es.ts` with typed `UiStrings` (plural forms, percent format)
 - [ ] `scripts/gen-bundle.ts` → generated bundled content; check in `npm run check`
 - [ ] `speakTarget` + `voiceStatus` + missing-voice guidance (TTS settings intent)
-- [ ] Signing prefix, DB name, privacy URL from langpair; logical (RTL-ready) styles
+- [ ] Logical (RTL-ready) styles: `marginStart/End` etc., target text pinned LTR
 - [ ] Validator rules: placeholders, no Turkish-only letters, `¿?`/`¡!` pairs,
       review status in release mode; `content/schema.json`; gitleaks + content
       validation in CI
@@ -102,3 +103,6 @@ Phase 2 – Language-pair architecture
   license files added.
 - 2026-12-13: Owner answered the open questions (Decisions); Phase 1 done:
   tr-only docs replaced or marked for rewrite.
+- 2026-12-13: langpair.json + app.config.ts (com.freelingo.es.en, 1.0.0 / 1,
+  Android only); signing plugin takes the pair's prefix. Known red until the
+  content tasks: tsc (content/en-tr imports) and 4 content-backed test suites.

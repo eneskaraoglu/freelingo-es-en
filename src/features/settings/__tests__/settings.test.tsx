@@ -8,6 +8,7 @@ import { Linking, StyleSheet } from 'react-native';
 import { version } from '../../../../package.json';
 
 import { renderApp } from '../../../app/__tests__/testApp';
+import { langPair } from '../../../config/langPair';
 import { buildCourse, type Course } from '../../../core/content/buildCourse';
 import { validCourse } from '../../../core/content/__tests__/fixtures';
 import type { Profile } from '../../../core/types';
@@ -161,7 +162,7 @@ describe('Settings (SPEC §8.8)', () => {
     const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await openSettings();
     fireEvent.press(screen.getByRole('link', { name: 'Gizlilik politikası' }));
-    expect(open).toHaveBeenCalledWith('https://eneskaraoglu.github.io/freelingo/privacy/');
+    expect(open).toHaveBeenCalledWith(langPair.privacyPolicyUrl);
     open.mockRestore();
   });
 
