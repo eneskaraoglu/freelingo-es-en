@@ -6,7 +6,7 @@ Full plan: language-pair architecture, security, Play identity, curriculum
 
 ## Current phase
 
-Phase 1 – Scaffold
+Phase 2 – Language-pair architecture
 
 ## Decisions
 
@@ -20,16 +20,19 @@ Phase 1 – Scaffold
   American Spanish speaker before release.
 - 2026-12-13: Code Apache-2.0, content CC BY-SA 4.0, brand in TRADEMARKS.md.
 - 2026-12-13: No ads, Firebase, analytics or in-app purchases.
+- 2026-12-13: Android only for now (no iOS bundle ID, no iOS-specific work).
+- 2026-12-13: Keep the Freelingo icon and add the language pair ("ES→EN")
+  at its edge; app name "Freelingo: Aprende inglés".
+- 2026-12-13: Repository is public from the start.
+- 2026-12-13: Store listings in es-419 (default), es-ES and en-US.
+- 2026-12-13: Spain variants (vosotros, ordenador, coche, móvil) are accepted
+  silently in typed answers, never shown.
+- 2026-12-13: The new upload keystore is kept outside the repo.
 
 ## Open questions (owner)
 
-- [ ] iOS too, or Android only?
-- [ ] Final app name ("Freelingo: Aprende inglés"?) and icon accent color
-- [ ] Where the Spanish privacy policy is hosted
-- [ ] GitHub repo name/owner; public now or after content review?
-- [ ] Store languages: es-419 only, or also es-ES / en-US?
-- [ ] Accept Spain variants (vosotros, ordenador, coche) silently in typed answers?
-- [ ] Location of the new upload keystore (outside the repo)
+- [ ] Privacy policy hosting: GitHub Pages of this repo
+      (`/docs/privacy/`) or a sub-page of the existing Freelingo site?
 
 ## Phase 1 – Scaffold
 
@@ -38,13 +41,20 @@ Phase 1 – Scaffold
 - [x] `.gitignore`, `.env.example`, `gradle.properties.example`, LICENSE,
       NOTICE, `content/LICENSE`, TRADEMARKS.md, CLAUDE.md, README.md,
       no-attribution Claude settings
-- [ ] Remove `tr -> en`-only files and references (docs, store text, Tatoeba
-      `tur` scripts) or mark them for rewrite
+- [x] Remove `tr -> en`-only files and references or mark them for rewrite:
+      Turkish curriculum doc replaced by `docs/curriculum-es-en.md`; review
+      checklist, content sources and store listing rewritten; SPEC and
+      RELEASE marked as being adapted. Still to rewrite (see their phases):
+      `src/` + tests + `jest/globalSetup.js` time zone (Phase 2),
+      `e2e/`, `release-tests/`, `store/flows/` (Phase 2, after i18n),
+      Tatoeba `tur` scripts and `scripts/review/reviewSheet.ts` (Phase 2),
+      `store/check-listing.ts`, `store/graphics/feature-graphic.html`,
+      `docs/RELEASE.md` (Phase 4), `docs/SPEC.md` (with each feature)
 
 ## Phase 2 – Language-pair architecture (TDD)
 
 - [ ] `langpair.json` + `app.config.ts` (replaces `app.json`; versionCode 1,
-      version 1.0.0) + `src/config/langPair.ts`
+      version 1.0.0; Android only) + `src/config/langPair.ts`
 - [ ] Language profiles `src/core/lang/profiles/{en,es}.ts`; generic
       `normalize`, `typeAnswer` (accent fold with notice, ñ/n as typo,
       optional subject pronouns, `¿ ¡`), `hints`
@@ -70,8 +80,10 @@ Phase 1 – Scaffold
 
 ## Phase 4 – Identity and store
 
-- [ ] New icon, adaptive icon, splash and store graphics (ES→EN badge, no flags)
-- [ ] Spanish store listing (es-419) + `store/check-listing.ts` Spanish rules
+- [ ] Keep the Freelingo icon, add an "ES→EN" badge at its edge (adaptive icon,
+      splash, store graphics; no flags)
+- [ ] Store listings es-419 (default), es-ES, en-US + `store/check-listing.ts`
+      Spanish rules
 - [ ] Spanish privacy policy page
 - [ ] New upload keystore (outside the repo)
 
@@ -88,3 +100,5 @@ Phase 1 – Scaffold
 
 - 2026-12-13: Scaffold exported from the reference stack; repo, security and
   license files added.
+- 2026-12-13: Owner answered the open questions (Decisions); Phase 1 done:
+  tr-only docs replaced or marked for rewrite.

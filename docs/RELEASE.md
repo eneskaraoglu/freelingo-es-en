@@ -1,5 +1,7 @@
 # Releasing Freelingo on Google Play
 
+> **Inherited from the `tr -> en` reference app and being adapted for `es -> en`** (PROGRESS.md). Where this file disagrees with CLAUDE.md, `docs/curriculum-es-en.md` or PROGRESS.md "Decisions", those win.
+
 Owner account: personal Google Play developer account. Rules and sources:
 `phase8-curriculum-research.md` §6. Tasks: PROGRESS.md Phase 9.
 

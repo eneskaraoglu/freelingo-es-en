@@ -1,5 +1,7 @@
 # Freelingo – Product Spec
 
+> **Inherited from the `tr -> en` reference app and being adapted for `es -> en`** (PROGRESS.md). Where this file disagrees with CLAUDE.md, `docs/curriculum-es-en.md` or PROGRESS.md "Decisions", those win.
+
 The app is called **Freelingo** (renamed 2026-10-18; the owner keeps the
 name although other products use it – `phase8-curriculum-research.md` §6).
 The Android package is `com.freelingo.app`. The code, repository, Expo slug
@@ -23,7 +25,7 @@ gamified apps but puts real learning first.
 | Who is it for? | Turkish-speaking teens (13+) and adults who are complete beginners or know only a few words | Beginners gain most from a guided path; 13+ avoids extra rules for young children's data |
 | App language | Turkish interface, Turkish grammar notes | Learners at Pre-A1 cannot read English instructions |
 | MVP level range | **Pre-A1 → A1**, about 6 units, ~30 lessons, ~250 words | Matches research recommendation (§2.8); small enough for one author to write and review |
-| After MVP | **Up to B2** (owner, 2026-10-18): 9 sections, 80 units, ~4,500 words – `docs/curriculum-a1-b2.md` | Duolingo's English courses reach B2 in 8 sections (`phase8-curriculum-research.md` §1) |
+| After MVP | **Up to B2** (owner, 2026-10-18): 9 sections, 80 units, ~4,500 words – `docs/curriculum-es-en.md` | Duolingo's English courses reach B2 in 8 sections (`phase8-curriculum-research.md` §1) |
 | English variety | US English for audio and the canonical answer; UK spellings accepted as variants | One TTS voice and one canonical spelling keep content simple; accepting both avoids unfair rejections |
 | Word list source | CEFR-J Wordlist 1.6 (license confirmed on cefr-j.org on 2026-10-18, see CONTENT_SOURCES.md) | Only free-for-commercial-use A1–B2 list found (§2.6) |
 | Focus areas | Articles, SVO word order, /θ/ /ð/ /w/ /v/ sounds | Most frequent Turkish learner difficulties (§2.7) |
@@ -143,7 +145,7 @@ Course → Section → Unit → Lesson → Exercise (entities in §3.1).
 | 2 | A1 (start) | 3 | ~15 + 3 reviews | ~130 |
 
 About 250 items in total, matching §2. **Superseded 2026-10-18 by the
-course map to B2 in `docs/curriculum-a1-b2.md`** (Section 1 = the units
+course map to B2 in `docs/curriculum-es-en.md`** (Section 1 = the units
 below; Sections 2–9 follow). The original MVP unit-by-unit plan (topics,
 can-do goals, grammar focus, word lists) is in `docs/phase6-course-plan.md`:
 u01 Merhaba!, u02 Sayılar ve renkler, u03 Ailem (Section 1); u04 Evim ve
@@ -464,7 +466,7 @@ Added 2026-10-19 for Section 4 on.
 ### 6.12 Reading (`reading`)
 
 Added 2026-10-19 for Section 6 on (input grows with level,
-`curriculum-a1-b2.md` §2).
+`curriculum-es-en.md`).
 
 - A `title`, `paragraphs` of English text (each with an optional Turkish
   `translation`, shown on request with "Türkçesini göster") and 1–4
