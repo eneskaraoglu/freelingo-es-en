@@ -33,8 +33,8 @@ Phase 2 – Language-pair architecture
 
 ## Open questions (owner)
 
-- [ ] Privacy policy hosting (langpair.json uses this repo's Pages URL until decided): GitHub Pages of this repo
-      (`/docs/privacy/`) or a sub-page of the existing Freelingo site?
+- [x] Privacy policy hosting: the owner's site repo eneskaraoglu.github.io, like the other
+      Freelingo apps (owner, 2026-12-19); same URL as in langpair.json
 
 ## Phase 1 – Scaffold
 
@@ -89,14 +89,15 @@ Phase 2 – Language-pair architecture
 - [x] Two-flag icon shared by every Freelingo app (adaptive icon, splash,
       store graphics) from `store/brand.json` (`npm run store:graphics`);
       the feature graphic's Spanish text needs the native review
-- [ ] Store listings es-419 (default), es-ES, en-US + `store/check-listing.ts`
-      Spanish rules
-- [ ] Spanish privacy policy page
-- [ ] New upload keystore (outside the repo)
+- [x] Store listings es-419 (default), es-ES, en-US + `store/check-listing.ts`
+      Spanish rules (texts need the native review; screenshots open)
+- [x] Spanish privacy policy page
+- [x] New upload keystore (outside the repo)
 
 ## Phase 5 – Release 1.0.0
 
 - [ ] `npm run content:release`, AAB, phone smoke test (`com.freelingo.es.en`)
+      (release recorded and AAB built 2026-12-19; phone smoke test open)
 
 ## Phase 6 – A1 (sections 2 and 3)
 
@@ -148,3 +149,4 @@ Phase 2 – Language-pair architecture
   was Turkish ("Kısa derslerle İngilizce öğren") and is now Spanish
   ("Aprende inglés con lecciones cortas"; Sin anuncios, Sin cuenta, Sin
   conexión). 14 tests.
+- 2026-12-19: First upload prepared – owner asked to prepare the first Google Play upload with an AAB although the course is still small (it freezes today's lesson and item IDs). Upload key `freelingo-es-en-upload` (PKCS12, RSA 2048, CN=Freelingo es-en, SHA-256 BD:AA:E7:…:2F:E7) created in D:/CODE-BASE/MOBIL/freelingo-signing next to the other Freelingo keys, random password never printed, README without the password there; Gradle reads it from `FREELINGO_ES_EN_UPLOAD_*` in ~/.gradle/gradle.properties. Privacy policy page published on the site repo (eneskaraoglu.github.io/freelingo-es-en/privacy/). `content:release` recorded 1.0.0 (1), then prebuild and `bundleRelease assembleRelease` signed with the new key (checked); `release/freelingo-es-en-1.0.0-1.aab` and `.apk`. Still open: phone screenshots and smoke test (phone not connected), creating the app in Play Console and the upload (owner; no browser or Play API access here). `store/check-listing.ts` now also checks the Spanish headings and Spanish price words. The section 1 native review is still a release blocker.
