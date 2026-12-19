@@ -154,3 +154,4 @@ Phase 2 – Language-pair architecture
   es-419, free) created; 1.0.0 (1) published on internal testing; store
   listing draft (es-419 texts, icon, feature graphic; screenshots and the
   es-ES/en-US translations missing). App content (privacy URL, no ads, no sign-in, no advertising ID (APK has no AD_ID permission), not government/financial/health, target ages 13-15/16-17/18+, data safety: nothing collected or shared) and the IARC content rating (All Other App Types, educational, no other content: ClassInd L, ESRB Everyone) were completed in Play Console through Claude in Chrome at the owner's request.
+- 2026-12-19: Folder move – the Freelingo checkouts and the signing folder now live under `D:\CODE-BASE\MOBIL\freelingo\` (`freelingo-tr-en` is the `codeek-lang` checkout, renamed locally; the GitHub repo keeps its name); the upload key paths in `~/.gradle/gradle.properties` and tr-es `keystore.properties` point to `freelingo\freelingo-signing`.
