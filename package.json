@@ -55,6 +55,7 @@
     "tatoeba": "tsx scripts/import-tatoeba.ts",
     "review:export": "tsx scripts/review-export.ts",
     "sounds": "tsx scripts/sounds/make.ts",
+    "store:graphics": "tsx store/render-graphics.ts",
     "gen:bundle": "tsx scripts/gen-bundle.ts",
     "extract-skeleton": "tsx scripts/extract-skeleton.ts",
     "fill-source": "tsx scripts/fill-source.ts"

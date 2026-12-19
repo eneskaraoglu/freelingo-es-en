@@ -21,8 +21,10 @@ Phase 2 – Language-pair architecture
 - 2026-12-13: Code Apache-2.0, content CC BY-SA 4.0, brand in TRADEMARKS.md.
 - 2026-12-13: No ads, Firebase, analytics or in-app purchases.
 - 2026-12-13: Android only for now (no iOS bundle ID, no iOS-specific work).
-- 2026-12-13: Keep the Freelingo icon and add the language pair ("ES→EN")
-  at its edge; app name "Freelingo: Aprende inglés".
+- 2026-12-13: App name "Freelingo: Aprende inglés".
+- 2026-12-19: Icon (replaces the "ES→EN" badge without flags of
+  2026-12-13): the mark shared by every Freelingo app, with the Spanish flag
+  (small, behind) and the US flag (large, in front; the app speaks en-US).
 - 2026-12-13: Repository is public from the start.
 - 2026-12-13: Store listings in es-419 (default), es-ES and en-US.
 - 2026-12-13: Spain variants (vosotros, ordenador, coche, móvil) are accepted
@@ -84,8 +86,9 @@ Phase 2 – Language-pair architecture
 
 ## Phase 4 – Identity and store
 
-- [ ] Keep the Freelingo icon, add an "ES→EN" badge at its edge (adaptive icon,
-      splash, store graphics; no flags)
+- [x] Two-flag icon shared by every Freelingo app (adaptive icon, splash,
+      store graphics) from `store/brand.json` (`npm run store:graphics`);
+      the feature graphic's Spanish text needs the native review
 - [ ] Store listings es-419 (default), es-ES, en-US + `store/check-listing.ts`
       Spanish rules
 - [ ] Spanish privacy policy page
@@ -136,3 +139,12 @@ Phase 2 – Language-pair architecture
   results, reminders, streak. e2e/complete-first-lesson.yaml moved to
   Spanish; open-sheet.yaml removed until a sheet exists. Still open in the
   flows task: store/flows/screenshots.yaml (Phase 4).
+- 2026-12-19: Two-flag icon – owner standardised the icon of all five
+  Freelingo apps: same mark and blue, launcher name "Freelingo", and the
+  source flag (Spain, small, behind) and target flag (USA, large, in front)
+  at the bubble's bottom right. Shared `store/graphics/{flags,build}.ts`,
+  `store/render-graphics.ts` and `store/__tests__/graphics.test.ts` (same as
+  `tr -> de`) build the sources from `store/brand.json`; the feature graphic
+  was Turkish ("Kısa derslerle İngilizce öğren") and is now Spanish
+  ("Aprende inglés con lecciones cortas"; Sin anuncios, Sin cuenta, Sin
+  conexión). 14 tests.

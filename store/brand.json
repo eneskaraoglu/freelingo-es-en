@@ -1,0 +1,7 @@
+{
+  "source": { "lang": "es", "flag": "es" },
+  "target": { "lang": "en", "flag": "us" },
+  "htmlLang": "es",
+  "tagline": "Aprende inglés con lecciones cortas",
+  "facts": ["Sin anuncios", "Sin cuenta", "Sin conexión"]
+}

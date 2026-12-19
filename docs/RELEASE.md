@@ -117,8 +117,8 @@ Rules learned (kept in `store/listing.md`, the app name is checked by
 
 Resubmitting after a rejection:
 
-1. Fix the texts in `store/listing.md` and the graphics in `store/graphics/`
-   (`npx tsx store/render-graphics.ts`), then paste / upload them in
+1. Fix the texts in `store/listing.md` and the graphics (`store/brand.json`,
+   `npm run store:graphics`), then paste / upload them in
    **Store presence → Main store listing** – the default language and every
    translation under "Manage translations".
 2. If the notice asks for a new release, build one with a higher

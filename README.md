@@ -66,7 +66,8 @@ Never commit keystores, filled-in property files or `.env`.
 4. Extract the English course skeleton and write the source-language layer
    natively for that language's speakers (no machine translation), then get a
    native-speaker review.
-5. New icon colors, store listing, privacy policy page and upload keystore.
+5. The pair's two flags and feature graphic text in `store/brand.json`
+   (`npm run store:graphics`), store listing, privacy policy page and upload keystore.
 6. Run `npm run check`.
 
 ## License
