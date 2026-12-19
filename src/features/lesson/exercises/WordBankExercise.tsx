@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import type { CourseExercise } from '../../../core/content/buildCourse';
 import { gradeTiles, tileWords } from '../../../core/grading/tiles';
 import { seededShuffle } from '../../../core/shuffle';
+import { useSpeakTarget } from '../../audio/useSpeakTarget';
 import { t } from '../../strings';
 import { space, useThemedStyles, type Palette } from '../../ui/theme';
 import { PromptWithHints } from './PromptWithHints';
@@ -16,6 +17,7 @@ type Answer = { words: string[]; usedHint: boolean };
 
 function WordBankExercise({ exercise, onAnswer, locked, outcome }: ExerciseProps<WordBank, Answer>) {
   const styles = useThemedStyles(makeStyles);
+  const say = useSpeakTarget();
   const tiles = seededShuffle([...tileWords(exercise.answer), ...exercise.distractors], exercise.id);
   const [placed, setPlaced] = useState<number[]>([]);
   const [usedHint, setUsedHint] = useState(false);
@@ -45,6 +47,8 @@ function WordBankExercise({ exercise, onAnswer, locked, outcome }: ExerciseProps
           setPlaced(next);
           report(next, usedHint);
         }}
+        // Target-language tiles are spoken as they are placed (SPEC §8.4).
+        onAdd={answerSide(exercise.direction) === 'target' ? say : undefined}
         locked={locked}
         status={outcome ? (outcome.result === 'wrong' ? 'wrong' : 'correct') : null}
       />

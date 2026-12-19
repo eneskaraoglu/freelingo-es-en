@@ -105,6 +105,11 @@ Phase 2 – Language-pair architecture
       native review; `false-friends` reference sheet (and an e2e flow that
       opens it, like the reference's `open-sheet.yaml`)
 
+## Phase 7 – Hearing the target language (owner request 2026-12-19, ported from the tr -> en app)
+
+- [x] A1 Word audio in every exercise: 🔊 next to target-language prompts, target choices / pair words / tiles spoken on tap, 🔊 next to the target-language answer in the feedback panel (SPEC §8.4)
+- [ ] A2 Autoplay: speak a target-language prompt once when it appears; Settings switch (profile schema change), default on, follows "can't listen now"
+
 ## Log
 
 - 2026-12-13: Scaffold exported from the reference stack; repo, security and
@@ -155,3 +160,4 @@ Phase 2 – Language-pair architecture
   listing draft (es-419 texts, icon, feature graphic; screenshots and the
   es-ES/en-US translations missing). App content (privacy URL, no ads, no sign-in, no advertising ID (APK has no AD_ID permission), not government/financial/health, target ages 13-15/16-17/18+, data safety: nothing collected or shared) and the IARC content rating (All Other App Types, educational, no other content: ClassInd L, ESRB Everyone) were completed in Play Console through Claude in Chrome at the owner's request.
 - 2026-12-19: Folder move – the Freelingo checkouts and the signing folder now live under `D:\CODE-BASE\MOBIL\freelingo\` (`freelingo-tr-en` is the `codeek-lang` checkout, renamed locally; the GitHub repo keeps its name); the upload key paths in `~/.gradle/gradle.properties` and tr-es `keystore.properties` point to `freelingo\freelingo-signing`.
+- 2026-12-19: A1 Word audio – owner asked to hear words, not only read them (same change as tr -> en `ee423a6`): `useSpeakTarget` (Settings speed), 🔊 on target-language prompts in selectMeaning / wordBank / typeAnswer, target choices, matchPairs target words, wordBank target tiles and fillBlank choices spoken on tap, 🔊 next to the target-language answer in FeedbackPanel (`targetAnswer` in src/core/lesson/spokenAnswer.ts); AudioButton now follows the speed setting; 16 new tests, `npm run check` green. Autoplay (A2) is next.

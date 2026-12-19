@@ -12,12 +12,14 @@ export function TileBuilder({
   tiles,
   placed,
   onChange,
+  onAdd,
   locked,
   status = null,
 }: {
   tiles: readonly string[];
   placed: readonly number[];
   onChange: (placed: number[]) => void;
+  onAdd?: (word: string) => void;
   locked: boolean;
   status?: ChoiceStatus;
 }) {
@@ -49,7 +51,10 @@ export function TileBuilder({
       </Animated.View>
       <View style={styles.bank}>
         {inBank.map((i) => (
-          <Tile key={i} text={tiles[i]!} label={`${tiles[i]}, ${t.lesson.add}`} disabled={locked} onPress={() => onChange([...placed, i])} />
+          <Tile key={i} text={tiles[i]!} label={`${tiles[i]}, ${t.lesson.add}`} disabled={locked} onPress={() => {
+            onChange([...placed, i]);
+            onAdd?.(tiles[i]!);
+          }} />
         ))}
       </View>
     </View>
