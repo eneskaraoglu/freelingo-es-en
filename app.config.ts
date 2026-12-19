@@ -10,8 +10,8 @@ import type { LangPair } from './src/config/langPairSchema';
 // src/config/__tests__/langPair.test.ts (npm run check) and at app start.
 
 // Raise VERSION_CODE for every Google Play upload; APP_VERSION is shown to users.
-export const APP_VERSION = '1.0.0';
-export const VERSION_CODE = 1;
+export const APP_VERSION = '1.0.1';
+export const VERSION_CODE = 2;
 
 export function buildExpoConfig(pair: LangPair): ExpoConfig {
   return {

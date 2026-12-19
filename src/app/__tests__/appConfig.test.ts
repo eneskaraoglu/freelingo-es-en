@@ -14,11 +14,11 @@ describe('app config', () => {
     expect(config.android?.package).toBe('com.freelingo.es.en');
   });
 
-  it('starts at version 1.0.0, versionCode 1', () => {
-    expect(APP_VERSION).toBe('1.0.0');
-    expect(VERSION_CODE).toBe(1);
-    expect(config.version).toBe('1.0.0');
-    expect(config.android?.versionCode).toBe(1);
+  it('is at version 1.0.1, versionCode 2', () => {
+    expect(APP_VERSION).toBe('1.0.1');
+    expect(VERSION_CODE).toBe(2);
+    expect(config.version).toBe('1.0.1');
+    expect(config.android?.versionCode).toBe(2);
   });
 
   it('is Android only for now (no iOS bundle identifier)', () => {
